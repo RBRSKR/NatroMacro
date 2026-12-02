@@ -28,7 +28,7 @@ def check_quotes(body, q, where):
 def main(extract, tsv, out):
     data = {str(x["id"]): x for x in json.load(open(extract, encoding="utf-8"))}
     table = {}
-    lines = open(tsv, encoding="utf-8").read().split("\n")
+    lines = open(tsv, encoding="utf-8").read().replace("\r\n", "\n").split("\n")
     n = 0
     while n < len(lines):
         line = lines[n]

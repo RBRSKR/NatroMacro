@@ -2587,7 +2587,7 @@ Gdip_DisposeImage(pBM), DllCall("DeleteObject", "Ptr", hBM)
 ; control buttons
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
 MainGui.Add("Button", "x5 y260 w65 h20 -Wrap Disabled vStartButton", " 시작 (" StartHotkey ")").OnEvent("Click", nm_StartButton)
-MainGui.Add("Button", "x75 y260 w65 h20 -Wrap Disabled vPauseButton", " 일시정지 (" PauseHotkey ")").OnEvent("Click", nm_PauseButton)
+MainGui.Add("Button", "x75 y260 w65 h20 -Wrap Disabled vPauseButton", " 멈춤 (" PauseHotkey ")").OnEvent("Click", nm_PauseButton)
 MainGui.Add("Button", "x145 y260 w65 h20 -Wrap Disabled vStopButton", " 정지 (" StopHotkey ")").OnEvent("Click", nm_StopButton)
 for k,v in ["PMondoGuid","PMondoGuidComplete","PFieldBoosted","PFieldGuidExtend","PFieldGuidExtendMins","PFieldBoostExtend","PPopStarExtend"]
 	%v%:=0
@@ -2646,20 +2646,20 @@ MainGui.Add("Picture", "xp yp+60 wp hp Disabled vSaveFieldDefault2", "HBITMAP:*"
 MainGui.Add("Picture", "xp yp+60 wp hp Disabled vSaveFieldDefault3", "HBITMAP:*" hBM).OnEvent("Click", nm_SaveFieldDefault)
 DllCall("DeleteObject", "ptr", hBM)
 
-(GuiCtrl := MainGui.Add("CheckBox", "x65 y83 w50 +Center Disabled vFieldDriftCheck1 Checked" FieldDriftCheck1, "드리프트`n보정")).Section := "Gather", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+60 wp +Center Disabled vFieldDriftCheck2 Checked" FieldDriftCheck2, "드리프트`n보정")).Section := "Gather", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+60 wp +Center Disabled vFieldDriftCheck3 Checked" FieldDriftCheck3, "드리프트`n보정")).Section := "Gather", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "x65 y83 w50 +Center Disabled vFieldDriftCheck1 Checked" FieldDriftCheck1, "위치`n보정")).Section := "Gather", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+60 wp +Center Disabled vFieldDriftCheck2 Checked" FieldDriftCheck2, "위치`n보정")).Section := "Gather", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+60 wp +Center Disabled vFieldDriftCheck3 Checked" FieldDriftCheck3, "위치`n보정")).Section := "Gather", GuiCtrl.OnEvent("Click", nm_saveConfig)
 
 MainGui.Add("Button", "x115 y89 w9 h14 Disabled vFDCHelp1", "?").OnEvent("Click", nm_FDCHelp)
 MainGui.Add("Button", "xp yp+60 w9 h14 Disabled vFDCHelp2", "?").OnEvent("Click", nm_FDCHelp)
 MainGui.Add("Button", "xp yp+60 w9 h14 Disabled vFDCHelp3", "?").OnEvent("Click", nm_FDCHelp)
 
 MainGui.Add("Button", "x22 y82 h14 w40 Disabled vCopyGather1", "복사").OnEvent("Click", nm_CopyGatherSettings)
-MainGui.Add("Button", "xp yp+15 hp wp Disabled vPasteGather1", "붙이기").OnEvent("Click", nm_PasteGatherSettings)
+MainGui.Add("Button", "xp yp+15 hp wp Disabled vPasteGather1", "적용").OnEvent("Click", nm_PasteGatherSettings)
 MainGui.Add("Button", "xp yp+45 hp wp Disabled vCopyGather2", "복사").OnEvent("Click", nm_CopyGatherSettings)
-MainGui.Add("Button", "xp yp+15 hp wp Disabled vPasteGather2", "붙이기").OnEvent("Click", nm_PasteGatherSettings)
+MainGui.Add("Button", "xp yp+15 hp wp Disabled vPasteGather2", "적용").OnEvent("Click", nm_PasteGatherSettings)
 MainGui.Add("Button", "xp yp+45 hp wp Disabled vCopyGather3", "복사").OnEvent("Click", nm_CopyGatherSettings)
-MainGui.Add("Button", "xp yp+15 hp wp Disabled vPasteGather3", "붙이기").OnEvent("Click", nm_PasteGatherSettings)
+MainGui.Add("Button", "xp yp+15 hp wp Disabled vPasteGather3", "적용").OnEvent("Click", nm_PasteGatherSettings)
 
 (GuiCtrl := MainGui.Add("DropDownList", "x129 y57 w112 Disabled vFieldPattern1", patternlist)).Text := FieldPattern1
 GuiCtrl.Section := "Gather", GuiCtrl.OnEvent("Change", nm_saveConfig), SetLoadingProgress(12)
@@ -2775,8 +2775,8 @@ MainGui.Add("Text", "x15 y28 w225 +wrap +backgroundtrans cWhite", "개발")
 MainGui.Add("Text", "x261 y28 w225 +wrap +backgroundtrans cWhite", "후원자")
 
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
-MainGui.Add("Text", "x18 y43 w225 +wrap +backgroundtrans cWhite", "개발자와 테스터 여러분께 특별히 감사드립니다!`n이름을 누르면 디스코드 프로필을 볼 수 있습니다!")
-MainGui.Add("Text", "x264 y43 w180 +wrap +backgroundtrans cWhite", "이 프로젝트에 후원과 기여를 해 주셔서 감사합니다!")
+MainGui.Add("Text", "x18 y43 w225 +wrap +backgroundtrans cWhite", "개발자와 테스터 분들께 감사드립니다!`n이름을 누르면 디스코드 프로필이 열려요!")
+MainGui.Add("Text", "x264 y43 w180 +wrap +backgroundtrans cWhite", "후원과 기여에 감사드립니다!")
 
 MainGui.Add("Button", "x440 y46 w18 h18 vContributorsLeft Disabled", "<").OnEvent("Click", nm_ContributorsPageButton)
 MainGui.Add("Button", "x464 y46 w18 h18 vContributorsRight Disabled", ">").OnEvent("Click", nm_ContributorsPageButton)
@@ -2962,11 +2962,11 @@ SetLoadingProgress(30)
 ;------------------------
 TabCtrl.UseTab("수집/처치")
 ;sub-tabs
-MainGui.Add("Button", "x4 y21 w246 h18 vCollectSubTab Disabled", "Collect").OnEvent("Click", nm_CollectKillButton)
-MainGui.Add("Button", "x250 y21 w246 h18 vKillSubTab", "Kill").OnEvent("Click", nm_CollectKillButton)
+MainGui.Add("Button", "x4 y21 w246 h18 vCollectSubTab Disabled", "수집").OnEvent("Click", nm_CollectKillButton)
+MainGui.Add("Button", "x250 y21 w246 h18 vKillSubTab", "처치").OnEvent("Click", nm_CollectKillButton)
 ;collect
 MainGui.SetFont("w700")
-MainGui.Add("GroupBox", "x5 y42 w125 h124 vCollectGroupBox", "Collect")
+MainGui.Add("GroupBox", "x5 y42 w125 h124 vCollectGroupBox", "수집")
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
 (GuiCtrl := MainGui.Add("CheckBox", "x10 y57 vClockCheck Disabled Checked" ClockCheck, "재물 시계 (티켓)")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
 (GuiCtrl := MainGui.Add("CheckBox", "x10 yp+18 w50 vMondoBuffCheck Disabled Checked" MondoBuffCheck, "몬도")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
@@ -2981,7 +2981,7 @@ MainGui.Add("Text", "xs+18 ys+4 vMondoLootText Hidden" (MondoAction != "Kill"), 
 MainGui.Add("Text", "x+13 yp w45 vMondoLootDirection +Center +BackgroundTrans Hidden" (MondoAction != "Kill"), MondoLootDirection)
 MainGui.Add("Button", "xp-12 yp-1 w12 h16 vMLDLeft Disabled Hidden" (MondoAction != "Kill"), "<").OnEvent("Click", nm_MondoLootDirection)
 MainGui.Add("Button", "xp+56 yp w12 h16 vMLDRight Disabled Hidden" (MondoAction != "Kill"), ">").OnEvent("Click", nm_MondoLootDirection)
-(GuiCtrl := MainGui.Add("CheckBox", "x10 y112 w35 vAntPassCheck Disabled Checked" AntPassCheck, "개미")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "x10 y112 w35 vAntPassCheck Disabled Checked" AntPassCheck, "Ant")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
 MainGui.Add("Text", "x60 yp w55 vAntPassAction +Center +BackgroundTrans", AntPassAction)
 MainGui.Add("Button", "xp-12 yp-1 w12 h16 vAPALeft Disabled", "<").OnEvent("Click", nm_AntPassAction)
 MainGui.Add("Button", "xp+66 yp w12 h16 vAPARight Disabled", ">").OnEvent("Click", nm_AntPassAction)
@@ -2995,7 +2995,7 @@ MainGui.SetFont("s8 cDefault Norm", "Tahoma")
 (GuiCtrl := MainGui.Add("CheckBox", "x10 yp+15 w58 vNormalMemoryMatchCheck Disabled Checked" NormalMemoryMatchCheck, "일반")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
 MainGui.Add("CheckBox", "xp yp+18 wp vNightMemoryMatchCheck Disabled Checked" NightMemoryMatchCheck, "밤").OnEvent("Click", nm_NightMemoryMatchCheck)
 (GuiCtrl := MainGui.Add("CheckBox", "xp+58 yp-18 wp vMegaMemoryMatchCheck Disabled Checked" MegaMemoryMatchCheck, "메가")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 wp vExtremeMemoryMatchCheck Disabled Checked" ExtremeMemoryMatchCheck, "익스트림")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 wp vExtremeMemoryMatchCheck Disabled Checked" ExtremeMemoryMatchCheck, "극한")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
 MainGui.Add("Button", "x43 yp+16 w49 h16 vMemoryMatchOptions Disabled", "옵션").OnEvent("Click", nm_MemoryMatchOptions)
 ;dispensers
 MainGui.SetFont("w700")
@@ -3037,7 +3037,7 @@ else
 , Map("accept", "application/vnd.github.v3.raw", "X-GitHub-Api-Version", "2022-11-28"))
 ;Blender
 MainGui.SetFont("w700")
-MainGui.Add("GroupBox", "x305 y42 w190 h105 vBlenderGroupBox", "Blender")
+MainGui.Add("GroupBox", "x305 y42 w190 h105 vBlenderGroupBox", "블렌더")
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
 loop 3 {
 	xCoords := 256 + (62 * A_index)
@@ -3277,10 +3277,10 @@ MainGui.Add("Text", "x+12 yp w85 vStickerStackItem +Center +BackgroundTrans", St
 MainGui.Add("Button", "xp-12 yp-1 w12 h16 vSSILeft Disabled", "<").OnEvent("Click", nm_StickerStackItem)
 MainGui.Add("Button", "xp+96 yp w12 h16 vSSIRight Disabled", ">").OnEvent("Click", nm_StickerStackItem)
 MainGui.Add("Button", "xp+18 yp+1 w12 h14 vStickerStackItemHelp Disabled", "?").OnEvent("Click", nm_StickerStackItemHelp)
-MainGui.Add("Text", "xs-27 yp+17 w36 +Center +BackgroundTrans", "스킨:")
+MainGui.Add("Text", "xs-27 yp+17 w36 +Center +BackgroundTrans", "스킨")
 MainGui.Add("CheckBox", "x332 yp vStickerStackHive Disabled Checked" StickerStackHive, "벌집").OnEvent("Click", nm_StickerStackSkins)
 MainGui.Add("CheckBox", "x375 yp vStickerStackCub Disabled Checked" StickerStackCub, "Cub").OnEvent("Click", nm_StickerStackSkins)
-MainGui.Add("CheckBox", "x416 yp w36 vStickerStackVoucher Disabled Checked" StickerStackVoucher, "쿠폰").OnEvent("Click", nm_StickerStackSkins)
+MainGui.Add("CheckBox", "x416 yp w36 vStickerStackVoucher Disabled Checked" StickerStackVoucher, "Voucher").OnEvent("Click", nm_StickerStackSkins)
 MainGui.Add("Button", "xs+150 yp w12 h14 vStickerStackSkinsHelp Disabled", "?").OnEvent("Click", nm_StickerStackSkinsHelp)
 MainGui.Add("CheckBox", "x305 yp+19 w86 h13 vStickerPrinterCheck Disabled Checked" StickerPrinterCheck, "스티커 프린터").OnEvent("Click", nm_StickerPrinterCheck)
 MainGui.Add("Text", "x+0 yp w24 +Center +BackgroundTrans", "알:")
@@ -3293,7 +3293,7 @@ TabCtrl.UseTab("퀘스트")
 MainGui.SetFont("w700")
 MainGui.Add("GroupBox", "x5 y23 w150 h108", "북극곰")
 MainGui.Add("GroupBox", "x5 y131 w150 h38", "꿀벌")
-MainGui.Add("GroupBox", "x5 y170 w150 h68", "Settings")
+MainGui.Add("GroupBox", "x5 y170 w150 h68", "설정")
 MainGui.Add("GroupBox", "x160 y23 w165 h108", "검은 곰")
 MainGui.Add("GroupBox", "x160 y131 w165 h108", "갈색 곰")
 MainGui.Add("GroupBox", "x330 y23 w165 h108", "버코 벌")
@@ -4785,12 +4785,12 @@ nm_FieldDefaults(num){
 nm_FDCHelp(*){
 	MsgBox "
 	(
-	DESCRIPTION:
-	Field Drift Compensation is a way to stop what we call field drift (AKA falling/running out of the field.)
-	Enabling this checkbox will re-align you to your saturator every so often by searching for the neon blue pixel and moving towards it.
+	설명:
+	필드 드리프트 보정은 필드 드리프트(필드 밖으로 밀려나거나 떨어지는 현상)를 막는 기능입니다.
+	이 체크박스를 켜면 매크로가 주기적으로 네온 파란색 픽셀을 찾아 그쪽으로 이동하면서 새추레이터 위치에 다시 맞춥니다.
 
-	Note that this feature requires The Supreme Saturator, otherwise you will drift more. If you would like more info, join our Discord.
-	)", "Field Drift Compensation", 0x40000
+	이 기능은 슈프림 새추레이터(The Supreme Saturator)가 있어야 합니다. 없으면 오히려 더 많이 밀려납니다. 자세한 내용은 디스코드에서 확인하세요.
+	)", "필드 드리프트 보정", 0x40000
 }
 nm_FieldPatternSize(GuiCtrl, *){
 	global
@@ -4891,7 +4891,7 @@ nm_SaveFieldDefault(GuiCtrl, *){
 	i := SubStr(GuiCtrl.Name, -1)
 	if (FieldName%i% != "None")
 	{
-		if (MsgBox("Update " FieldName%i% " default settings with the currently selected settings? These will become the default settings when you change to this field.`n`n"
+		if (MsgBox("" FieldName%i% " 필드의 기본 설정을 지금 선택한 설정으로 바꾸시겠습니까? 이 필드로 바꿀 때 이 설정이 기본값이 됩니다.`n`n"
 			. "The macro will use the updated settings when gathering for Quests/Planters.", "Change Field Defaults", 0x40044 " Owner" MainGui.Hwnd) = "Yes")
 		{
 			FieldDefault[FieldName%i%]["pattern"]:=FieldPattern%i%
@@ -4950,7 +4950,7 @@ nm_PasteGatherSettings(GuiCtrl, *){
 	local i := SubStr(GuiCtrl.Name, -1), obj, ctrl
 
 	If (!RegExMatch(A_Clipboard, "^\s*\{.*\}\s*$")){
-		MsgBox "Your String Format is incorrect!`nMake sure you also copy the " q "{" q " and the " q "}" q, "WARNING!!", 0x1030 " T60"
+		MsgBox "문자열 형식이 잘못되었습니다!`n다음 문자도 함께 복사했는지 확인하세요: " q "{" q " 과 " q "}" q, "경고!!", 0x1030 " T60"
 		Return
 	}
 	obj := json.parse(A_Clipboard)
@@ -4960,7 +4960,7 @@ nm_PasteGatherSettings(GuiCtrl, *){
 			IniWrite obj["Name"], "settings\nm_config.ini", "Gather", "FieldName" i
 			MainGui["FieldName" i].Text := FieldName%i%
 		} else
-			MsgBox "The Field Name you tried to import is NOT valid!`nMake sure you copied the string correctly.`nSpecific: " obj["Name"], "WARNING!!", 0x1030 " T60"
+			MsgBox "가져오려는 필드 이름이 올바르지 않습니다!`n문자열을 제대로 복사했는지 확인하세요.`n세부 내용: " obj["Name"], "경고!!", 0x1030 " T60"
 	}
 	if obj.Has("Pattern") {
 		if ObjHasValue(patternlist, obj["Pattern"]) {
@@ -4968,7 +4968,7 @@ nm_PasteGatherSettings(GuiCtrl, *){
 			IniWrite obj["Pattern"], "settings\nm_config.ini", "Gather", "FieldPattern" i
 			MainGui["FieldPattern" i].Text := FieldPattern%i%
 		} else
-			MsgBox "The Pattern you tried to import is NOT valid!`nMake sure you copied the string correctly and have the pattern installed.`nSpecific: " obj["Pattern"], "WARNING!!", 0x1030 " T60"
+			MsgBox "가져오려는 패턴이 올바르지 않습니다!`n문자열을 제대로 복사했는지, 해당 패턴이 설치되어 있는지 확인하세요.`n세부 내용: " obj["Pattern"], "경고!!", 0x1030 " T60"
 	}
 	for k,v in validation {
 		if obj.Has(k) {
@@ -4983,7 +4983,7 @@ nm_PasteGatherSettings(GuiCtrl, *){
 					ctrl.Value := obj[k]
 				}
 			} else
-				MsgBox "The item you tried to import is NOT valid!`nMake sure you copied the string correctly.`nSpecific: " k ":" obj[k], "WARNING!!", 0x1030 " T60"
+				MsgBox "가져오려는 항목이 올바르지 않습니다!`n문자열을 제대로 복사했는지 확인하세요.`n세부 내용: " k ":" obj[k], "경고!!", 0x1030 " T60"
 		}
 	}
 	nm_FieldSelect%i%()
@@ -4995,7 +4995,7 @@ nm_WebhookEasterEgg(){
 	FieldName3 := MainGui["FieldName3"].Text
 	if ((FieldName1 = FieldName2) && (FieldName2 = FieldName3))
 	{
-		If(MsgBox("You found an easter egg!`nEnable Rainbow Webhook?", , 0x1024 " Owner" MainGui.Hwnd) = "Yes")
+		If(MsgBox("이스터에그를 찾았습니다!`n무지개 웹훅을 켜시겠습니까?", , 0x1024 " Owner" MainGui.Hwnd) = "Yes")
 			WebhookEasterEgg := 1
 		else
 			WebhookEasterEgg := 0
@@ -5110,11 +5110,11 @@ nm_AntPassBuyCheck(*){
 	if AntPassBuyCheck
 		msgbox "
 		(
-		This option will make the macro buy Ant Passes with Tickets when:
-		 1. You have no Ant Passes in your inventory.
-		 2. The Free Ant Pass Dispenser is under cooldown.
-		 3. You have a quest that requires you to kill ants.
-		)", "Ant Pass", "Owner" MainGui.Hwnd
+		이 옵션을 켜면 다음 조건일 때 티켓으로 개미 패스를 삽니다:
+		 1. 인벤토리에 개미 패스가 없을 때
+		 2. 무료 개미 패스 디스펜서가 재사용 대기 중일 때
+		 3. 개미를 처치해야 하는 퀘스트가 있을 때
+		)", "개미 패스", "Owner" MainGui.Hwnd
 }
 nm_BlenderIndexOption(*) {
 	global BlenderIndexOption, BlenderIndex
@@ -5144,7 +5144,7 @@ nm_setBlenderData(GuiCtrl, *){
 		ba_AddBlenderItemButton()
 		MainGui["BlenderIndexOption"].Value := 0
 		MainGui["BlenderIndex"].Enabled := 1
-		MainGui["BlenderAddSlot"].Text := "Add to Slot " BlenderaddIndex
+		MainGui["BlenderAddSlot"].Text := "슬롯에 추가 #" BlenderaddIndex
 
 		For ui in uiList
 			MainGui[ui].Visible := 1
@@ -5213,11 +5213,11 @@ nm_BeesmasHandler(req)
 BeesmasActiveFail(*){
 	if MsgBox('
 		(
-		Could not fetch Beesmas data from GitHub!
-		To enable Beesmas features automatically, make sure you have a working internet connection and then reload the macro!
+		GitHub에서 비즈마스 정보를 가져오지 못했습니다!
+		비즈마스 기능을 자동으로 켜려면 인터넷 연결을 확인한 뒤 매크로를 다시 불러오세요!
 		
-		If you would like to enable Beesmas manually, select "Yes". This will open a menu where you can specifiy the amount of days you would like to manually enable beesmas for.
-		)', "Error", 0x1134 " Owner" MainGui.Hwnd) != "Yes"
+		비즈마스 기능을 직접 켜려면 "예"를 누르세요. 비즈마스를 며칠 동안 켤지 입력하는 창이 열립니다.
+		)', "오류", 0x1134 " Owner" MainGui.Hwnd) != "Yes"
 			return
 	loop {
 		input := InputBox("How many days would you like to enable beesmas for?`r`n1 = 1 day`r`n7 = 1 week`r`n14 = 2 weeks`r`n...`r`nMake sure to round the days up.", "Manual Beesmas Enable", "T30")
@@ -5226,13 +5226,13 @@ BeesmasActiveFail(*){
 		if (input.Value > 0 && input.Value < 90){
 			IniWrite nowUnix()+Round(input.Value)*86400, "settings\nm_config.ini", "Settings", "EnableBeesmasTime" ; divied by seconds in a day (result is now unix in days)
 			nm_EnableBeesmas(1)
-			return Msgbox("Success! Beesmas is manually enabled for " Round(input.Value) " days.", "Manual Beesmas Enable", "Iconi")
+			return Msgbox("완료! 비즈마스가 다음 기간 동안 수동으로 켜졌습니다: " Round(input.Value) "일", "비즈마스 수동 켜기", "Iconi")
 		}
 		if (input.Value > 90) {
-			if MsgBox("You set the value to be higher than 90, which could be unnecessary. Make sure to set the value according to the beesmas timer on the right of the screen.",  "Manual Beesmas Enable", "IconX 0x5") == "Cancel"
+			if MsgBox("90보다 큰 값을 입력했습니다. 필요 이상일 수 있습니다. 화면 오른쪽의 비즈마스 타이머에 맞춰 값을 입력하세요.",  "비즈마스 수동 켜기", "IconX 0x5") == "Cancel"
 				return
 		}
-		else if MsgBox("That input doesn't seem right, make sure you're entering a number between 1 and 90.",  "Manual Beesmas Enable", "IconX 0x5") == "Cancel"
+		else if MsgBox("입력값이 올바르지 않습니다. 1에서 90 사이의 숫자를 입력하세요.",  "비즈마스 수동 켜기", "IconX 0x5") == "Cancel"
 			return
 	}
 }
@@ -5260,7 +5260,7 @@ nm_NightMemoryMatchCheck(*){
 	PostSubmacroMessage("background", 0x5554, 7, NightMemoryMatchCheck := MainGui["NightMemoryMatchCheck"].Value)
 	IniWrite NightMemoryMatchCheck, "settings\nm_config.ini", "Collect", "NightMemoryMatchCheck"
 	if (NightMemoryMatchCheck = 1)
-		MsgBox "The night memory match path is heavily affected by lag and haste! This is because there are no good anchor points to align to. It works best at standard movespeeds and without haste. If it doesn't work for you, we recommend disabling it.", "Night Memory Match", 0x1030 " Owner" MainGui.Hwnd
+		MsgBox "밤 메모리 매치 경로는 렉과 가속 버프의 영향을 크게 받습니다! 위치를 맞출 기준점이 마땅치 않기 때문입니다. 기본 이동 속도에서 가속 없이 쓸 때 가장 잘 작동합니다. 잘 안 되면 끄는 것을 권장합니다.", "밤 메모리 매치", 0x1030 " Owner" MainGui.Hwnd
 }
 nm_MemoryMatchOptions(*){
 	global MMGui, MicroConverterMatchIgnore, SunflowerSeedMatchIgnore, JellyBeanMatchIgnore, RoyalJellyMatchIgnore, TicketMatchIgnore
@@ -5278,21 +5278,21 @@ nm_MemoryMatchOptions(*){
 	}
 	GuiClose()
 
-	MMGui := Gui("+AlwaysOnTop -MinimizeBox +Owner" MainGui.Hwnd, "Memory Match Options")
+	MMGui := Gui("+AlwaysOnTop -MinimizeBox +Owner" MainGui.Hwnd, "메모리 매치 옵션")
 	MMGui.OnEvent("Close", GuiClose)
 	MMGui.SetFont("s8 cDefault Norm", "Tahoma")
 	MMGui.Add("Text", "x6 y6 w360 Center Section", "
 	(
-	Enable the option below to stop gathering when a Memory Match is ready.
-	Night Memory Match will always interrupt gathering, even if this option is disabled, so that it jumps on the Moons during nighttime.
+	아래 옵션을 켜면 메모리 매치가 준비됐을 때 채집을 멈춥니다.
+	밤 메모리 매치는 밤에 달 위로 점프해야 하므로 이 옵션이 꺼져 있어도 항상 채집을 중단합니다.
 	)")
-	(GuiCtrl := MMGui.Add("CheckBox", "x122 y+3 vMemoryMatchInterruptCheck Checked" MemoryMatchInterruptCheck, "Allow Gather Interrupt")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+	(GuiCtrl := MMGui.Add("CheckBox", "x122 y+3 vMemoryMatchInterruptCheck Checked" MemoryMatchInterruptCheck, "채집 중단 허용")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
 	TextCtrl := MMGui.Add("Text", "x6 y+8 w360 Center Section", "
 	(
-	Pick the items you do NOT want to match in Memory Match games below!
-	The macro will IGNORE these items and look for every other item.
-	Rare items like Mythic Egg that aren't on this list will always be looked for.
-	Click on the item names to configure settings for each Memory Match!
+	아래에서 메모리 매치에서 맞추지 않을 아이템을 고르세요!
+	매크로는 선택한 아이템은 무시하고 나머지 아이템을 찾습니다.
+	신화 알처럼 이 목록에 없는 희귀 아이템은 항상 찾습니다.
+	아이템 이름을 누르면 메모리 매치별로 설정할 수 있습니다!
 	)")
 	for item, data in MemoryMatch {
 		MMGui.Add("CheckBox", "xs+" 8+(A_Index-1)//13*120 " ys+" 57+Mod(A_Index-1,13)*16 " w13 h13 v" item " Check3 Checked" ((%item%MatchIgnore = 0) ? 0 : (%item%MatchIgnore = data.games) ? 1 : -1)).OnEvent("Click", MatchIgnoreCheck)
@@ -5318,12 +5318,12 @@ nm_MemoryMatchOptions(*){
 				return
 		}
 
-		(MatchIgnoreGui := Gui("+AlwaysOnTop -MinimizeBox +Owner" MMGui.Hwnd, "Ignore " MemoryMatch[item].name)).Item := item
+		(MatchIgnoreGui := Gui("+AlwaysOnTop -MinimizeBox +Owner" MMGui.Hwnd, "무시 설정: " MemoryMatch[item].name)).Item := item
 		MatchIgnoreGui.OnEvent("Close", (*) => (MatchIgnoreGui.Destroy(), MatchIgnoreGui := ""))
 		MatchIgnoreGui.SetFont("s8 cDefault Norm", "Tahoma")
 		for game in ["Normal", "Mega", "Night", "Extreme", "Winter"]
 			bit := MemoryMatchGames[game].bit, MatchIgnoreGui.Add("CheckBox", "x+1 y36 v" game " Disabled" (MemoryMatch[item].games & bit = 0) " Checked" (%item%MatchIgnore & bit > 0), game).OnEvent("Click", MatchIgnoreGameCheck)
-		MatchIgnoreGui.Add("Text", "x6 y4 w275 Center", "Choose the Memory Match games you want to ignore " MemoryMatch[item].name " for:")
+		MatchIgnoreGui.Add("Text", "x6 y4 w275 Center", "무시할 메모리 매치 종류를 고르세요: " MemoryMatch[item].name "")
 		WinGetPos(&x, &y, , , GuiCtrl)
 		MatchIgnoreGui.Show("x" x-112 " y" y-82 " w275 h44")
 
@@ -5366,16 +5366,16 @@ nm_MonsterRespawnTime(GuiCtrl, *){
 nm_MonsterRespawnTimeHelp(*){ ; monster respawn time information
 	MsgBox "
 	(
-	DESCRIPTION:
-	Enter the sum of all of your Monster Respawn Time buffs here. These can come from:
-	- Gifted Vicious Bee (-15%)
-	- Stick Bug Amulet (up to -10%)
-	- Icicles Beequip (-1% to -5%)
+	설명:
+	가지고 있는 몬스터 리스폰 시간 감소 효과의 합계를 입력하세요. 감소 효과는 다음에서 얻을 수 있습니다:
+	- 기프티드 포악한 벌 (-15%)
+	- 대벌레 부적 (최대 -10%)
+	- 고드름 비큅 (-1% ~ -5%)
 
-	EXAMPLE:
-	I have a Gifted Vicious Bee (-15%), a Stick Bug Amulet with -8% Monster Respawn Time, and 2 Icicles Beequips with -2% Monster Respawn Time each.
-	I will enter '27' in the input box.
-	)", "Monster Respawn Time", 0x40000
+	예시:
+	기프티드 포악한 벌(-15%), 몬스터 리스폰 시간 -8% 대벌레 부적, 몬스터 리스폰 시간 -2% 고드름 비큅 2개가 있다면
+	입력칸에 '27'을 입력합니다.
+	)", "몬스터 리스폰 시간", 0x40000
 }
 nm_saveStingers(*){
 	global
@@ -5389,24 +5389,24 @@ nm_saveStingers(*){
 nm_BossConfigHelp(*){ ; monster respawn time information
 	MsgBox "
 	(
-	DESCRIPTION:
-	The Bosses menu allows for you to customize whether to wait for baby love, to keep your old amulet or keep it on the screen for manual input and to configure the health and time interval for Snail and chick.
+	설명:
+	보스 메뉴에서는 베이비 러브를 기다릴지, 기존 부적을 유지할지 아니면 직접 고르도록 화면에 띄워 둘지, 달팽이와 병아리의 체력과 시간 간격을 설정할 수 있습니다.
 
-	Baby Love:
-	The baby love option will allow for the macro to wait a certain amount of time to try to get a baby love token to increase loot luck. This option is only for king beetle and tunnel bear.
+	베이비 러브:
+	전리품 행운을 올려 주는 베이비 러브 토큰을 얻기 위해 일정 시간 기다립니다. 킹 딱정벌레와 터널 곰에만 적용됩니다.
 
-	Boss Amulet options:
-	Enabling the checkbox will allow for the macro to automatically keep your old amulet so that you don't lose your perfect amulet.
-	Unchecking this box will allow for the amulet prompt to stay on screen for manual input whether to keep or replace.
-	The only bosses with this feature are Stump Snail and King beetle
+	보스 부적 옵션:
+	체크하면 완벽한 부적을 잃지 않도록 매크로가 자동으로 기존 부적을 유지합니다.
+	체크를 해제하면 부적 선택 창이 화면에 남아 있어 유지할지 바꿀지 직접 고를 수 있습니다.
+	이 기능은 그루터기 달팽이와 킹 딱정벌레에만 있습니다.
 
-	Boss health/time settings:
-	Enter the boss's health in the text box.
-	The health needs to be written in without commas separating the health and it will automatically be converted into a percentage.
-	As for the time, the time options are in 5,10,15 minutes with another option being the kill option.
-	The Kill option will basically attack the boss until the boss dies or if you die.
-	The only bosses with this feature are Stump Snail and Commando Chick.
-	)", "Boss configuration", 0x40000
+	보스 체력/시간 설정:
+	입력칸에 보스의 체력을 입력하세요.
+	체력은 쉼표 없이 입력해야 하며 자동으로 퍼센트로 바뀝니다.
+	시간은 5, 10, 15분 중에서 고를 수 있고, '처치' 옵션도 있습니다.
+	'처치' 옵션은 보스가 죽거나 내가 죽을 때까지 계속 공격합니다.
+	이 기능은 그루터기 달팽이와 코만도 병아리에만 있습니다.
+	)", "보스 설정", 0x40000
 }
 nm_saveAmulet(GuiCtrl, *){
 	global
@@ -5417,7 +5417,7 @@ nm_CocoCrabCheck(*){
 	global
 	IniWrite (CocoCrabCheck := MainGui["CocoCrabCheck"].Value), "settings\nm_config.ini", "Collect", "CocoCrabCheck"
 	if (CocoCrabCheck = 1)
-		MsgBox "Being able to kill Coco Crab with the macro depends heavily on your hive level, attack, number of bees, and server lag!", "Coconut Crab", 0x1030 " Owner" MainGui.Hwnd
+		MsgBox "코코넛 게를 매크로로 잡을 수 있는지는 벌집 레벨, 공격력, 벌 수, 서버 렉에 크게 좌우됩니다!", "코코넛 게", 0x1030 " Owner" MainGui.Hwnd
 }
 nm_setSnailHealth(GuiCtrl, *)
 {
@@ -5573,7 +5573,7 @@ nm_HotbarWhile(GuiCtrl?, *){
 			switch HotbarWhile%i%, 0
 			{
 				case "microconverter":
-				MainGui["HBText" i].Text := PFieldBoosted ? "@ Boosted" : "@ Full Pack"
+				MainGui["HBText" i].Text := PFieldBoosted ? "@ 부스트 시" : "@ 가방 가득"
 				MainGui["HotbarTime" i].Visible := 0
 				MainGui["HBTimeText" i].Visible := 0
 				MainGui["HBConditionText" i].Visible := 0
@@ -5581,7 +5581,7 @@ nm_HotbarWhile(GuiCtrl?, *){
 				MainGui["HBText" i].Visible := 1
 
 				case "whirligig":
-				MainGui["HBText" i].Text := PFieldBoosted ? "@ Boosted" : "@ Hive Return"
+				MainGui["HBText" i].Text := PFieldBoosted ? "@ 부스트 시" : "@ 벌집 복귀"
 				MainGui["HotbarTime" i].Visible := 0
 				MainGui["HBTimeText" i].Visible := 0
 				MainGui["HBConditionText" i].Visible := 0
@@ -5589,7 +5589,7 @@ nm_HotbarWhile(GuiCtrl?, *){
 				MainGui["HBText" i].Visible := 1
 
 				case "enzymes":
-				MainGui["HBText" i].Text := PFieldBoosted ? "@ Boosted" : "@ Converting Balloon"
+				MainGui["HBText" i].Text := PFieldBoosted ? "@ 부스트 시" : "@ 풍선 변환"
 				MainGui["HotbarTime" i].Visible := 0
 				MainGui["HBTimeText" i].Visible := 0
 				MainGui["HBConditionText" i].Visible := 0
@@ -5597,7 +5597,7 @@ nm_HotbarWhile(GuiCtrl?, *){
 				MainGui["HBText" i].Visible := 1
 
 				case "glitter":
-				MainGui["HBText" i].Text := "@ Boosted"
+				MainGui["HBText" i].Text := "@ 부스트 시"
 				MainGui["HotbarTime" i].Visible := 0
 				MainGui["HBTimeText" i].Visible := 0
 				MainGui["HBConditionText" i].Visible := 0
@@ -5609,7 +5609,7 @@ nm_HotbarWhile(GuiCtrl?, *){
 				{
 					if IsSet(GuiCtrl)
 					{
-						MsgBox "This option is only available during Beesmas!", "Snowflake", 0x1030
+						MsgBox "이 옵션은 비즈마스 기간에만 쓸 수 있습니다!", "눈송이", 0x1030
 						HotbarWhile%i% := "Never"
 						MainGui["HotbarWhile" i].Text := "Never"
 						MainGui["HotbarTime" i].Visible := 0
@@ -5623,7 +5623,7 @@ nm_HotbarWhile(GuiCtrl?, *){
 				{
 					HotbarMax%i% := MainGui["HotbarMax" i].Value
 					HotbarTime%i% := MainGui["HotbarTime" i].Value
-					MainGui["HBConditionText" i].Text := "Until: " HotbarMax%i% "%"
+					MainGui["HBConditionText" i].Text := "까지: " HotbarMax%i% "%"
 					MainGui["HBTimeText" i].Text := hmsFromSeconds(HotbarTime%i%)
 					MainGui["HBText" i].Visible := 0
 					MainGui["HotbarTime" i].Visible := 1
@@ -5671,12 +5671,12 @@ nm_HotbarEditTime(GuiCtrl, *){
 		IniWrite HotbarTime%i%, "settings\nm_config.ini", "Boost", "HotbarTime" i
 	}
 	else if (time != "")
-		MsgBox "You must enter a valid number of seconds between 1 and 99999!", "Hotbar Slot Time", 0x40030 " T20"
+		MsgBox "1에서 99999 사이의 올바른 초를 입력해야 합니다!", "단축바 슬롯 시간", 0x40030 " T20"
 }
 nm_hotbarMaxUpDown(GuiCtrl, *){
 	global
 	local i := SubStr(GuiCtrl.Name, -1)
-	MainGui["HBConditionText" i].Text := "Until: " GuiCtrl.Value "%"
+	MainGui["HBConditionText" i].Text := "까지: " GuiCtrl.Value "%"
 	IniWrite (HotbarMax%i% := GuiCtrl.Value), "settings\nm_config.ini", "Boost", "HotbarMax" i
 }
 nm_ShrineIndexOption(*) {
@@ -5707,7 +5707,7 @@ ba_setShrineData(GuiCtrl, *){
 		ba_AddShrineItemButton()
 		MainGui["ShrineIndexOption"].Value := 0
 		MainGui["ShrineIndex"].Enabled := 1
-		MainGui["ShrineAddSlot"].Text := "Add to Slot " shrineaddIndex
+		MainGui["ShrineAddSlot"].Text := "슬롯에 추가 #" shrineaddIndex
 
 		For ui in uiList
 			MainGui[ui].Visible := 1
@@ -5791,7 +5791,7 @@ nm_StickerStackItem(GuiCtrl, *){
 
 	if (StickerStackItem = "Tickets")
 	{
-		if (msgbox("Consider trading all of your valuable stickers to alternative account, to ensure that you do not lose any valuable stickers. Are you sure you want to use Stickers?", "Sticker Stack", 0x1034 " T60 Owner" MainGui.Hwnd) = "Yes")
+		if (msgbox("소중한 스티커를 잃지 않도록 가치 있는 스티커는 모두 부계정으로 옮겨 두는 것을 고려하세요. 정말 스티커를 사용하시겠습니까?", "스티커 스택", 0x1034 " T60 Owner" MainGui.Hwnd) = "Yes")
 			i := 1
 		else
 			return
@@ -5835,10 +5835,10 @@ nm_StickerStackModeText(*){
 				MainGui["StickerStackModeText"].Text := hmsFromSeconds(StickerStackTimer)
 				IniWrite StickerStackTimer, "settings\nm_config.ini", "Boost", "StickerStackTimer"
 			} else {
-				msgbox "You must enter an integer between 900 and 86400!", "Sticker Stack Timer", 0x40030 " T20"
+				msgbox "900에서 86400 사이의 정수를 입력해야 합니다!", "스티커 스택 주기", 0x40030 " T20"
 			}
 		} else {
-			msgbox "You must enter an integer!", "Sticker Stack Timer", 0x40030 " T20"
+			msgbox "정수를 입력해야 합니다!", "스티커 스택 주기", 0x40030 " T20"
 		}
 	}
 }
@@ -5847,7 +5847,7 @@ nm_StickerStackSkins(GuiCtrl, *){
 	%GuiCtrl.Name% := GuiCtrl.Value
 	if (%GuiCtrl.Name% = 1) {
 		%GuiCtrl.Name% := GuiCtrl.Value := 0
-		if (msgbox("You have enabled the use of " StrReplace(GuiCtrl.Name, "StickerStack") . (GuiCtrl.Name != "StickerStackVoucher" ? " Skins":"s") " on the Sticker Stack!`nAre you sure you want to enable this?", "WARNING!!", 0x40034 " T60") = "Yes")
+		if (msgbox("스티커 스택에 다음 항목 사용을 켰습니다: " StrReplace(GuiCtrl.Name, "StickerStack") . (GuiCtrl.Name != "StickerStackVoucher" ? " 스킨":"s") "`n정말 켜시겠습니까?", "경고!!", 0x40034 " T60") = "Yes")
 			%GuiCtrl.Name% := GuiCtrl.Value := 1
 	}
 	IniWrite GuiCtrl.Value, "settings\nm_config.ini", "Boost", GuiCtrl.Name
@@ -5855,39 +5855,39 @@ nm_StickerStackSkins(GuiCtrl, *){
 nm_StickerStackItemHelp(*){
 	msgbox "
 	(
-	Choose the item you prefer to use for activating the Sticker Stack!
+	스티커 스택을 켤 때 사용할 아이템을 고르세요!
 
-	'Tickets' is the default option: it will use the 25 Tickets option to activate the boost.
+	'Tickets'(기본값): 티켓 25개 옵션으로 부스트를 켭니다.
 
-	'Sticker' is an option if you want to stack your Stickers. It will always use your first Sticker if there is one, otherwise it will stop using the Sticker Stack.
+	'Sticker': 스티커를 쌓고 싶을 때 쓰는 옵션입니다. 스티커가 있으면 항상 첫 번째 스티커를 사용하고, 없으면 스티커 스택 사용을 멈춥니다.
 
-	'Sticker+Tickets' is an option that uses all of your Stickers first, then uses your Tickets once you have run out of Stickers.
-	)", "Sticker Stack Item", 0x40000 " T60"
+	'Sticker+Tickets': 스티커를 모두 먼저 사용하고, 스티커가 떨어지면 티켓을 사용합니다.
+	)", "스티커 스택 아이템", 0x40000 " T60"
 }
 nm_StickerStackModeHelp(*){
 	msgbox "
 	(
-	Choose how long you want to wait between each Sticker Stack boost!
+	스티커 스택 부스트 사이에 얼마나 기다릴지 고르세요!
 
-	'Detect' is the default option: it will detect the time each boost lasts and will go back to activate the Sticker Stack when it's over.
+	'자동 감지'(기본값): 부스트가 얼마나 지속되는지 감지해서 끝나면 다시 스티커 스택을 켜러 갑니다.
 
-	The other option is a custom timer, you can set it to any value between 15 minutes and 24 hours, the macro will activate Sticker Stack at this time interval.
+	다른 옵션은 직접 정하는 주기로, 15분에서 24시간 사이로 설정할 수 있으며 매크로가 그 간격마다 스티커 스택을 켭니다.
 
-	NOTE: If you change from a custom timer to 'Detect', the macro will still use your custom timer for the time until your next visit to the Sticker Stack.
-	)", "Sticker Stack Timer", 0x40000 " T60"
+	참고: 직접 정한 주기에서 '자동 감지'로 바꾸면, 다음 스티커 스택 방문까지는 기존 주기를 그대로 사용합니다.
+	)", "스티커 스택 주기", 0x40000 " T60"
 }
 nm_StickerStackSkinsHelp(*){
 	msgbox "
 	(
-	Choose which Stickers you want to stack on the Sticker Stack.
+	스티커 스택에 쌓을 스티커 종류를 고르세요.
 
-	If 'Hive' is checked, the macro will donate Hive Skins to the Sticker Stack after all normal Stickers have been used up. Otherwise, these will not be used.
+	'벌집'을 체크하면 일반 스티커를 모두 쓴 뒤 벌집 스킨을 스티커 스택에 기부합니다. 체크하지 않으면 사용하지 않습니다.
 
-	If 'Cub' is checked, the macro will donate Cub Skins to the Sticker Stack after all normal Stickers and Hive Skins (if enabled) have been used up. Otherwise, these will not be used.
+	'Cub'를 체크하면 일반 스티커와 벌집 스킨(켠 경우)을 모두 쓴 뒤 아기곰(Cub) 스킨을 기부합니다. 체크하지 않으면 사용하지 않습니다.
 
-	If 'Voucher' is checked, the macro will donate Vouchers to the Sticker Stack after all normal Stickers, Hive Skins, and Cubs (if enabled) have been used up. Otherwise, these will not be used.
+	'Voucher'를 체크하면 일반 스티커, 벌집 스킨, 아기곰 스킨(켠 경우)을 모두 쓴 뒤 쿠폰(Voucher)을 기부합니다. 체크하지 않으면 사용하지 않습니다.
 
-	)", "Sticker Stack Skins", 0x40000 " T60"
+	)", "스티커 스택 스킨", 0x40000 " T60"
 }
 nm_StickerPrinterCheck(*){
 	global
@@ -5934,38 +5934,38 @@ nm_BoostedFieldSelectButton(*){
 			BoostedFieldSelectGui.Destroy(), BoostedFieldSelectGui := ""
 	}
 	GuiClose()
-	BoostedFieldSelectGui := Gui("+AlwaysOnTop -MinimizeBox +Owner" MainGui.Hwnd, "Select boosted gather fields")
+	BoostedFieldSelectGui := Gui("+AlwaysOnTop -MinimizeBox +Owner" MainGui.Hwnd, "부스트 채집 필드 선택")
 	BoostedFieldSelectGui.OnEvent("Close", GuiClose)
 	BoostedFieldSelectGui.Add("Text", "x9 y10", "
 	(
-	This option allows you to select which fields to gather in, if boosted.
-	If the free field booster boosts a field that is not selected here,
-	the macro will ignore it and continue with other tasks.
+	필드가 부스트됐을 때 채집할 필드를 고르는 옵션입니다.
+	무료 필드 부스터가 여기서 선택하지 않은 필드를 부스트하면
+	매크로는 그 필드를 무시하고 다른 작업을 계속합니다.
 	)")
 	BoostedFieldSelectGui.SetFont("Norm")
-	BoostedFieldSelectGui.Add("Text", "x10 y54", "Blue")
-	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp-2 yp+18 vBlueFlowerBoosterCheck Checked" BlueFlowerBoosterCheck, "Blue Flower")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
-	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp yp+14 vBambooBoosterCheck Checked" BambooBoosterCheck, "Bamboo")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
-	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp yp+14 vPineTreeBoosterCheck Checked" PineTreeBoosterCheck, "Pine Tree")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
-	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp yp+14 vStumpBoosterCheck Checked" StumpBoosterCheck, "Stump")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
+	BoostedFieldSelectGui.Add("Text", "x10 y54", "파란 부스터")
+	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp-2 yp+18 vBlueFlowerBoosterCheck Checked" BlueFlowerBoosterCheck, "파란 꽃")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
+	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp yp+14 vBambooBoosterCheck Checked" BambooBoosterCheck, "대나무")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
+	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp yp+14 vPineTreeBoosterCheck Checked" PineTreeBoosterCheck, "소나무 숲")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
+	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp yp+14 vStumpBoosterCheck Checked" StumpBoosterCheck, "그루터기")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
 
-	BoostedFieldSelectGui.Add("Text", "x10 y138", "Other")
-	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp-2 yp+18 vCoconutBoosterCheck Checked" CoconutBoosterCheck, "Coconut")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_coconutBoosterCheck)
+	BoostedFieldSelectGui.Add("Text", "x10 y138", "기타")
+	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp-2 yp+18 vCoconutBoosterCheck Checked" CoconutBoosterCheck, "코코넛")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_coconutBoosterCheck)
 
-	BoostedFieldSelectGui.Add("Text", "x134 y54", "Mountain top")
-	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp-2 yp+18 vDandelionBoosterCheck Checked" DandelionBoosterCheck, "Dandelion")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
-	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp yp+14 vSunflowerBoosterCheck Checked" SunflowerBoosterCheck, "Sunflower")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
-	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp yp+14 vCloverBoosterCheck Checked" CloverBoosterCheck, "Clover")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
-	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp yp+14 vSpiderBoosterCheck Checked" SpiderBoosterCheck, "Spider")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
-	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp yp+14 vPineappleBoosterCheck Checked" PineappleBoosterCheck, "Pineapple")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
-	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp yp+14 vCactusBoosterCheck Checked" CactusBoosterCheck, "Cactus")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
-	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp yp+14 vPumpkinBoosterCheck Checked" PumpkinBoosterCheck, "Pumpkin")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
+	BoostedFieldSelectGui.Add("Text", "x134 y54", "산꼭대기")
+	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp-2 yp+18 vDandelionBoosterCheck Checked" DandelionBoosterCheck, "민들레")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
+	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp yp+14 vSunflowerBoosterCheck Checked" SunflowerBoosterCheck, "해바라기")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
+	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp yp+14 vCloverBoosterCheck Checked" CloverBoosterCheck, "클로버")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
+	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp yp+14 vSpiderBoosterCheck Checked" SpiderBoosterCheck, "거미")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
+	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp yp+14 vPineappleBoosterCheck Checked" PineappleBoosterCheck, "파인애플")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
+	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp yp+14 vCactusBoosterCheck Checked" CactusBoosterCheck, "선인장")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
+	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp yp+14 vPumpkinBoosterCheck Checked" PumpkinBoosterCheck, "호박")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
 
-	BoostedFieldSelectGui.Add("Text", "x256 y54", "Red")
-	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp-2 yp+18 vMushroomBoosterCheck Checked" MushroomBoosterCheck, "Mushroom")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
-	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp yp+14 vStrawberryBoosterCheck Checked" StrawberryBoosterCheck, "Strawberry")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
-	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp yp+14 vRoseBoosterCheck Checked" RoseBoosterCheck, "Rose")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
-	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp yp+14 vPepperBoosterCheck Checked" PepperBoosterCheck, "Pepper")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
+	BoostedFieldSelectGui.Add("Text", "x256 y54", "빨간 부스터")
+	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp-2 yp+18 vMushroomBoosterCheck Checked" MushroomBoosterCheck, "버섯")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
+	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp yp+14 vStrawberryBoosterCheck Checked" StrawberryBoosterCheck, "딸기")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
+	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp yp+14 vRoseBoosterCheck Checked" RoseBoosterCheck, "장미")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
+	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp yp+14 vPepperBoosterCheck Checked" PepperBoosterCheck, "고추")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
 	BoostedFieldSelectGui.Show("w335 h175")
 }
 nm_coconutBoosterCheck(*){
@@ -5975,7 +5975,7 @@ nm_coconutBoosterCheck(*){
 	if(BoostChaserCheck && CoconutBoosterCheck) {
 		MainGui["CoconutDisCheck"].Value := CoconutDisCheck := 1
 		IniWrite 1, "settings\nm_config.ini", "Collect", "CoconutDisCheck"
-		msgbox "Coconut Dispenser collection has been automatically enabled in the Collect Tab. This will allow the macro to boost and gather in coconut field every four hours.", "Coconut Dispenser Enabled!"
+		msgbox "수집 탭에서 코코넛 디스펜서 수집이 자동으로 켜졌습니다. 이제 매크로가 4시간마다 코코넛 필드를 부스트하고 채집합니다.", "코코넛 디스펜서 켜짐!"
 	}
 }
 nm_autoFieldBoostGui(*){
@@ -5986,31 +5986,31 @@ nm_autoFieldBoostGui(*){
 			AFBGui.Destroy(), AFBGui := ""
 	}
 	GuiClose()
-	AFBGui := Gui("+AlwaysOnTop -MinimizeBox +Owner" MainGui.Hwnd, "Auto Field Boost Settings")
+	AFBGui := Gui("+AlwaysOnTop -MinimizeBox +Owner" MainGui.Hwnd, "자동 필드 부스트 설정")
 	AFBGui.OnEvent("Close", GuiClose)
 	AFBGui.SetFont("s8 cDefault Norm", "Tahoma")
-	AFBGui.Add("CheckBox", "x5 y5 vAutoFieldBoostActive Checked" AutoFieldBoostActive, "Activate Automatic Field Boost for Gathering Field:").OnEvent("Click", nm_autoFieldBoostCheck)
+	AFBGui.Add("CheckBox", "x5 y5 vAutoFieldBoostActive Checked" AutoFieldBoostActive, "채집 필드에 자동 필드 부스트 사용:").OnEvent("Click", nm_autoFieldBoostCheck)
 	AFBGui.SetFont("w800 cBlue")
 	AFBGui.Add("Text", "x270 y5 left vAFBcurrentField", currentField)
 	AFBGui.SetFont("s8 cDefault Norm", "Tahoma")
-	AFBGui.Add("Button", "x20 y22 w120 h15", "What does this do?").OnEvent("Click", nm_AFBHelpButton)
+	AFBGui.Add("Button", "x20 y22 w120 h15", "이게 뭔가요?").OnEvent("Click", nm_AFBHelpButton)
 	AFBGui.Add("Text", "x5 y42 w355 h1 0x7")
-	AFBGui.Add("Text", "x20 y48", "Re-Buff Field Boost Every:")
+	AFBGui.Add("Text", "x20 y48", "필드 부스트 재사용 간격:")
 	(GuiCtrl := AFBGui.Add("DropDownList", "x147 y46 w45 h150 vAutoFieldBoostRefresh", [8,8.5,9,9.5,10,10.5,11,11.5,12,12.5,13,13.5,14,14.5,15])).Text := AutoFieldBoostRefresh
 	GuiCtrl.Section := "Boost", GuiCtrl.OnEvent("Change", nm_saveConfig)
-	AFBGui.Add("Text", "x195 y48", "Minutes")
+	AFBGui.Add("Text", "x195 y48", "분")
 	AFBGui.Add("Button", "x5 y48 w10 h15", "?").OnEvent("Click", nm_AFBRebuffHelpButton)
-	AFBGui.Add("Text", "x20 y70 +BackgroundTrans", "Use")
+	AFBGui.Add("Text", "x20 y70 +BackgroundTrans", "사용")
 	AFBGui.Add("Text", "x5 y86 w355 h1 0x7")
 	AFBGui.SetFont("s10")
 	AFBGui.Add("Button", "x5 y90 w10 h15", "?").OnEvent("Click", nm_AFBDiceEnableHelpButton)
-	AFBGui.Add("CheckBox", "x20 y90 vAFBDiceEnable Checked" AFBDiceEnable, "Dice:").OnEvent("Click", nm_AFBDiceEnableCheck)
+	AFBGui.Add("CheckBox", "x20 y90 vAFBDiceEnable Checked" AFBDiceEnable, "주사위:").OnEvent("Click", nm_AFBDiceEnableCheck)
 	AFBGui.Add("Button", "x5 y113 w10 h15", "?").OnEvent("Click", nm_AFBGlitterEnableHelpButton)
-	AFBGui.Add("CheckBox", "x20 y113 vAFBGlitterEnable Checked" AFBGlitterEnable, "Glitter:").OnEvent("Click", nm_AFBGlitterEnableCheck)
+	AFBGui.Add("CheckBox", "x20 y113 vAFBGlitterEnable Checked" AFBGlitterEnable, "반짝이:").OnEvent("Click", nm_AFBGlitterEnableCheck)
 	AFBGui.Add("Button", "x5 y136 w10 h15", "?").OnEvent("Click", nm_AFBFieldEnableHelpButton)
-	(GuiCtrl := AFBGui.Add("CheckBox", "x20 y136 vAFBFieldEnable Checked" AFBFieldEnable, "Free Field Boosters")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
+	(GuiCtrl := AFBGui.Add("CheckBox", "x20 y136 vAFBFieldEnable Checked" AFBFieldEnable, "무료 필드 부스터")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
 	AFBGui.SetFont("s8 cDefault Norm", "Tahoma")
-	AFBGui.Add("Text", "x80 y70 +BackgroundTrans", "Hotbar Slot")
+	AFBGui.Add("Text", "x80 y70 +BackgroundTrans", "단축바 슬롯")
 	(GuiCtrl := AFBGui.Add("DropDownList", "x80 y88 w50 h120 vAFBDiceHotbar Disabled" (!AFBDiceEnable), ["None",2,3,4,5,6,7])).Text := AFBDiceHotbar, GuiCtrl.Section := "Boost", GuiCtrl.OnEvent("Change", nm_saveConfig)
 	(GuiCtrl := AFBGui.Add("DropDownList", "x80 y110 w50 h120 vAFBGlitterHotbar Disabled" (!AFBGlitterEnable), ["None",2,3,4,5,6,7])).Text := AFBGlitterHotbar, GuiCtrl.Section := "Boost", GuiCtrl.OnEvent("Change", nm_saveConfig)
 	AFBGui.Add("Text", "x160 y73 +BackgroundTrans", "|")
@@ -6024,10 +6024,10 @@ nm_autoFieldBoostGui(*){
 	AFBGui.Add("Text", "x160 y153 +BackgroundTrans", "|")
 	AFBGui.Add("Text", "x160 y163 +BackgroundTrans", "|")
 	AFBGui.Add("Button", "x170 y70 w10 h15", "?").OnEvent("Click", nm_AFBDeactivationLimitsHelpButton)
-	AFBGui.Add("Text", "x185 y70 cRED +BackgroundTrans", "DEACTIVATION LIMITS:")
-	AFBGui.Add("Text", "x298 y42 +BackgroundTrans", "Reset Used:")
-	AFBGui.Add("Button", "x318 y55 w40 h15", "Dice").OnEvent("Click", nm_resetUsedDice)
-	AFBGui.Add("Button", "x318 y70 w40 h15", "Glitter").OnEvent("Click", nm_resetUsedGlitter)
+	AFBGui.Add("Text", "x185 y70 cRED +BackgroundTrans", "비활성화 조건:")
+	AFBGui.Add("Text", "x298 y42 +BackgroundTrans", "사용량 초기화:")
+	AFBGui.Add("Button", "x318 y55 w40 h15", "주사위").OnEvent("Click", nm_resetUsedDice)
+	AFBGui.Add("Button", "x318 y70 w40 h15", "반짝이").OnEvent("Click", nm_resetUsedGlitter)
 	;AFBGui.Add("Text", "x155 y40 +BackgroundTrans", "Set Limits")
 	AFBGui.Add("Button", "x170 y90 w10 h15", "?").OnEvent("Click", nm_AFBDiceLimitEnableHelpButton)
 	(GuiCtrl := AFBGui.Add("DropDownList", "x185 y88 w50 h120 vAFBDiceLimitEnableSel Disabled" (!AFBDiceEnable), ["Limit", "None"])).Text := AFBDiceLimitEnable ? "Limit" : "None", GuiCtrl.OnEvent("Change", nm_AFBDiceLimitEnable)
@@ -6035,15 +6035,15 @@ nm_autoFieldBoostGui(*){
 	(GuiCtrl := AFBGui.Add("DropDownList", "x185 y110 w50 h120 vAFBGlitterLimitEnableSel Disabled" (!AFBGlitterEnable), ["Limit", "None"])).Text := AFBGlitterLimitEnable ? "Limit" : "None", GuiCtrl.OnEvent("Change", nm_AFBGlitterLimitEnable)
 	AFBGui.Add("Button", "x170 y156 w10 h15", "?").OnEvent("Click", nm_AFBHoursLimitEnableHelpButton)
 	(GuiCtrl := AFBGui.Add("DropDownList", "x185 y152 w50 h120 vAFBHoursLimitEnableSel", ["Limit", "None"])).Text := AFBHoursLimitEnable ? "Limit" : "None", GuiCtrl.OnEvent("Change", nm_AFBHoursLimitEnable)
-	AFBGui.Add("Text", "x240 y90 +BackgroundTrans", "to")
-	AFBGui.Add("Text", "x305 y90 +BackgroundTrans", "Dice Used")
-	AFBGui.Add("Text", "x240 y113 +BackgroundTrans", "to")
-	AFBGui.Add("Text", "x305 y113 +BackgroundTrans", "Glitter Used")
-	AFBGui.Add("Text", "x240 y156 +BackgroundTrans", "to")
-	AFBGui.Add("Text", "x305 y156 +BackgroundTrans", "Hours")
+	AFBGui.Add("Text", "x240 y90 +BackgroundTrans", "~")
+	AFBGui.Add("Text", "x305 y90 +BackgroundTrans", "주사위 사용")
+	AFBGui.Add("Text", "x240 y113 +BackgroundTrans", "~")
+	AFBGui.Add("Text", "x305 y113 +BackgroundTrans", "반짝이 사용")
+	AFBGui.Add("Text", "x240 y156 +BackgroundTrans", "~")
+	AFBGui.Add("Text", "x305 y156 +BackgroundTrans", "시간")
 	(GuiCtrl := AFBGui.Add("Edit", "x255 y88 w45 h20 limit6 number vAFBDiceLimit Disabled" (!AFBDiceLimitEnable || !AFBDiceEnable), AFBDiceLimit)).Section := "Boost", GuiCtrl.OnEvent("Change", nm_saveConfig)
 	(GuiCtrl := AFBGui.Add("Edit", "x255 y110 w45 h20 limit6 number vAFBGlitterLimit Disabled" (!AFBGlitterLimitEnable || !AFBGlitterEnable), AFBGlitterLimit)).Section := "Boost", GuiCtrl.OnEvent("Change", nm_saveConfig)
-	AFBGui.Add("Text", "x185 y136 +BackgroundTrans", "Deactivate Field Boosting After:")
+	AFBGui.Add("Text", "x185 y136 +BackgroundTrans", "다음 시간 후 필드 부스트 중지:")
 	(GuiCtrl := AFBGui.Add("Edit", "x255 y152 w45 h20 limit6 Number vAFBHoursLimit Disabled" (!AFBHoursLimitEnable), AFBHoursLimit)).Section := "Boost", GuiCtrl.OnEvent("Change", nm_saveConfig)
 	;AFBGui.Add("Text", "x5 y123 +BackgroundTrans", "________________________________________________________")
 	AFBGui.Show("w360 h170")
@@ -6051,106 +6051,106 @@ nm_autoFieldBoostGui(*){
 nm_AFBHelpButton(*){
 	MsgBox "
 	(
-	PURPOSE:
-	This option will use the selected Dice, Glitter, and Field Boosters automatically to build and maintain a field boost for your current gathering field (as defined in the Main tab).
+	목적:
+	선택한 주사위, 반짝이, 필드 부스터를 자동으로 사용해서 현재 채집 필드(채집 탭에서 정한 필드)의 필드 부스트를 쌓고 유지합니다.
 
-	THIS DOES NOT:
-	* quickly build your boost multiplier up to x4.  If this is what you want then it is best to manually do this before using this feature.
-	* use items from your inventory.  You must include the Dice and Glitter on your hotbar and make sure the slots match the settings.
+	이 기능이 하지 않는 것:
+	* 부스트 배율을 x4까지 빠르게 올려 주지 않습니다. 그게 목적이라면 이 기능을 쓰기 전에 직접 올려 두는 것이 좋습니다.
+	* 인벤토리에서 아이템을 꺼내 쓰지 않습니다. 주사위와 반짝이를 단축바에 넣고 슬롯 번호가 설정과 맞는지 확인하세요.
 
-	HOW IT WORKS:
-	This field boost will be Re-buffed at the interval defined in the settings.
-	It will use the items that are selected in the following priority:
-	1) Free Field Booster, 2) Dice, 3) Glitter.
-	The Dice and Glitter item uses will be alternated so it can stack field boosts.
-	If there are any deactivation limits set, this option will disable itself once both the Dice and Glitter or the Hours limits have been reached.
+	작동 방식:
+	설정한 간격마다 필드 부스트를 다시 겁니다.
+	선택한 아이템을 다음 우선순위로 사용합니다:
+	1) 무료 필드 부스터, 2) 주사위, 3) 반짝이.
+	주사위와 반짝이는 번갈아 사용해서 필드 부스트를 중첩합니다.
+	비활성화 조건이 설정되어 있으면, 주사위와 반짝이 또는 시간 조건에 도달했을 때 이 옵션이 스스로 꺼집니다.
 
-	RECOMMENDATIONS:
-	It is highly recommended to disable all other macro options except your gathering field.
-	This will ensure you are actually benefiting from the use of your materials!
+	권장 사항:
+	채집 필드를 제외한 다른 매크로 옵션은 모두 끄는 것을 강력히 권장합니다.
+	그래야 재료를 쓴 만큼 실제로 이득을 볼 수 있습니다!
 
-	Please reference the various "?" buttons for additional information.
-	)", "Auto Field Boost Description"
+	자세한 내용은 각 "?" 버튼을 참고하세요.
+	)", "자동 필드 부스트 설명"
 }
 nm_AFBRebuffHelpButton(*){
-	MsgBox "This setting defines the time interval between each Field Boost buff.", "Re-Buff Field Boost"
+	MsgBox "필드 부스트 버프를 다시 거는 시간 간격을 정합니다.", "필드 부스트 재사용"
 }
 nm_AFBDiceEnableHelpButton(*){
 	MsgBox "
 	(
-	This setting indicates if you would like to use Field Dice (NOT Smooth or Loaded) to boost your current gathering field.
-	The Hotbar Slot indicates which slot on your hotbar contains these dice.
+	필드 주사위(Smooth나 Loaded 주사위 제외)로 현재 채집 필드를 부스트할지 정합니다.
+	단축바 슬롯은 이 주사위가 들어 있는 단축바 칸 번호입니다.
 
-	These Dice will be re-rolled until your your gathering field is boosted.
-	If Glitter is also selected the macro will alternate between using Dice and Glitter so it will stack Field Boost multipliers.
+	채집 필드가 부스트될 때까지 주사위를 계속 다시 굴립니다.
+	반짝이도 선택했다면 주사위와 반짝이를 번갈아 사용해서 필드 부스트 배율을 중첩합니다.
 
-	CAUTION!!
-	This can use up a lot of dice quickly!
-	If you would like to limit the number of dice used for this, then make sure to set a limit for them in the DEACTIVATION LIMITS.
-	)", "Enable Dice Use"
+	주의!!
+	주사위를 빠르게 많이 소모할 수 있습니다!
+	사용하는 주사위 수를 제한하려면 '비활성화 조건'에서 제한을 꼭 설정하세요.
+	)", "주사위 사용"
 }
 nm_AFBGlitterEnableHelpButton(*){
 	MsgBox "
 	(
-	This setting indicates if you would like to use Glitter to boost your current gathering field.
-	The Hotbar Slot indicates which slot on your hotbar contains these dice.
+	반짝이로 현재 채집 필드를 부스트할지 정합니다.
+	단축바 슬롯은 반짝이가 들어 있는 단축바 칸 번호입니다.
 
-	The macro will only attempt to use Glitter if you are currently in the field.
-	If Dice is also selected the macro will alternate between using Dice and Glitter so it will stack Field Boost multipliers.
-	)", "Enable Glitter Use"
+	매크로는 필드 안에 있을 때만 반짝이를 사용합니다.
+	주사위도 선택했다면 주사위와 반짝이를 번갈아 사용해서 필드 부스트 배율을 중첩합니다.
+	)", "반짝이 사용"
 }
 nm_AFBFieldEnableHelpButton(*){
 	MsgBox "
 	(
-	This setting indicates if you would like to use the Free Field Boosters (Blue, Red, or Mountain Top) to boost your current gathering field.
+	무료 필드 부스터(파란, 빨간, 산꼭대기)로 현재 채집 필드를 부스트할지 정합니다.
 
-	The macro will determine which Field Booster applies for your current gathering field and will use the Free Field Booster first if it available.
-	If this does not boost your gathering field, the macro will use Dice or Glitter instead (if enabled in settings).
-	)", "Enable Free Field Booster Use"
+	매크로가 현재 채집 필드에 맞는 필드 부스터를 판단해서, 사용할 수 있으면 무료 필드 부스터를 먼저 사용합니다.
+	채집 필드가 부스트되지 않으면 (설정에서 켠 경우) 주사위나 반짝이를 대신 사용합니다.
+	)", "무료 필드 부스터 사용"
 }
 nm_AFBDeactivationLimitsHelpButton(*){
 	MsgBox "
 	(
-	These settings are limits that you can set to deactivate (turn off) Auto Field Boost.
+	자동 필드 부스트를 끄는(비활성화하는) 조건입니다.
 
-	If any of the limits defined are met, then Auto Field Boost will be deactivated.
-	)", "Deactivation Limits"
+	설정한 조건 중 하나라도 충족되면 자동 필드 부스트가 꺼집니다.
+	)", "비활성화 조건"
 }
 nm_AFBDiceLimitEnableHelpButton(*){
 	MsgBox "
 	(
-	The setting of "Limit" will cause Auto Field Boost to become deactivated (turned off) after the specified total number of dice are used.
+	"Limit"으로 설정하면 지정한 개수만큼 주사위를 사용한 뒤 자동 필드 부스트가 꺼집니다.
 
-	The setting of "None" indicates that there is no Dice use limit.
-	The macro will continue to use Dice for as long as Auto Field Boost is enabled.
+	"None"은 주사위 사용 제한이 없다는 뜻입니다.
+	자동 필드 부스트가 켜져 있는 동안 계속 주사위를 사용합니다.
 
-	NOTE:
-	The counter for the used Dice is reset each time you activate Auto Field Boost, enable Dice, or press the Reset Used: 'Dice' button.
-	)", "Dice Limit Deactivation"
+	참고:
+	사용한 주사위 수는 자동 필드 부스트를 켜거나, 주사위를 켜거나, '사용량 초기화: 주사위' 버튼을 누를 때마다 초기화됩니다.
+	)", "주사위 제한 비활성화"
 }
 nm_AFBGlitterLimitEnableHelpButton(*){
 	MsgBox "
 	(
-	The setting of "Limit" will cause Auto Field Boost to become deactivated (turned off) after the specified total number of Glitter are used.
+	"Limit"으로 설정하면 지정한 개수만큼 반짝이를 사용한 뒤 자동 필드 부스트가 꺼집니다.
 
-	The setting of "None" indicates that there is no Glitter use limit.
-	The macro will continue to use Glitter for as long as Auto Field Boost is enabled.
+	"None"은 반짝이 사용 제한이 없다는 뜻입니다.
+	자동 필드 부스트가 켜져 있는 동안 계속 반짝이를 사용합니다.
 
-	NOTE:
-	The counter for the used Glitter is reset each time you activate Auto Field Boost, enable Glitter, or press the Reset Used: 'Glitter' button.
-	)", "Glitter Limit Deactivation"
+	참고:
+	사용한 반짝이 수는 자동 필드 부스트를 켜거나, 반짝이를 켜거나, '사용량 초기화: 반짝이' 버튼을 누를 때마다 초기화됩니다.
+	)", "반짝이 제한 비활성화"
 }
 nm_AFBHoursLimitEnableHelpButton(*){
 	MsgBox "
 	(
-	The setting of "Limit" will cause Auto Field Boost to become deactivated (turned off) after the specified total number of Hours have elapsed since starting the macro.
+	"Limit"으로 설정하면 매크로를 시작한 뒤 지정한 시간이 지나면 자동 필드 부스트가 꺼집니다.
 
-	The setting of "None" indicates that there is no Hours limit.
-	The macro will continue use Dice and/or Glitter (if enabled in settings) for as long as Auto Field Boost is enabled.
+	"None"은 시간 제한이 없다는 뜻입니다.
+	자동 필드 부스트가 켜져 있는 동안 (설정에서 켠 경우) 주사위와 반짝이를 계속 사용합니다.
 
-	NOTE:
-	The counter for the elapsed Hours is reset each time you stop the macro (F3).
-	)", "Hours Limit Deactivation"
+	참고:
+	경과 시간은 매크로를 정지(F3)할 때마다 초기화됩니다.
+	)", "시간 제한 비활성화"
 }
 nm_resetUsedDice(*){
 	global AFBdiceUsed:=0
@@ -6165,12 +6165,12 @@ nm_autoFieldBoostCheck(*){
 	if ((AutoFieldBoostActive := AFBGui["AutoFieldBoostActive"].Value) = 1) {
 		if (MsgBox("
 		(
-		You have selected to "Activate Automatic Field Boost".
+		"자동 필드 부스트 사용"을 선택했습니다.
 
-		If no DEACTIVATION LIMITS are set then this option will continue to use the selected items until they are completely gone.
+		비활성화 조건을 설정하지 않으면 선택한 아이템이 완전히 떨어질 때까지 계속 사용합니다.
 
-		Please make ABSOLUTELY SURE that the settings you have selected are correct!
-		)", "WARNING!!", 1) = "Ok")
+		선택한 설정이 정말 맞는지 반드시 확인하세요!
+		)", "경고!!", 1) = "Ok")
 		{
 			AFBGui["AutoFieldBoostActive"].Value := AutoFieldBoostActive := 1
 			IniWrite AFBdiceUsed:=0, "settings\nm_config.ini", "Boost", "AFBdiceUsed"
@@ -6239,7 +6239,7 @@ nm_BlackQuestCheck(*){
 	global
 	IniWrite (BlackQuestCheck := MainGui["BlackQuestCheck"].Value), "settings\nm_config.ini", "Quests", "BlackQuestCheck"
 	if (BlackQuestCheck = 1)
-		MsgBox "This option only works for the repeatable quests. You must first complete the main questline before this option will work properly.", "Black Bear Quest", "Owner" MainGui.Hwnd
+		MsgBox "이 옵션은 반복 퀘스트에서만 작동합니다. 메인 퀘스트라인을 먼저 끝내야 제대로 작동합니다.", "검은 곰 퀘스트", "Owner" MainGui.Hwnd
 }
 nm_BuckoQuestCheck(*){
 	global
@@ -6248,7 +6248,7 @@ nm_BuckoQuestCheck(*){
 	if ((BuckoQuestCheck = 1) && (AntPassCheck = 0)) {
 		IniWrite (MainGui["AntPassCheck"].Value := AntPassCheck := 1), "settings\nm_config.ini", "Collect", "AntPassCheck"
 		IniWrite (MainGui["AntPassAction"].Text := AntPassAction := "Pass"), "settings\nm_config.ini", "Collect", "AntPassAction"
-		MsgBox 'Ant Pass collection has been automatically enabled so the passes can be stockpiled for the "Picnic" quest.', "Bucko Bee Quest", "Owner" MainGui.Hwnd
+		MsgBox '"Picnic" 퀘스트를 위해 개미 패스를 모아 둘 수 있도록 개미 패스 수집이 자동으로 켜졌습니다.', "버코 벌 퀘스트", "Owner" MainGui.Hwnd
 	}
 	if BuckoQuestCheck
 		petalQuestDisclaimer()
@@ -6260,7 +6260,7 @@ nm_RileyQuestCheck(*){
 	if ((RileyQuestCheck = 1) && (AntPassCheck = 0)) {
 		IniWrite (MainGui["AntPassCheck"].Value := AntPassCheck := 1), "settings\nm_config.ini", "Collect", "AntPassCheck"
 		IniWrite (MainGui["AntPassAction"].Text := AntPassAction := "Pass"), "settings\nm_config.ini", "Collect", "AntPassAction"
-		MsgBox 'Ant Pass collection has been automatically enabled so the passes can be stockpiled for the "Picnic" quest.', "Riley Bee Quest", "Owner" MainGui.Hwnd
+		MsgBox '"Picnic" 퀘스트를 위해 개미 패스를 모아 둘 수 있도록 개미 패스 수집이 자동으로 켜졌습니다.', "라일리 벌 퀘스트", "Owner" MainGui.Hwnd
 	}
 	if RileyQuestCheck
 		petalQuestDisclaimer()
@@ -6378,10 +6378,10 @@ mp_UpdatePage(GuiCtrl?, *)
 	MainGui["MPageRight"].Enabled := (MPageIndex != 3)
 
 	If IsSet(GuiCtrl) {
-		MainGui["MPageNumberText"].Text := "Page " MPageIndex
+		MainGui["MPageNumberText"].Text := "페이지 " MPageIndex
 
 		Loop 3 {
-			MainGui["MHeader" A_Index "Text"].Text := "Cycle #" ((MPageIndex - 1) * 3 + A_Index)
+			MainGui["MHeader" A_Index "Text"].Text := "사이클 #" ((MPageIndex - 1) * 3 + A_Index)
 			i := A_Index
 			for v in ManualPlantersOptions {
 				Loop 3 {
@@ -6574,14 +6574,14 @@ mp_MPuffMode(*){
 		MainGui["MPuffModeA"].Value := 0
 		if (MsgBox("
 		(
-		Enabling 'Disable auto harvest' will cause the macro NOT to harvest the planter when ready.
+		'자동 수확 끄기'를 켜면 화분이 다 자라도 매크로가 수확하지 않습니다.
 
-		Instead, it will 'hold' the full-grown planter until you harvest it either manually or through remote control.
-		This option is designed for users trying to grow smoking planters for puffshroom runs, and allows you to check before harvesting.
-		More information on how to use this feature is available in the 'Disable auto harvest' ? Help button.
+		대신 직접 수확하거나 원격 제어로 수확할 때까지 다 자란 화분을 '보류'합니다.
+		퍼프쉬룸 런에 쓸 연기 나는 화분을 키우려는 사용자를 위한 옵션으로, 수확하기 전에 확인할 수 있습니다.
+		사용 방법은 '자동 수확 끄기'의 ? 도움말 버튼에서 자세히 볼 수 있습니다.
 
-		Do you wish to proceed with disabling auto harvest?
-		)", "WARNING!", 1) = "Ok")
+		자동 수확을 끄시겠습니까?
+		)", "경고!", 1) = "Ok")
 		{
 			MainGui["MPuffModeA"].Value := 1
 		} else {
@@ -6597,15 +6597,15 @@ mp_MPlanterGatherSwitch_(*){
 		MainGui["MPlanterGatherA"].Value := 0
 		if (MsgBox("
 		(
-		You have selected to "Gather only in planter field".
+		"화분 필드에서만 채집"을 선택했습니다.
 
-		Seleting this option will cause the macro to IGNORE the gathering fields specified in the Gather tab, and gather ONLY in planter fields for the slots you select using this option instead.
+		이 옵션을 켜면 매크로가 채집 탭에서 정한 채집 필드를 무시하고, 이 옵션으로 고른 슬롯의 화분 필드에서만 채집합니다.
 
-		This option can result in faster planter growth depending on your polar power, but will also result in less pollen/honey collection overall.
-		More information on how to use this feature is available in the 'Gather in planter field' ? Help button.
+		벌의 polar power에 따라 화분이 더 빨리 자랄 수 있지만, 전체 꽃가루/꿀 수집량은 줄어듭니다.
+		사용 방법은 '화분 필드에서 채집'의 ? 도움말 버튼에서 자세히 볼 수 있습니다.
 
-		Do you wish to proceed with gathering in planter field?
-		)", "WARNING!", 1) = "Ok")
+		화분 필드에서 채집하시겠습니까?
+		)", "경고!", 1) = "Ok")
 		{
 			MainGui["MPlanterGatherA"].Value := 1
 		} else {
@@ -6617,37 +6617,37 @@ mp_MPlanterGatherSwitch_(*){
 nm_MPuffModeHelp(*){ ; disable auto harvest information for manual planters
 	MsgBox "
 	(
-	DESCRIPTION:
-	This option is designed for users trying to grow smoking planters for puffshrooms.
-	Enabling it for a planter slot will cause the macro NOT to harvest the planter.
-	Instead, it will 'hold' the planter until you harvest and clear it either manually or through remote control.
-	This allows you to check whether it is smoking before harvesting.
+	설명:
+	퍼프쉬룸에 쓸 연기 나는 화분을 키우려는 사용자를 위한 옵션입니다.
+	화분 슬롯에 이 옵션을 켜면 매크로가 그 화분을 수확하지 않습니다.
+	대신 직접 수확하거나 원격 제어로 수확하고 비울 때까지 화분을 '보류'합니다.
+	수확하기 전에 연기가 나는지 확인할 수 있습니다.
 
-	To use this feature:
-	- Choose which slots to disable auto harvest for, depending on how many planters you wish to use for puffshrooms versus loot or nectar.
-	- If you have set up a Discord webhook and would like a ping and screenshot of the planter when full grown, select Planter Progress in Natro Status tab > Change Discord Settings.
-	- When ready, either:
-	 - harvest manually in game, clear the planter in the Planter Timers pop-up (F5), and move to next cycle by pressing + in the planter tab
-	 - or do nothing if the planter is smoking and you wish to keep holding it.
-	- If you turn off 'Disable Auto Harvest' or switch to Planters Plus mode, the macro will harvest any planters marked holding or smoking.
+	사용 방법:
+	- 퍼프쉬룸용 화분과 전리품/넥타용 화분 개수에 맞춰 자동 수확을 끌 슬롯을 고르세요.
+	- 디스코드 웹훅을 설정했고 화분이 다 자랐을 때 멘션과 스크린샷을 받고 싶다면, 상태 탭 > 디스코드 설정 변경에서 Planter Progress를 선택하세요.
+	- 준비되면 다음 중 하나를 하세요:
+	 - 게임에서 직접 수확하고, 화분 타이머 창(F5)에서 화분을 비운 뒤, 화분 탭의 + 버튼으로 다음 사이클로 넘어가기
+	 - 화분에서 연기가 나고 계속 보류하고 싶다면 아무것도 하지 않기
+	- '자동 수확 끄기'를 해제하거나 Planters+ 모드로 바꾸면 보류 중이거나 연기 나는 화분을 모두 수확합니다.
 
-	Advanced options:
-	If you have set up remote control, after receiving a ping you can also optionally set your planter to smoking to help you keep track, or release from hold and plant next using these commands:
+	고급 옵션:
+	원격 제어를 설정했다면 멘션을 받은 뒤 아래 명령으로 화분을 '연기 남'으로 표시하거나, 보류를 풀고 다음 화분을 심을 수 있습니다:
 	- ?planter smoking [1][2][3]
 	- ?planter harvest [1][2][3]
-	See these planter commands and your planter status using ?planter
+	?planter 명령으로 화분 명령어와 현재 화분 상태를 볼 수 있습니다.
 
-	See our Discord server for more details on how to set up and use webhook or remote control!
-	)", "Disable auto harvest", 0x40000
+	웹훅과 원격 제어 설정 방법은 디스코드 서버에서 자세히 확인하세요!
+	)", "자동 수확 끄기", 0x40000
 }
 nm_MPlanterGatherHelp(*){ ; gather in planter field information for manual planters
 	MsgBox "
 	(
-	DESCRIPTION:
-	Gather in planter field will enable you to gather only in the fields where planters are placed, instead of the fields selected in your gather tab.
-	You can choose which planter slots you wish to gather in. If you choose more than one planter slot to gather in, the macro will rotate between each selected slot.
-	If there are no slots available for planter gather (none selected, none with planters, or all 'holding' if 'disable auto harvest' mode is also selected), the macro will revert to gathering in the fields specified in the gather tab.
-	)", "Gather in planter field", 0x40000
+	설명:
+	화분 필드에서 채집을 켜면 채집 탭에서 고른 필드 대신 화분이 놓인 필드에서만 채집합니다.
+	채집할 화분 슬롯을 고를 수 있습니다. 여러 슬롯을 고르면 선택한 슬롯을 번갈아 가며 채집합니다.
+	채집할 수 있는 슬롯이 없으면(선택 안 함, 화분 없음, 또는 '자동 수확 끄기' 모드에서 모두 '보류' 중) 채집 탭에서 정한 필드로 돌아가 채집합니다.
+	)", "화분 필드에서 채집", 0x40000
 }
 nm_MHarvestInterval(GuiCtrl, *){
 	global MHarvestInterval
@@ -6942,14 +6942,14 @@ ba_gotoPlanterFieldSwitch_(*){
 		MainGui["GotoPlanterField"].Value := 0
 		if (MsgBox("
 		(
-		You have selected to "Only Gather in Planter Field".
+		"화분 필드에서만 채집"을 선택했습니다.
 
-		I understand that by selecting this option will cause the macro to IGNORE the gathering fields specified in the Main tab.
+		이 옵션을 켜면 매크로가 채집 탭에서 정한 채집 필드를 무시한다는 것을 이해합니다.
 
-		Enabling this option will make you gather in a field that contains a planter as selected by Planters+ instead.
+		대신 Planters+가 고른 화분이 있는 필드에서 채집합니다.
 
-		I understand that this option will result in gathering Nectar much faster but will also result in less pollen/honey collection overall.
-		)", "WARNING!!", 1) = "Ok")
+		이 옵션을 쓰면 넥타는 훨씬 빨리 모이지만 전체 꽃가루/꿀 수집량은 줄어든다는 것을 이해합니다.
+		)", "경고!!", 1) = "Ok")
 		{
 			MainGui["GotoPlanterField"].Value := 1
 		} else {
@@ -6965,12 +6965,12 @@ ba_gatherFieldSippingSwitch_(*){
 		MainGui["GatherFieldSipping"].Value := 0
 		if (MsgBox("
 		(
-		You have selected to "Gather Field Nectar Sipping".
+		"채집 필드에서 넥타 흡수"를 선택했습니다.
 
-		This option will force planters to always be placed in your current gathering field if you need the nectar type that field provides.
-		This is done regardless of the allowed field selections.
-		This will allow your bees to sip from the planter and greatly increase the amount of nectar gained.
-		)", "INFORMATION", 1) = "Ok")
+		현재 채집 필드가 주는 넥타가 필요하면 항상 그 필드에 화분을 놓습니다.
+		사용할 필드 선택과 관계없이 그렇게 합니다.
+		벌이 화분에서 넥타를 흡수해서 얻는 넥타 양이 크게 늘어납니다.
+		)", "안내", 1) = "Ok")
 		{
 			MainGui["GatherFieldSipping"].Value := 1
 		} else {
@@ -7655,14 +7655,14 @@ nm_HiveBees(GuiCtrl, *){
 nm_HiveBeesHelp(*){
 	MsgBox "
 	(
-	DESCRIPTION:
-	Enter the number of Bees you have in your Hive.
-	This doesn't have to be exactly the same as your in-game amount, but the macro will use this value to determine whether it can travel to the 35 Bee Zone, use the Red Cannon, etc.
+	설명:
+	벌집에 있는 벌의 수를 입력하세요.
+	게임 속 수와 정확히 같을 필요는 없지만, 매크로는 이 값으로 35마리 구역에 갈 수 있는지, 빨간 대포를 쓸 수 있는지 등을 판단합니다.
 
-	NOTE:
-	Lowering this number will increase the time your character waits at hive after converting or before going to battle.
-	If you notice that your bees don't finish converting or haven't recovered to fight mobs, reduce this value but keep it above 35 to enable access to all areas in the map.
-	)", "Hive Bees", 0x40000
+	참고:
+	이 숫자를 낮추면 변환 후나 전투 전에 벌집에서 기다리는 시간이 늘어납니다.
+	벌이 변환을 다 끝내지 못하거나 몬스터와 싸울 만큼 회복하지 못한다면 이 값을 줄이되, 맵의 모든 구역에 갈 수 있도록 35 이상으로 유지하세요.
+	)", "벌 수", 0x40000
 }
 nm_AnnounceGuidWarn(GuiCtrl, *){
 	global AnnounceGuidingStar
@@ -7679,7 +7679,7 @@ nm_AnnounceGuidWarn(GuiCtrl, *){
 		When enabled, the macro will send a message to the Roblox chat reading <<Guiding Star in (field) until __:mm>> when the "Guiding star in (field)" text is detected on the bottom right of your screen.
 
 		Pressing "Cancel" will disable this feature.
-		)", "Announce Guiding Star", 0x40031)="Ok")
+		)", "인도의 별 알림", 0x40031)="Ok")
 			IniWrite (GuiCtrl.Value := AnnounceGuidingStar := 1), "settings\nm_config.ini", "Settings", "AnnounceGuidingStar"
 		 else 
 			IniWrite (GuiCtrl.Value := AnnounceGuidingStar := 0), "settings\nm_config.ini", "Settings", "AnnounceGuidingStar"
@@ -7689,23 +7689,23 @@ nm_HideErrorsWarn(GuiCtrl, *){
 	global HideErrors
 	if GuiCtrl.Value = 1 {
 		IniWrite(1, "settings\nm_config.ini", "Settings", "HideErrors")
-		Msgbox("The macro will now restart to apply this change.", "Restarting to apply changes", 0x40040)
+		Msgbox("변경 사항을 적용하려고 매크로를 다시 시작합니다.", "변경 사항 적용을 위해 다시 시작", 0x40040)
 	} else {
 		if (MsgBox("
 		(
-		WARNING:
-		Disabling this feature will make all errors appear.
-		This may cause the macro to freeze or behave unpredictably.
+		경고:
+		이 기능을 끄면 모든 오류가 표시됩니다.
+		매크로가 멈추거나 예상과 다르게 동작할 수 있습니다.
 
-		You should only disable this if you understand what you're doing or if you're instructed to by someone who does.
+		무엇을 하는지 잘 알거나, 잘 아는 사람이 시킨 경우에만 끄세요.
 
-		DESCRIPTION:
-		When this feature is disabled, any error will be shown instead of being automatically hidden and skipped.
+		설명:
+		이 기능을 끄면 오류를 자동으로 숨기고 넘어가는 대신 모두 화면에 표시합니다.
 
-		The macro will restart to apply the changes.
+		변경 사항을 적용하려고 매크로를 다시 시작합니다.
 
-		Pressing "Cancel" will leave this feature enabled.
-		)", "Hide Errors", 0x40031)="Ok")
+		"취소"를 누르면 이 기능이 켜진 상태로 남습니다.
+		)", "오류 숨기기", 0x40031)="Ok")
 			IniWrite(0, "settings\nm_config.ini", "Settings", "HideErrors")
 		else {
 			GuiCtrl.Value := 1
@@ -7717,11 +7717,11 @@ nm_HideErrorsWarn(GuiCtrl, *){
 nm_ResetConfig(*){
 	if (MsgBox("
 	(
-	Are you sure you want to reset ALL Natro settings?
-	This will set all settings (Gather, Planters, Boost, Quests, etc.) to the default AND reset all timers (Collect/Kill, Planters, etc.), as if you freshly started the macro.
+	정말 Natro의 모든 설정을 초기화하시겠습니까?
+	모든 설정(채집, 화분, 부스트, 퀘스트 등)을 기본값으로 되돌리고 모든 타이머(수집/처치, 화분 등)도 초기화합니다. 매크로를 처음 시작한 것과 같은 상태가 됩니다.
 
-	If you want to proceed, click 'Yes'. Backup your 'settings' folder if you're unsure.
-	)", "Reset Settings", 0x40034 " Owner" MainGui.Hwnd) = "Yes")
+	계속하려면 '예'를 누르세요. 확실하지 않다면 'settings' 폴더를 백업해 두세요.
+	)", "설정 초기화", 0x40034 " Owner" MainGui.Hwnd) = "Yes")
 	{
 		DirDelete A_WorkingDir "\settings"
 		return stop()
@@ -7735,7 +7735,7 @@ nm_ResetFieldDefaultGUI(*){
 			FieldDefaultGui.Destroy(), FieldDefaultGui := ""
 	}
 	GuiClose()
-	FieldDefaultGui := Gui("+AlwaysOnTop -MinimizeBox +Owner" MainGui.Hwnd, "Reset Field Defaults")
+	FieldDefaultGui := Gui("+AlwaysOnTop -MinimizeBox +Owner" MainGui.Hwnd, "필드 기본값 초기화")
 	FieldDefaultGui.OnEvent("Close", GuiClose)
 	FieldDefaultGui.SetFont("s9 cDefault Norm", "Tahoma")
 	i := 0
@@ -7761,25 +7761,25 @@ nm_ResetFieldDefault(GuiCtrl, *){
 		{
 			if (MsgBox(
 			(
-			"Reset " k " default settings to these standard settings?
+			"" k " 필드의 기본 설정을 아래 표준 설정으로 되돌리시겠습니까?
 
-			Pattern Shape: " v["pattern"] "
-			Pattern Length: " v["size"] "
-			Pattern Width: " v["width"] "
-			Pattern Invert F/B: " (v["invertFB"] ? "Enabled" : "Disabled") "
-			Pattern Invert L/R: " (v["invertLR"] ? "Enabled" : "Disabled") "
+			패턴 모양: " v["pattern"] "
+			패턴 길이: " v["size"] "
+			패턴 너비: " v["width"] "
+			패턴 앞뒤 반전: " (v["invertFB"] ? "Enabled" : "Disabled") "
+			패턴 좌우 반전: " (v["invertLR"] ? "Enabled" : "Disabled") "
 			Shift-Lock: " (v["shiftlock"] ? "Enabled" : "Disabled") "
 
-			Until Mins: " v["gathertime"] "
-			Until Pack: " v["percent"] "%
-			To Hive By: " v["convert"] "
+			종료 조건 분: " v["gathertime"] "
+			종료 조건 가방: " v["percent"] "%
+			벌집 복귀 방법: " v["convert"] "
 
-			Rotate Camera Direction: " v["camera"] "
-			Rotate Camera Turns: " v["turns"] "
+			카메라 회전 방향: " v["camera"] "
+			카메라 회전 횟수: " v["turns"] "
 
-			Sprinkler Location: " v["sprinkler"] "
-			Sprinkler Distance: " v["distance"]
-			), "Reset Field Defaults", 0x40034 " Owner" MainGui.Hwnd) = "Yes")
+			스프링클러 위치: " v["sprinkler"] "
+			스프링클러 거리: " v["distance"]
+			), "필드 기본값 초기화", 0x40034 " Owner" MainGui.Hwnd) = "Yes")
 			{
 				FieldDefault[k]["pattern"]:=v["pattern"]
 				FieldDefault[k]["size"]:=v["size"]
@@ -7797,7 +7797,7 @@ nm_ResetFieldDefault(GuiCtrl, *){
 				FieldDefault[k]["drift"]:=v["drift"]
 				for i,j in FieldDefault[k]
 					IniWrite j, "settings\field_config.ini", k, i
-				MsgBox "Changed " k " field defaults back to their standard settings!", "Reset Field Defaults", 0x40040 " Owner" MainGui.Hwnd
+				MsgBox "Changed " k " field defaults back to their standard settings!", "필드 기본값 초기화", 0x40040 " Owner" MainGui.Hwnd
 			}
 
 			break
@@ -7806,9 +7806,9 @@ nm_ResetFieldDefault(GuiCtrl, *){
 }
 nm_ResetAllFieldDefaults(*){
 	global FieldDefault, StandardFieldDefault
-	if (MsgBox("Are you sure you want to reset all field default settings to their standard settings?", "Reset Field Defaults", 0x40034 " Owner" MainGui.Hwnd) = "Yes")
+	if (MsgBox("정말 모든 필드의 기본 설정을 표준 설정으로 초기화하시겠습니까?", "필드 기본값 초기화", 0x40034 " Owner" MainGui.Hwnd) = "Yes")
 	{
-		if (MsgBox("ARE YOU SUPER DUPER SURE?", "Reset Field Defaults", 0x40034 " Owner" MainGui.Hwnd) = "Yes")
+		if (MsgBox("정말정말 확실합니까?", "필드 기본값 초기화", 0x40034 " Owner" MainGui.Hwnd) = "Yes")
 		{
 			ini := ""
 			for k,v in StandardFieldDefault
@@ -7824,14 +7824,14 @@ nm_ResetAllFieldDefaults(*){
 
 			file := FileOpen(A_WorkingDir "\settings\field_config.ini", "w-d"), file.Write(ini), file.Close()
 
-			MsgBox "Changed all field defaults back to their standard settings!", "Reset Field Defaults", 0x40040 " Owner" MainGui.Hwnd
+			MsgBox "모든 필드 기본값을 표준 설정으로 되돌렸습니다!", "필드 기본값 초기화", 0x40040 " Owner" MainGui.Hwnd
 		}
 	}
 }
 nm_testReconnect(*){
 	CloseRoblox()
 	if (DisconnectCheck(1) = 1)
-		MsgBox "Success!", "Reconnect Test", 0x1000
+		MsgBox "성공!", "재접속 테스트", 0x1000
 }
 /**
  * @see {https://devforum.roblox.com/t/parsing-deeplink-information-from-a-private-server-link-with-the-newer-format/3464724}
@@ -7893,13 +7893,13 @@ nm_ReconnectMethod(GuiCtrl, *){
 	{
 		if (MsgBox("
 		(
-		Setting Join Method to 'Browser' is not recommended!
+		접속 방식을 'Browser'로 설정하는 것은 권장하지 않습니다!
 
-		Even if you have a problem with the 'Deeplink' method, fixing it is a much better option than using the 'Browser' method.
-		Read [?] for more information!
+		'Deeplink' 방식에 문제가 있더라도 'Browser' 방식을 쓰는 것보다 문제를 고치는 편이 훨씬 낫습니다.
+		자세한 내용은 [?]를 읽어 보세요!
 
-		Are you sure you want to change this?
-		)", "Join Method", 0x1034 " T60 Owner" MainGui.Hwnd) = "Yes")
+		정말 바꾸시겠습니까?
+		)", "접속 방식", 0x1034 " T60 Owner" MainGui.Hwnd) = "Yes")
 			i := 1
 		else
 			return
@@ -7920,10 +7920,10 @@ nm_ClaimMethod(GuiCtrl, *){
 	{
 		if (MsgBox("
 		(
-		Using 'Detect' might have the possiblity to incorrectly detect hive slots if the red arrows are being blocked by something. The most common example is a tool, such as Tide Popper.
+		빨간 화살표가 도구 등에 가려지면 'Detect'가 벌집 칸을 잘못 감지할 수 있습니다. 대표적인 예가 Tide Popper 같은 도구입니다.
 
-		Are you sure you want to use 'Detect'?
-		)", "Claim Hive Method", 0x1034 " T60 Owner" MainGui.Hwnd) = "Yes")
+		정말 'Detect'를 사용하시겠습니까?
+		)", "벌집 선택 방식", 0x1034 " T60 Owner" MainGui.Hwnd) = "Yes")
 			i := 1
 		else
 			return
@@ -7990,29 +7990,29 @@ nm_setReconnectMin(GuiCtrl, *){
 nm_ReconnectMethodHelp(*){ ; join method information
 	MsgBox "
 	(
-	DESCRIPTION:
-	This option lets you choose between 'Deeplink' and 'Browser' reconnect methods.
+	설명:
+	재접속 방식을 'Deeplink'와 'Browser' 중에서 고릅니다.
 
-	'Deeplink' is the recommended method: it's faster (skips the browser step completely) and works with the Roblox Store app.
-	It can also join BSS directly without the need for a redirecting game like BSS Rejoin. You can search "Roblox Developer Deeplinking" online for more info.
+	'Deeplink'(권장): 브라우저 단계를 건너뛰어 더 빠르고, 로블록스 스토어 앱에서도 작동합니다.
+	BSS Rejoin 같은 중간 게임 없이 BSS에 바로 들어갈 수 있습니다. 자세한 내용은 "Roblox Developer Deeplinking"을 검색해 보세요.
 
-	'Browser' should only be used when 'Deeplink' does not work.
-	This is the old/legacy method of reconnecting: it can have inconsistencies between browsers (e.g. failure to close tabs, Roblox not logged in)
-	and you will not be able to join a public server directly ('Deeplink' is forced when joining public servers).
-	)", "Join Method", 0x40000
+	'Browser'는 'Deeplink'가 작동하지 않을 때만 쓰세요.
+	예전 재접속 방식으로, 브라우저마다 동작이 다를 수 있고(탭이 안 닫힘, 로블록스 로그인 안 됨 등)
+	공개 서버에 바로 들어갈 수 없습니다(공개 서버 접속 시에는 'Deeplink'를 강제로 사용).
+	)", "접속 방식", 0x40000
 }
 nm_ClaimMethodHelp(*){ ; join method information
 	MsgBox "
 	(
-	DESCRIPTION:
-	This option lets you choose between 'Detect' and 'To Slot' Hive Claiming.
+	설명:
+	벌집 차지 방식을 'Detect'와 'To Slot' 중에서 고릅니다.
 
-	'To Slot' is the more reliable option out of the bunch, this will go straight to the set hive slot without any concern as to if it's claimed or not.
-	This is the best choice if you are in a private server.
+	'To Slot'이 더 안정적인 방식으로, 차지됐는지 신경 쓰지 않고 설정한 벌집 칸으로 바로 갑니다.
+	비공개 서버라면 이 방식이 가장 좋습니다.
 
-	'Detect' is only recommended if you are playing in a public server for speed.
-	It won't work if the red arrows pointing to unclaimed hive slots are covered, which can happen with tools like Tide Popper or Dark Scythe.
-	)", "Claim Method", 0x40000
+	'Detect'는 공개 서버에서 속도를 위해서만 권장합니다.
+	빈 벌집 칸을 가리키는 빨간 화살표가 가려지면 작동하지 않으며, Tide Popper나 Dark Scythe 같은 도구 때문에 그럴 수 있습니다.
+	)", "벌집 선택 방식", 0x40000
 }
 nm_ReconnectTimeHelp(*){
 	global ReconnectHour, ReconnectMin, ReconnectInterval
@@ -8037,32 +8037,32 @@ nm_ReconnectTimeHelp(*){
 			hhmmReconnectUTC := FormatTime(time, "HH:mm")
 			time := DateAdd(time, s, "S")
 			hhmmReconnectLOC := FormatTime(time, "HH:mm")
-			ReconnectTimeString.="`n" hhmmReconnectUTC " UTC = Local Time: " hhmmReconnectLOC
+			ReconnectTimeString.="`n" hhmmReconnectUTC " UTC = 현지 시간: " hhmmReconnectLOC
 		}
 	}
 
 	MsgBox
 	(
-	"DEFINITION:
-	UTC is the time standard commonly used across the world.
-	The world's timing centers have agreed to keep their time scales closely synchronized - or coordinated - therefore the name Coordinated Universal Time.
+	"정의:
+	UTC는 전 세계에서 널리 쓰이는 시간 표준입니다.
+	세계 각국의 시간 기관이 시간 척도를 긴밀하게 맞추기(협정하기)로 했기 때문에 협정 세계시(Coordinated Universal Time)라고 부릅니다.
 
-	Why use UTC?
-	This allows all players on the same server to enter the same time value into the GUI regardless of the local timezone.
+	왜 UTC를 쓰나요?
+	같은 서버의 모든 플레이어가 각자의 시간대와 상관없이 GUI에 같은 시간 값을 입력할 수 있습니다.
 
-	TIME NOW:
-	Local Time: " hhmmLOC " (UTC" o " hours) = UTC Time: " hhmmUTC "
+	현재 시각:
+	현지 시간: " hhmmLOC " (UTC" o " 시간) = UTC 시간: " hhmmUTC "
 
-	RECONNECT TIMES: " ReconnectTimeString
-	), "Coordinated Universal Time (UTC)", 0x40000 " Owner" MainGui.Hwnd
+	재접속 시각: " ReconnectTimeString
+	), "협정 세계시 (UTC)", 0x40000 " Owner" MainGui.Hwnd
 }
 nm_PublicFallbackHelp(*){ ; public fallback information
 	MsgBox "
 	(
-	DESCRIPTION:
-	When this option is enabled, the macro will revert to attempting to join a Public Server if your Server Link failed three times.
-	Otherwise, it will keep trying the Server Link you entered above until it succeeds.
-	)", "Public Server Fallback", 0x40000
+	설명:
+	이 옵션을 켜면 서버 링크로 접속을 세 번 실패했을 때 공개 서버 접속을 시도합니다.
+	끄면 성공할 때까지 위에 입력한 서버 링크로 계속 시도합니다.
+	)", "공개 서버 대체 접속", 0x40000
 }
 nm_UpdateDetectedApplication(*){	; detected roblox link type
 	local robloxtype := nm_DetectRobloxType()
@@ -8076,29 +8076,29 @@ nm_UpdateDetectedApplication(*){	; detected roblox link type
 nm_DetectedApplicationHelp(*){ ; detected application information
 	MsgBox "
 	(
-	DESCRIPTION:
-	This shows if you are using Web or UWP Roblox.
-	If you have multiple Roblox versions installed (including bootstrappers such as Bloxstrap), these are added to the 'roblox' link type.
+	설명:
+	웹 버전과 UWP 버전 로블록스 중 무엇을 쓰고 있는지 보여 줍니다.
+	여러 로블록스 버전(Bloxstrap 같은 부트스트래퍼 포함)이 설치되어 있으면 'roblox' 링크 유형에 추가됩니다.
 
-	IMPORTANT:
-	Natro Macro currently does not support UWP Roblox due to a recent update!
-	)", "Detected Application", 0x40000
+	중요:
+	최근 업데이트로 인해 Natro Macro는 현재 UWP 버전 로블록스를 지원하지 않습니다!
+	)", "감지된 프로그램", 0x40000
 }
 nm_FPSUnlockerHelp(*) {
     MsgBox "
     (
-    "UWP" or "Web" Roblox refers to the difference between the Microsoft Store version (UWP) and the Roblox Player downloaded from the official website. 
-    You must use the web version, as the macro currently does not support UWP version.
+    "UWP"와 "Web" 로블록스는 마이크로소프트 스토어 버전(UWP)과 공식 웹사이트에서 받은 로블록스 플레이어의 차이를 말합니다.
+    매크로는 현재 UWP 버전을 지원하지 않으므로 웹 버전을 써야 합니다.
 
-To reset your Roblox framerate cap without the macro, follow these steps:
+매크로 없이 로블록스 프레임 제한을 초기화하려면:
 
-1. Open Roblox and join any game/server
-2. Open settings (ESC)
-3. Change Maximum Frame Rate to a different value
+1. 로블록스를 열고 아무 게임/서버에 들어갑니다
+2. 설정(ESC)을 엽니다
+3. 최대 프레임 속도(Maximum Frame Rate)를 다른 값으로 바꿉니다
 
-    The macro is able to do this by interacting with the launcher's XML file (GlobalSettings_*.xml).
-    That file does not contain any personal data, and the macro never sends or shares your information externally.
-    )", "FPS Unlocker", 0x40000
+    매크로는 런처의 XML 파일(GlobalSettings_*.xml)을 수정해서 이 작업을 합니다.
+    이 파일에는 개인 정보가 없으며, 매크로는 사용자 정보를 외부로 보내거나 공유하지 않습니다.
+    )", "FPS 언락커", 0x40000
 }
 nm_moveSpeed(GuiCtrl, *){
 	global MoveSpeedNum
@@ -8120,15 +8120,15 @@ nm_moveSpeed(GuiCtrl, *){
 nm_NewWalkHelp(*){ ; movespeed correction information
 	MsgBox "
 	(
-	DESCRIPTION:
-	When this option is enabled, the macro will detect your Haste, Bear Morph, Coconut Haste, Haste+, Oil and Super Smoothie values real-time.
-	Using this information, it will calculate the distance you have moved and use that for more accurate movements.
-	If working as intended, this option will dramatically reduce drift and make Traveling anywhere in game much more accurate.
+	설명:
+	이 옵션을 켜면 가속, 곰 변신, 코코넛 가속, 가속+, 오일, 슈퍼 스무디 수치를 실시간으로 감지합니다.
+	이 정보로 이동한 거리를 계산해서 더 정확하게 움직입니다.
+	제대로 작동하면 드리프트가 크게 줄고 게임 안 어디로든 훨씬 정확하게 이동합니다.
 
-	IMPORTANT:
-	If you have this option enabled, make sure your 'Movement Speed' is EXACTLY as shown in BSS Settings menu without haste or other temporary buffs (e.g. write 33.6 as 33.6 without any rounding).
-	Also, it is ESSENTIAL that your Display Scale is 100%, otherwise the buffs will not be detected properly.
-	)", "MoveSpeed Correction", 0x40000
+	중요:
+	이 옵션을 켰다면 '이동 속도'를 가속이나 다른 일시 버프 없이 BSS 설정 메뉴에 표시된 값과 정확히 같게 입력하세요(예: 33.6은 반올림 없이 33.6).
+	또한 디스플레이 배율이 반드시 100%여야 버프를 제대로 감지할 수 있습니다.
+	)", "이동 속도 보정", 0x40000
 }
 nm_MoveMethod(GuiCtrl, *){
 	global MoveMethod
@@ -8180,14 +8180,14 @@ nm_ReleaseChannel(GuiCtrl, *){
 		if MsgBox(
 		(
 		'
-		WARNING:
-		Switching to the beta release channel may expose your macro to more bugs than normal. This can cause your macro to function unexpectedly.
+		경고:
+		베타 업데이트 채널로 바꾸면 평소보다 버그를 더 많이 만날 수 있고, 매크로가 예상과 다르게 동작할 수 있습니다.
 		
-		You will need to restart the macro to fetch beta updates (if any exist)
+		베타 업데이트를 받으려면(있는 경우) 매크로를 다시 시작해야 합니다.
 
-		Only enable this feature if you know what you are doing!
+		무엇을 하는지 잘 알 때만 이 기능을 켜세요!
 		'
-		), "Release Channel", 0x40031) != "Ok"
+		), "업데이트 채널", 0x40031) != "Ok"
 			return
 	}
 
@@ -8203,7 +8203,7 @@ nm_BitterberryFeeder(*)
 {
 	if !GetRobloxHWND()
 	{
-		MsgBox "You must have Bee Swarm Simulator open to use this!", "Bitterberry Auto-Feeder", 0x40030 " T20"
+		MsgBox "이 기능을 쓰려면 벌때 시뮬레이터가 켜져 있어야 합니다!", "쓴베리 자동 먹이기", 0x40030 " T20"
 		return
 	}
 
@@ -8352,7 +8352,7 @@ nm_BasicEggHatcher(*)
 {
 	if !GetRobloxHWND()
 	{
-		MsgBox "You must have Bee Swarm Simulator open to use this!", "Basic Bee Replacement Program", 0x40030 " T20"
+		MsgBox "이 기능을 쓰려면 벌때 시뮬레이터가 켜져 있어야 합니다!", "기본 벌 교체 프로그램", 0x40030 " T20"
 		return
 	}
 
@@ -8518,7 +8518,7 @@ nm_GenerateBeeList(*)
 
 	if !GetRobloxHWND()
 	{
-		MsgBox "You must have Bee Swarm Simulator open to use this!", "Export Bee List", 0x40030 " T20"
+		MsgBox "이 기능을 쓰려면 벌때 시뮬레이터가 켜져 있어야 합니다!", "벌 목록 내보내기", 0x40030 " T20"
 		return
 	}
 
@@ -8651,7 +8651,7 @@ nm_GenerateBeeList(*)
 	str := RTrim(str, ",") "}"
 
 	A_Clipboard := str
-	MsgBox "Copied Bee List to clipboard!`nPaste the output into the '/hive import' command of Hive Builder to view your hive!", "Export Bee List", 0x40040 " T20"
+	MsgBox "벌 목록을 클립보드에 복사했습니다!`nHive Builder의 '/hive import' 명령에 붙여 넣으면 벌집을 볼 수 있습니다!", "벌 목록 내보내기", 0x40040 " T20"
 }
 nm_BSSCalculators(*){
 	global
@@ -8660,14 +8660,14 @@ nm_BSSCalculators(*){
 			CalculatorsGui.Destroy(), CalculatorsGui := ""
 	}
 	GuiClose()
-	CalculatorsGui := Gui("+AlwaysOnTop -MinimizeBox +Owner" MainGui.Hwnd, "BSS Calculators")
+	CalculatorsGui := Gui("+AlwaysOnTop -MinimizeBox +Owner" MainGui.Hwnd, "BSS 계산기")
 	CalculatorsGui.OnEvent("Close", GuiClose)
 	CalculatorsGui.SetFont("s8 cDefault Bold", "Tahoma")
-	CalculatorsGui.Add("Button", "x10 y10 w120 h30", "Ticket Shop Calculator").OnEvent("Click", nm_TicketShopCalculatorButton)
-	CalculatorsGui.Add("Button", "xp yp+35 wp hp", "SSA Calculator").OnEvent("Click", nm_SSACalculatorButton)
-	CalculatorsGui.Add("Button", "xp yp+35 wp hp", "Bond Calculator").OnEvent("Click", nm_BondCalculatorButton)
-	CalculatorsGui.Add("Button", "xp yp+35 wp hp", "Beequip Chances").OnEvent("Click", nm_BeequipChancesButton)
-	CalculatorsGui.Add("Text", "x10 yp+35 wp cGray BackgroundTrans Wrap", "Credits to SP and gyhkijffk for these calculators!")
+	CalculatorsGui.Add("Button", "x10 y10 w120 h30", "티켓 상점 계산기").OnEvent("Click", nm_TicketShopCalculatorButton)
+	CalculatorsGui.Add("Button", "xp yp+35 wp hp", "SSA 계산기").OnEvent("Click", nm_SSACalculatorButton)
+	CalculatorsGui.Add("Button", "xp yp+35 wp hp", "유대감 계산기").OnEvent("Click", nm_BondCalculatorButton)
+	CalculatorsGui.Add("Button", "xp yp+35 wp hp", "비큅 확률").OnEvent("Click", nm_BeequipChancesButton)
+	CalculatorsGui.Add("Text", "x10 yp+35 wp cGray BackgroundTrans Wrap", "계산기를 만든 SP와 gyhkijffk에게 감사드립니다!")
 
 	CalculatorsGui.Show("Autosize Center")
 }
@@ -8688,20 +8688,20 @@ nm_AutoClickerButton(*)
 	AutoClickerGui := Gui("+AlwaysOnTop -MinimizeBox +Owner" MainGui.Hwnd, "AutoClicker")
 	AutoClickerGui.OnEvent("Close", GuiClose)
 	AutoClickerGui.SetFont("s8 cDefault w700", "Tahoma")
-	AutoClickerGui.Add("GroupBox", "x5 y2 w161 h80", "Settings")
+	AutoClickerGui.Add("GroupBox", "x5 y2 w161 h80", "설정")
 	AutoClickerGui.SetFont("Norm")
-	AutoClickerGui.Add("CheckBox", "x76 y2 vClickMode Checked" ClickMode, "Infinite").OnEvent("Click", nm_ClickMode)
-	AutoClickerGui.Add("Text", "x13 y21", "Repeat")
+	AutoClickerGui.Add("CheckBox", "x76 y2 vClickMode Checked" ClickMode, "무한").OnEvent("Click", nm_ClickMode)
+	AutoClickerGui.Add("Text", "x13 y21", "반복")
 	AutoClickerGui.Add("Edit", "x50 y19 w80 h18 vClickCountEdit Number Limit7 Disabled" ClickMode)
 	(GuiCtrl := AutoClickerGui.Add("UpDown", "vClickCount Range0-9999999 Disabled" ClickMode, ClickCount)).Section := "Settings", GuiCtrl.OnEvent("Change", nm_saveConfig)
-	AutoClickerGui.Add("Text", "x133 y21", "times")
-	AutoClickerGui.Add("Text", "x10 y41", "Click Interval (ms):")
+	AutoClickerGui.Add("Text", "x133 y21", "회")
+	AutoClickerGui.Add("Text", "x10 y41", "클릭 간격 (ms):")
 	AutoClickerGui.Add("Edit", "x100 y39 w61 h18 Number Limit5", ClickDelay).OnEvent("Change", (*) => nm_saveConfig(GuiCtrlDelay))
 	(GuiCtrlDelay := AutoClickerGui.Add("UpDown", "vClickDelay Range0-99999", ClickDelay)).Section := "Settings", GuiCtrlDelay.OnEvent("Change", nm_saveConfig)
-	AutoClickerGui.Add("Text", "x10 y61", "Click Duration (ms):")
+	AutoClickerGui.Add("Text", "x10 y61", "클릭 유지 시간 (ms):")
 	AutoClickerGui.Add("Edit", "x104 y59 w57 h18 Number Limit4", ClickDuration).OnEvent("Change", (*) => nm_saveConfig(GuiCtrlDuration))
 	(GuiCtrlDuration := AutoClickerGui.Add("UpDown", "vClickDuration Range0-9999", ClickDuration)).Section := "Settings", GuiCtrlDuration.OnEvent("Change", nm_saveConfig)
-	AutoClickerGui.Add("Button", "x45 y88 w80 h20", "Start (" AutoClickerHotkey ")").OnEvent("Click", nm_StartAutoClicker)
+	AutoClickerGui.Add("Button", "x45 y88 w80 h20", "시작 (" AutoClickerHotkey ")").OnEvent("Click", nm_StartAutoClicker)
 	AutoClickerGui.Show("w160 h104")
 	nm_StartAutoClicker(*){
 		GuiClose()
@@ -8730,26 +8730,26 @@ nm_HotkeyGUI(*){
 	HotkeyGui := Gui("+AlwaysOnTop -MinimizeBox +Owner" MainGui.Hwnd, "Hotkeys")
 	HotkeyGui.OnEvent("Close", GuiClose)
 	HotkeyGui.SetFont("s8 cDefault Bold", "Tahoma")
-	HotkeyGui.Add("GroupBox", "x5 y2 w190 h144", "Change Hotkeys")
+	HotkeyGui.Add("GroupBox", "x5 y2 w190 h144", "단축키 변경")
 	HotkeyGui.SetFont("Norm")
-	HotkeyGui.Add("Text", "x10 y23 w60 +BackgroundTrans", "Start:")
-	HotkeyGui.Add("Text", "x10 yp+19 w60 +BackgroundTrans", "Pause:")
-	HotkeyGui.Add("Text", "x10 yp+19 w60 +BackgroundTrans", "Stop:")
-	HotkeyGui.Add("Text", "x10 yp+19 w60 +BackgroundTrans", "AutoClicker:")
-	HotkeyGui.Add("Text", "x10 yp+19 w60 +BackgroundTrans", "Timers:")
-	HotkeyGui.Add("Text", "x10 yp+19 w60 +BackgroundTrans", "Debug Report:")
+	HotkeyGui.Add("Text", "x10 y23 w60 +BackgroundTrans", "시작:")
+	HotkeyGui.Add("Text", "x10 yp+19 w60 +BackgroundTrans", "일시정지:")
+	HotkeyGui.Add("Text", "x10 yp+19 w60 +BackgroundTrans", "정지:")
+	HotkeyGui.Add("Text", "x10 yp+19 w60 +BackgroundTrans", "오토클리커:")
+	HotkeyGui.Add("Text", "x10 yp+19 w60 +BackgroundTrans", "타이머:")
+	HotkeyGui.Add("Text", "x10 yp+19 w60 +BackgroundTrans", "디버그 보고서:")
 	HotkeyGui.Add("Hotkey", "x70 y20 w120 h18 vStartHotkeyEdit", StartHotkey).OnEvent("Change", nm_saveHotkey)
 	HotkeyGui.Add("Hotkey", "x70 yp+19 w120 h18 vPauseHotkeyEdit", PauseHotkey).OnEvent("Change", nm_saveHotkey)
 	HotkeyGui.Add("Hotkey", "x70 yp+19 w120 h18 vStopHotkeyEdit", StopHotkey).OnEvent("Change", nm_saveHotkey)
 	HotkeyGui.Add("Hotkey", "x70 yp+19 w120 h18 vAutoClickerHotkeyEdit", AutoClickerHotkey).OnEvent("Change", nm_saveHotkey)
 	HotkeyGui.Add("Hotkey", "x70 yp+19 w120 h18 vTimersHotkeyEdit", TimersHotkey).OnEvent("Change", nm_saveHotkey)
 	HotkeyGui.Add("Hotkey", "x70 yp+19 w120 h18 vDebugHotkeyEdit", DebugHotkey).OnEvent("Change", nm_saveHotkey)
-	HotkeyGui.Add("Button", "x30 yp+20 w140 h20", "Restore Defaults").OnEvent("Click", nm_ResetHotkeys)
+	HotkeyGui.Add("Button", "x30 yp+20 w140 h20", "기본값 복원").OnEvent("Click", nm_ResetHotkeys)
 
 	HotkeyGui.SetFont("s8 cDefault Bold", "Tahoma")
-	HotkeyGui.Add("GroupBox", "x5 yp+22 w190 h34", "Settings")
+	HotkeyGui.Add("GroupBox", "x5 yp+22 w190 h34", "설정")
 	HotkeyGui.SetFont("Norm")
-	(GuiCtrl := HotkeyGui.Add("CheckBox", "x10 yp+16 vShowOnPause Checked" ShowOnPause, "Show Natro on Pause")).Section := "Settings", GuiCtrl.OnEvent("Click", nm_saveConfig)
+	(GuiCtrl := HotkeyGui.Add("CheckBox", "x10 yp+16 vShowOnPause Checked" ShowOnPause, "일시정지 시 Natro 창 표시")).Section := "Settings", GuiCtrl.OnEvent("Click", nm_saveConfig)
 
 	HotkeyGui.Show("w190 h190")
 }
@@ -8775,11 +8775,11 @@ nm_ResetHotkeys(*){
 	HotkeyGui["AutoClickerHotkeyEdit"].Value := "F4"
 	HotkeyGui["TimersHotkeyEdit"].Value := "F5"
 	HotkeyGui["DebugHotkeyEdit"].Value := "F6"
-	MainGui["StartButton"].Text := " Start (F1)"
-	MainGui["PauseButton"].Text := " Pause (F2)"
-	MainGui["StopButton"].Text := " Stop (F3)"
-	MainGui["AutoClickerButton"].Text := "AutoClicker (F4)"
-	MainGui["TimersButton"].Text := " Show Timers (F5)"
+	MainGui["StartButton"].Text := " 시작 (F1)"
+	MainGui["PauseButton"].Text := " 멈춤 (F2)"
+	MainGui["StopButton"].Text := " 정지 (F3)"
+	MainGui["AutoClickerButton"].Text := "오토클리커 (F4)"
+	MainGui["TimersButton"].Text := " 타이머 보기 (F5)"
 	try {
 		Hotkey StartHotkey, start, "On"
 		Hotkey PauseHotkey, nm_pause, "On"
@@ -8802,12 +8802,12 @@ nm_saveHotkey(GuiCtrl, *){
 		{
 			case FwdKey,LeftKey,BackKey,RightKey,RotLeft,RotRight,RotUp,RotDown,ZoomIn,ZoomOut,SC_E,SC_R,SC_L,SC_Esc,SC_Enter,SC_LShift,SC_Space:
 			GuiCtrl.Value := %v%
-			MsgBox "That hotkey cannot be used!`nThe key is already used elsewhere in the macro.", "Unacceptable Hotkey!", 0x1030
+			MsgBox "그 단축키는 사용할 수 없습니다!`n매크로의 다른 곳에서 이미 쓰고 있는 키입니다.", "사용할 수 없는 단축키!", 0x1030
 			return
 
 			case SC_1,"sc003","sc004","sc005","sc006","sc007","sc008":
 			GuiCtrl.Value := %v%
-			MsgBox "That hotkey cannot be used!`nIt will be required to use your hotbar slots.", "Unacceptable Hotkey!", 0x1030
+			MsgBox "그 단축키는 사용할 수 없습니다!`n단축바 슬롯을 쓸 때 필요한 키입니다.", "사용할 수 없는 단축키!", 0x1030
 			return
 		}
 
@@ -8831,12 +8831,12 @@ nm_DebugLogGUI(*){
 			DebugLogGui.Destroy(), DebugLogGui := ""
 	}
 	GuiClose()
-	DebugLogGui := Gui("+AlwaysOnTop -MinimizeBox +Owner" MainGui.Hwnd, "Debug Options")
+	DebugLogGui := Gui("+AlwaysOnTop -MinimizeBox +Owner" MainGui.Hwnd, "디버그 옵션")
 	DebugLogGui.OnEvent("Close", GuiClose)
 	DebugLogGui.SetFont("s8 cDefault Norm", "Tahoma")
-	DebugLogGui.Add("CheckBox", "x10 y6 vDebugLogEnabled Checked" DebugLogEnabled, "Enable Debug Logging").OnEvent("Click", nm_DebugLogCheck)
-	DebugLogGui.Add("Button", "xp+140 y5 h16", "Go To File").OnEvent("Click", (*) => Run('explorer.exe /e, /n, /select,"' A_WorkingDir '\settings\debug_log.txt"'))
-	DebugLogGui.Add("Button", "x10 yp+20 hp w200", "Copy Logs (" DebugHotkey ")").OnEvent("Click", nm_copyDebugLog)
+	DebugLogGui.Add("CheckBox", "x10 y6 vDebugLogEnabled Checked" DebugLogEnabled, "디버그 로그 기록").OnEvent("Click", nm_DebugLogCheck)
+	DebugLogGui.Add("Button", "xp+140 y5 h16", "파일 열기").OnEvent("Click", (*) => Run('explorer.exe /e, /n, /select,"' A_WorkingDir '\settings\debug_log.txt"'))
+	DebugLogGui.Add("Button", "x10 yp+20 hp w200", "로그 복사 (" DebugHotkey ")").OnEvent("Click", nm_copyDebugLog)
 	DebugLogGui.Show("w210 h36")
 }
 nm_DebugLogCheck(*){
@@ -8850,14 +8850,14 @@ nm_AutoStartManager(*){
 	if A_IsAdmin
 		MsgBox "
 		(
-		Natro Macro has been run as administrator!
-		Auto-Start Manager can only launch Natro Macro on logon without admin privileges.
+		Natro Macro가 관리자 권한으로 실행되었습니다!
+		자동 시작 관리자는 관리자 권한 없이 로그인할 때만 Natro Macro를 실행할 수 있습니다.
 
-		If you need to run Natro Macro as admin, either:
-		- fix the reason why admin is required (reinstall Roblox unelevated, move Natro Macro folder)
-		- manually set up a Scheduled Task in Task Scheduler with 'Run with highest privileges' checked
-		- disable UAC (not recommended at all!)
-		)", "Auto-Start Manager", 0x40030 " T120 Owner" MainGui.Hwnd
+		Natro Macro를 꼭 관리자 권한으로 실행해야 한다면 다음 중 하나를 하세요:
+		- 관리자 권한이 필요한 원인을 해결하기 (로블록스를 관리자 권한 없이 다시 설치하거나 Natro Macro 폴더 옮기기)
+		- 작업 스케줄러에서 '가장 높은 수준의 권한으로 실행'을 체크한 예약 작업을 직접 만들기
+		- UAC 끄기 (전혀 권장하지 않음!)
+		)", "자동 시작 관리자", 0x40030 " T120 Owner" MainGui.Hwnd
 
 	if !(task := RegRead("HKCU\Software\Microsoft\Windows\CurrentVersion\Run", "NatroMacro", ""))
 		validScript := 0, autostart := 0, delay := "None", status := 1
@@ -8881,11 +8881,11 @@ nm_AutoStartManager(*){
 			ASMGui.Destroy(), ASMGui := ""
 	}
 	GuiClose()
-	ASMGui := Gui("+AlwaysOnTop -MinimizeBox +Owner" MainGui.Hwnd, "Auto-Start Manager")
+	ASMGui := Gui("+AlwaysOnTop -MinimizeBox +Owner" MainGui.Hwnd, "자동 시작 관리자")
 	ASMGui.OnEvent("Close", GuiClose)
 	ASMGui.SetFont("s11 cDefault Bold", "Tahoma")
-	ASMGui.Add("Text", "x0 y4 vStatusLabel", "Current Status: ")
-	ASMGui.Add("Text", "x0 y4 vStatusVal c" ((status > 0) ? "Red" : "Green"), (status > 0) ? "Inactive" : "Active")
+	ASMGui.Add("Text", "x0 y4 vStatusLabel", "현재 상태: ")
+	ASMGui.Add("Text", "x0 y4 vStatusVal c" ((status > 0) ? "Red" : "Green"), (status > 0) ? "비활성" : "활성")
 	CenterText(ASMGui["StatusLabel"], ASMGui["StatusVal"], ASMGui["StatusLabel"])
 	ASMGui.SetFont("s9 cDefault Bold", "Tahoma")
 	ASMGui.Add("Text", "x0 y24 w" w " h36 vStatusText +Center c" ((status > 0) ? "Red" : "Green")
@@ -8893,21 +8893,21 @@ nm_AutoStartManager(*){
 		: (status = 1) ? "No Natro Macro auto-start found!`nUse the 'Add' button below."
 		: "Your auto-start needs updating!`nUse 'Add' to create a new auto-start."))
 
-	ASMGui.Add("Text", "x0 yp+34 vNTLabel", "Natro Macro Path: ")
-	ASMGui.Add("Text", "x0 yp vNTVal c" ((validScript) ? "Green" : "Red"), (status = 1) ? "None" : (validScript) ? "Valid" : "Invalid")
+	ASMGui.Add("Text", "x0 yp+34 vNTLabel", "Natro Macro 경로: ")
+	ASMGui.Add("Text", "x0 yp vNTVal c" ((validScript) ? "Green" : "Red"), (status = 1) ? "없음" : (validScript) ? "정상" : "잘못됨")
 	CenterText(ASMGui["NTLabel"], ASMGui["NTVal"], ASMGui["StatusText"])
-	ASMGui.Add("Text", "x0 yp+16 vASLabel", "Start Macro On Run: ")
-	ASMGui.Add("Text", "x0 yp vASVal c" ((autostart) ? "Green" : "Red"), (status = 1) ? "None" : (autostart) ? "Enabled" : "Disabled")
+	ASMGui.Add("Text", "x0 yp+16 vASLabel", "실행 시 매크로 시작: ")
+	ASMGui.Add("Text", "x0 yp vASVal c" ((autostart) ? "Green" : "Red"), (status = 1) ? "없음" : (autostart) ? "켜짐" : "꺼짐")
 	CenterText(ASMGui["ASLabel"], ASMGui["ASVal"], ASMGui["StatusText"])
-	ASMGui.Add("Text", "x0 yp+16 w" w " vDelay +Center", "Delay Duration: " delay)
+	ASMGui.Add("Text", "x0 yp+16 w" w " vDelay +Center", "지연 시간: " delay)
 
-	ASMGui.Add("Button", "x10 yp+22 w115 h24", "Remove").OnEvent("Click", RemoveButton)
-	ASMGui.Add("Button", "x135 yp w115 h24", "Add").OnEvent("Click", AddButton)
+	ASMGui.Add("Button", "x10 yp+22 w115 h24", "제거").OnEvent("Click", RemoveButton)
+	ASMGui.Add("Button", "x135 yp w115 h24", "추가").OnEvent("Click", AddButton)
 
-	ASMGui.Add("GroupBox", "x5 yp+30 w250 h54 Section", "New Task Settings")
+	ASMGui.Add("GroupBox", "x5 yp+30 w250 h54 Section", "새 작업 설정")
 	ASMGui.SetFont("s8 cDefault Norm", "Tahoma")
-	ASMGui.Add("CheckBox", "vAutoStartCheck x12 ys+18 Checked", "Start Macro on Run")
-	ASMGui.Add("Text", "x13 yp+16", "Delay Before Run:")
+	ASMGui.Add("CheckBox", "vAutoStartCheck x12 ys+18 Checked", "실행 시 매크로 시작")
+	ASMGui.Add("Text", "x13 yp+16", "실행 전 대기:")
 	ASMGui.Add("Text", "vDelayText x+0 yp w50 +Center", "0s")
 	ASMGui.Add("UpDown", "vDelayDuration x+0 yp-1 w10 h16 -16 Range0-3599", 0).OnEvent("Change", ChangeDelay)
 
@@ -8923,7 +8923,7 @@ AddButton(*)
 	local task, autostart, secs
 
 	if (task := RegRead("HKCU\Software\Microsoft\Windows\CurrentVersion\Run", "NatroMacro", ""))
-		if (MsgBox("Are you sure?`nThis will overwrite the existing Natro Macro auto-start!", "Overwrite Existing Entry", 0x40024 " T30 Owner" ASMGui.Hwnd) != "Yes")
+		if (MsgBox("정말입니까?`n기존 Natro Macro 자동 시작 항목을 덮어씁니다!", "기존 항목 덮어쓰기", 0x40024 " T30 Owner" ASMGui.Hwnd) != "Yes")
 			return
 
 	autostart := ASMGui["AutoStartCheck"].Value
@@ -8935,13 +8935,13 @@ AddButton(*)
 		. ((secs > 0) ?  ' "' secs '"' : ' ""')		; delay before run (.bat)
 		, "REG_SZ", "HKCU\Software\Microsoft\Windows\CurrentVersion\Run", "NatroMacro"
 
-	ASMGui["Delay"].Text := "Delay Duration: " ((secs > 0) ? hmsFromSeconds(secs) : "None")
-	ASMGui["StatusVal"].SetFont("cGreen", "Tahoma"), ASMGui["StatusVal"].Text := "Active"
+	ASMGui["Delay"].Text := "지연 시간: " ((secs > 0) ? hmsFromSeconds(secs) : "없음")
+	ASMGui["StatusVal"].SetFont("cGreen", "Tahoma"), ASMGui["StatusVal"].Text := "활성"
 	CenterText(ASMGui["StatusLabel"], ASMGui["StatusVal"], ASMGui["StatusLabel"])
-	ASMGui["StatusText"].SetFont("cGreen"), ASMGui["StatusText"].Text := "Natro Macro will automatically start on user login using the settings below:"
-	ASMGui["NTVal"].SetFont("cGreen"), ASMGui["NTVal"].Text := "Valid"
+	ASMGui["StatusText"].SetFont("cGreen"), ASMGui["StatusText"].Text := "로그인하면 아래 설정으로 Natro Macro가 자동으로 시작됩니다:"
+	ASMGui["NTVal"].SetFont("cGreen"), ASMGui["NTVal"].Text := "정상"
 	CenterText(ASMGui["NTLabel"], ASMGui["NTVal"], ASMGui["StatusText"])
-	ASMGui["ASVal"].SetFont((autostart = 1) ? "cGreen" : "cRed"), ASMGui["ASVal"].Text := (autostart = 1) ? "Enabled" : "Disabled"
+	ASMGui["ASVal"].SetFont((autostart = 1) ? "cGreen" : "cRed"), ASMGui["ASVal"].Text := (autostart = 1) ? "켜짐" : "꺼짐"
 	CenterText(ASMGui["ASLabel"], ASMGui["ASVal"], ASMGui["StatusText"])
 }
 RemoveButton(*)
@@ -8955,13 +8955,13 @@ RemoveButton(*)
 	}
 	else
 	{
-		ASMGui["Delay"].Text := "Delay Duration: None"
-		ASMGui["StatusVal"].SetFont("cRed", "Tahoma"), ASMGui["StatusVal"].Text := "Inactive"
+		ASMGui["Delay"].Text := "지연 시간: 없음"
+		ASMGui["StatusVal"].SetFont("cRed", "Tahoma"), ASMGui["StatusVal"].Text := "비활성"
 		CenterText(ASMGui["StatusLabel"], ASMGui["StatusVal"], ASMGui["StatusLabel"])
-		ASMGui["StatusText"].SetFont("cRed"), ASMGui["StatusText"].Text := "No Natro Macro auto-start found!`nUse the 'Add' button below."
-		ASMGui["NTVal"].SetFont("cRed"), ASMGui["NTVal"].Text := "None"
+		ASMGui["StatusText"].SetFont("cRed"), ASMGui["StatusText"].Text := "Natro Macro 자동 시작 항목이 없습니다!`n아래 '추가' 버튼을 누르세요."
+		ASMGui["NTVal"].SetFont("cRed"), ASMGui["NTVal"].Text := "없음"
 		CenterText(ASMGui["NTLabel"], ASMGui["NTVal"], ASMGui["StatusText"])
-		ASMGui["ASVal"].SetFont("cRed"), ASMGui["ASVal"].Text := "None"
+		ASMGui["ASVal"].SetFont("cRed"), ASMGui["ASVal"].Text := "없음"
 		CenterText(ASMGui["ASLabel"], ASMGui["ASVal"], ASMGui["StatusText"])
 	}
 }
@@ -8972,18 +8972,18 @@ nm_NightAnnouncementGUI(*){
 			NightGui.Destroy(), NightGui := ""
 	}
 	GuiClose()
-	NightGui := Gui("+AlwaysOnTop -MinimizeBox +Owner" MainGui.Hwnd, "Announce Night Detection")
+	NightGui := Gui("+AlwaysOnTop -MinimizeBox +Owner" MainGui.Hwnd, "밤 감지 알림")
 	NightGui.OnEvent("Close", GuiClose)
 	NightGui.SetFont("s8 cDefault Bold", "Tahoma")
-	NightGui.Add("GroupBox", "x5 y2 w290 h65", "Settings")
-	NightGui.Add("CheckBox", "x73 y2 vNightAnnouncementCheck Checked" NightAnnouncementCheck, "Enabled").OnEvent("Click", nm_NightAnnouncementCheck)
+	NightGui.Add("GroupBox", "x5 y2 w290 h65", "설정")
+	NightGui.Add("CheckBox", "x73 y2 vNightAnnouncementCheck Checked" NightAnnouncementCheck, "사용").OnEvent("Click", nm_NightAnnouncementCheck)
 	NightGui.SetFont("Norm")
-	NightGui.Add("Button", "x150 y1 w135 h16", "What does this do?").OnEvent("Click", nm_NightAnnouncementHelp)
-	NightGui.Add("Text", "x15 y23", "Name:")
+	NightGui.Add("Button", "x150 y1 w135 h16", "이게 뭔가요?").OnEvent("Click", nm_NightAnnouncementHelp)
+	NightGui.Add("Text", "x15 y23", "이름:")
 	NightGui.Add("Edit", "x48 y21 w75 h18 vNightAnnouncementName Disabled" (NightAnnouncementCheck = 0), NightAnnouncementName).OnEvent("Change", nm_saveNightAnnouncementName)
-	NightGui.Add("Text", "x130 y23", "Ping ID:")
+	NightGui.Add("Text", "x130 y23", "핑 ID:")
 	NightGui.Add("Edit", "x170 y21 w115 h18 vNightAnnouncementPingID Disabled" (NightAnnouncementCheck = 0), NightAnnouncementPingID).OnEvent("Change", nm_saveNightAnnouncementPingID)
-	NightGui.Add("Text", "x15 y45", "Webhook:")
+	NightGui.Add("Text", "x15 y45", "웹훅:")
 	NightGui.Add("Edit", "x67 y43 w218 h18 vNightAnnouncementWebhook Disabled" (NightAnnouncementCheck = 0), NightAnnouncementWebhook).OnEvent("Change", nm_saveNightAnnouncementWebhook)
 	NightGui.Show("w290 h62")
 }
@@ -9055,20 +9055,20 @@ nm_saveNightAnnouncementWebhook(GuiCtrl, *){
 nm_NightAnnouncementHelp(*){
 	MsgBox "
 	(
-	DESCRIPTION:
-	When this option is enabled, the macro will send a message to the specified webhook alerting others that night has been detected in your server, allowing them to join and help fight Vicious Bee.
-	NOTE: 'Kill Vicious Bee' must be enabled in Collect/Kill tab for night detection to run!
+	설명:
+	이 옵션을 켜면 서버에서 밤이 감지됐을 때 지정한 웹훅으로 메시지를 보내, 다른 사람들이 들어와서 포악한 벌을 함께 잡을 수 있게 알립니다.
+	참고: 밤 감지가 작동하려면 수집/처치 탭에서 '포악한 벌 처치'가 켜져 있어야 합니다!
 
-	Name:
-	This is just what your name will show as, i.e. ___'s Server.
+	이름:
+	표시될 이름입니다. 예: ___'s Server
 
-	Ping ID:
-	You can enter either a User ID or Role ID here. Make sure to start a Role ID with '&'. If this option is not empty, the macro will ping this user/role when it sends the Night Detection message.
+	핑 ID:
+	사용자 ID나 역할 ID를 입력할 수 있습니다. 역할 ID는 '&'로 시작해야 합니다. 비어 있지 않으면 밤 감지 메시지를 보낼 때 해당 사용자/역할을 멘션합니다.
 
-	Webhook:
-	Here, you must enter the destination webhook for Night Detection Announcements.
-	This is the channel where messages will be sent and people with access to the channel will be informed that it is nighttime in your server.
-	)", "Announce Night Detection", 0x40000
+	웹훅:
+	밤 감지 알림을 보낼 웹훅을 입력하세요.
+	이 채널로 메시지가 전송되며, 채널에 접근할 수 있는 사람들이 서버가 밤이라는 알림을 받습니다.
+	)", "밤 감지 알림", 0x40000
 }
 nm_ReportBugButton(*){
 	Run "https://github.com/NatroTeam/NatroMacro/issues/new?assignees=&labels=bug%2Cneeds+triage&projects=&template=bug.yml"
@@ -9977,24 +9977,24 @@ nm_AdvancedGUI(init:=0){
 	TabCtrl.UseTab("고급")
 	MainGui.SetFont("s8 cDefault Norm", "Tahoma")
 	MainGui.SetFont("w700")
-	MainGui.Add("GroupBox", "x5 y24 w240 h90", "Fallback Private Servers")
-	MainGui.Add("GroupBox", "x5 y114 w240 h76", "Danger Zone")
-	MainGui.Add("GroupBox", "x255 y24 w240 h38", "Debugging")
-	MainGui.Add("GroupBox", "x255 y62 w240 h168", "Test Paths/Patterns")
+	MainGui.Add("GroupBox", "x5 y24 w240 h90", "예비 비공개 서버")
+	MainGui.Add("GroupBox", "x5 y114 w240 h76", "위험 구역")
+	MainGui.Add("GroupBox", "x255 y24 w240 h38", "디버깅")
+	MainGui.Add("GroupBox", "x255 y62 w240 h168", "경로/패턴 테스트")
 	MainGui.SetFont("s8 cDefault Norm", "Tahoma")
 	;reconnect
-	MainGui.Add("Text", "x15 y44", "Backup 1:")
+	MainGui.Add("Text", "x15 y44", "예비 1:")
 	MainGui.Add("Edit", "x65 y42 w170 h18 vFallbackServer1", FallbackServer1).OnEvent("Change", nm_ServerLink)
-	MainGui.Add("Text", "x15 y66", "Backup 2:")
+	MainGui.Add("Text", "x15 y66", "예비 2:")
 	MainGui.Add("Edit", "x65 y64 w170 h18 vFallbackServer2", FallbackServer2).OnEvent("Change", nm_ServerLink)
-	MainGui.Add("Text", "x15 y88", "Backup 3:")
+	MainGui.Add("Text", "x15 y88", "예비 3:")
 	MainGui.Add("Edit", "x65 y86 w170 h18 vFallbackServer3", FallbackServer3).OnEvent("Change", nm_ServerLink)
 	;danger
 	MainGui.Add("Button", "x90 y114 w12 h14","?").OnEvent("Click", DangerInfo)
-	MainGui.Add("CheckBox", "x10 yp+15 vAnnounceGuidingStar Checked" AnnounceGuidingStar, "Announce Guiding Star").OnEvent("Click", nm_AnnounceGuidWarn)
-	MainGui.Add("CheckBox", "xp yp+15 vHideErrors Checked" HideErrors, "Hide Errors").OnEvent("Click", nm_HideErrorsWarn)
+	MainGui.Add("CheckBox", "x10 yp+15 vAnnounceGuidingStar Checked" AnnounceGuidingStar, "인도의 별 알림").OnEvent("Click", nm_AnnounceGuidWarn)
+	MainGui.Add("CheckBox", "xp yp+15 vHideErrors Checked" HideErrors, "오류 숨기기").OnEvent("Click", nm_HideErrorsWarn)
 	;debugging
-	(GuiCtrl := MainGui.Add("CheckBox", "x265 y42 vssDebugging Checked" ssDebugging, "Enable Discord Debugging Screenshots")).Section := "Status", GuiCtrl.OnEvent("Click", nm_saveConfig)
+	(GuiCtrl := MainGui.Add("CheckBox", "x265 y42 vssDebugging Checked" ssDebugging, "디스코드 디버그 스크린샷 사용")).Section := "Status", GuiCtrl.OnEvent("Click", nm_saveConfig)
 	;test
 	MainGui.Add("CheckBox", "x265 y89 w14 h14 Checked vTest1Check")
 	MainGui.Add("CheckBox", "x265 y121 w14 h14 vTest2Check")
@@ -10004,32 +10004,32 @@ nm_AdvancedGUI(init:=0){
 	MainGui.Add("Picture", "x465 y86 w20 h20 vBrowse1", "HBITMAP:*" hBM).OnEvent("Click", nm_selectTestPath)
 	MainGui.Add("Picture", "x465 y118 w20 h20 vBrowse2", "HBITMAP:*" hBM).OnEvent("Click", nm_selectTestPath)
 	DllCall("DeleteObject", "ptr", hBM)
-	MainGui.Add("Text", "x298 y149", "Repeat:")
+	MainGui.Add("Text", "x298 y149", "반복:")
 	MainGui.Add("Text", "x342 y147 w54 h18 0x201")
 	MainGui.Add("UpDown", "vTestCount Range1-99999", 1)
-	MainGui.Add("CheckBox", "x404 y149 vTestInfinite", "Infinite").OnEvent("Click", nm_TestInfinite)
-	MainGui.Add("Text", "x283 y174", "On Cycle Start:")
-	MainGui.Add("CheckBox", "x362 y174 vTestReset Checked", "Reset")
-	MainGui.Add("CheckBox", "x413 y174 vTestMsgBox", "MsgBox")
-	MainGui.Add("Button", "x325 y197 w100 h24", "Start Test").OnEvent("Click", nm_testButton)
-	MainGui.Add("Button", "x15 y164 w220 h22 vMainLoopPriorityButton", "Main Loop Priority List").OnEvent("Click", nm_priorityListGui)
+	MainGui.Add("CheckBox", "x404 y149 vTestInfinite", "무한").OnEvent("Click", nm_TestInfinite)
+	MainGui.Add("Text", "x283 y174", "사이클 시작 시:")
+	MainGui.Add("CheckBox", "x362 y174 vTestReset Checked", "초기화")
+	MainGui.Add("CheckBox", "x413 y174 vTestMsgBox", "메시지 창")
+	MainGui.Add("Button", "x325 y197 w100 h24", "테스트 시작").OnEvent("Click", nm_testButton)
+	MainGui.Add("Button", "x15 y164 w220 h22 vMainLoopPriorityButton", "메인 루프 우선순위 목록").OnEvent("Click", nm_priorityListGui)
 	if (init = 1)
 	{
 		TabCtrl.Choose("고급")
 		IniWrite (BuffDetectReset := 1), "settings\nm_config.ini", "Settings", "BuffDetectReset"
 		MsgBox "
 		(
-		You have enabled Advanced Settings!
-		Here you can find options that are not recommended to change.
-		Remember that most of these settings are experimental and mainly intended for debugging and testing purposes!
-		)", "Advanced Settings", 0x40040 " T20"
+		고급 설정을 켰습니다!
+		여기에는 바꾸지 않는 것을 권장하는 옵션들이 있습니다.
+		대부분 실험적인 기능이며 주로 디버깅과 테스트용이라는 점을 기억하세요!
+		)", "고급 설정", 0x40040 " T20"
 	}
 }
 DangerInfo(*) => MsgBox("
 	(
-	These settings could cause the macro to not function correctly, or for your roblox account to be at risk.
+	이 설정들은 매크로가 제대로 작동하지 않게 하거나 로블록스 계정을 위험하게 만들 수 있습니다.
 
-	Read each warning CAREFULLY. If you are unsure about any of these settings, it is recommended to leave them off.
+	각 경고를 주의 깊게 읽으세요. 확실하지 않은 설정은 꺼 두는 것을 권장합니다.
 	)")
 nm_TestInfinite(*){
 	global
@@ -10054,7 +10054,7 @@ nm_selectTestPath(GuiCtrl, *){
 		MainGui["Test" i "Text"].Move(, (((nl = 1) ? 50 : 56) + 32 * i), , ((nl = 1) ? 28 : 14))
 	}
 	else if path
-		MsgBox "You must select an .ahk file!", "Select Path/Pattern", 0x40030 " T20 Owner" MainGui.Hwnd
+		MsgBox ".ahk 파일을 선택해야 합니다!", "경로/패턴 선택", 0x40030 " T20 Owner" MainGui.Hwnd
 }
 nm_testButton(*){
 	global
@@ -10068,13 +10068,13 @@ nm_testButton(*){
 
 	if !GetRobloxHWND()
 	{
-		MsgBox "You must have Bee Swarm Simulator open to use this!", "Test Paths/Patterns", 0x40030 " T20 Owner" MainGui.Hwnd
+		MsgBox "이 기능을 쓰려면 벌때 시뮬레이터가 켜져 있어야 합니다!", "경로/패턴 테스트", 0x40030 " T20 Owner" MainGui.Hwnd
 		return 0
 	}
 
 	if ((Test1Check = 0) && (Test2Check = 0))
 	{
-		MsgBox "No paths were selected for testing!", "Test Paths/Patterns", 0x40030 " T20 Owner" MainGui.Hwnd
+		MsgBox "테스트할 경로를 선택하지 않았습니다!", "경로/패턴 테스트", 0x40030 " T20 Owner" MainGui.Hwnd
 		return 0
 	}
 
@@ -10086,7 +10086,7 @@ nm_testButton(*){
 				file := FileOpen(Test%A_Index%Path, "r"), Test%A_Index% := file.Read(), file.Close()
 			else
 			{
-				MsgBox "Test Path " A_Index " is enabled but not valid!", "Test Paths/Patterns", 0x40030 " T20 Owner" MainGui.Hwnd
+				MsgBox "경로 테스트 " A_Index " is enabled but not valid!", "경로/패턴 테스트", 0x40030 " T20 Owner" MainGui.Hwnd
 				return 0
 			}
 		}
@@ -10372,7 +10372,7 @@ nm_copyDebugLog(param:="", *) {
 	A_Clipboard := debugReport
 	SetCursor("") ;reset back
 	if !fromRC
-		MsgBox("Copied Debug report to your clipboard.", "Copy Debug Logs", "T10 Iconi")
+		MsgBox("디버그 보고서를 클립보드에 복사했습니다.", "디버그 로그 복사", "T10 Iconi")
 
 	return 1
 
@@ -10487,7 +10487,7 @@ robloxFPSGui(*) {
 	global fpsUnlockerGui
 	if isSet(fpsUnlockerGui) && fpsUnlockerGui is Gui
 		fpsUnlockerGui.destroy()
-	fpsUnlockerGui := Gui("+AlwaysOnTop -MinimizeBox +Owner" MainGui.Hwnd, "FPS Unlocker")
+	fpsUnlockerGui := Gui("+AlwaysOnTop -MinimizeBox +Owner" MainGui.Hwnd, "FPS 언락커")
 	fpsUnlockerGui.SetFont("s8 cDefault Norm", "Tahoma")
 	fpsUnlockerGui.Show("w150 h60")
 	fpsUnlockerGui.AddText("vWebFPSCountLabel w100 x5 Disabled", "Web Roblox FPS")
@@ -10517,7 +10517,7 @@ robloxFPSGui(*) {
 	WriteFPSCounts() {
 		if fpsUnlockerGui["WebFPSCount"].Value < 25 && fpsUnlockerGui["WebFPSCount"].Value != webfps
 			|| fpsUnlockerGui["UWPFPSCount"].Value < 25 && fpsUnlockerGui["UWPFPSCount"].Value != uwpfps
-			if MsgBox('An FPS count of less than 25 is not recommended`nAre you sure you want to proceed?', , 0x40134) != "Yes"
+			if MsgBox('FPS를 25 미만으로 설정하는 것은 권장하지 않습니다`n계속하시겠습니까?', , 0x40134) != "Yes"
 				return
 		for robloxtype, xmlpath in Map(RobloxTypes.Web, webxml, RobloxTypes.UWP, uwpxml) {
 			if !xmlpath
@@ -10530,11 +10530,11 @@ robloxFPSGui(*) {
 				continue
 			if robloxtype = RobloxTypes.Web {
 				while WinExist("ahk_exe RobloxPlayerBeta.exe") || WinExist("ahk_exe ApplicationFrameHost.exe")
-					if MsgBox("Please close Web Roblox before applying FPS changes.", , 0x40135) != "Retry"
+					if MsgBox("FPS 변경을 적용하기 전에 웹 버전 로블록스를 닫아 주세요.", , 0x40135) != "Retry"
 						continue 2 
 			} else {
 				while WinExist("ahk_exe ApplicationFrameHost.exe")
-					if MsgBox("Please close UWP Roblox before applying FPS changes.", , 0x40135) != "Retry"
+					if MsgBox("FPS 변경을 적용하기 전에 UWP 버전 로블록스를 닫아 주세요.", , 0x40135) != "Retry"
 						continue 2 
 			}
 			try {
@@ -10662,28 +10662,28 @@ nm_setStats(){
 
 	TotalStatsString :=
 	(
-		"Runtime: " DurationFromSeconds(TotalRuntime+rundelta) "
-		Gather: " DurationFromSeconds(TotalGatherTime+gatherdelta) "
-		Convert: " DurationFromSeconds(TotalConvertTime+convertdelta) "
-		ViciousKills=" TotalViciousKills "
-		BossKills=" TotalBossKills "
-		BugKills=" TotalBugKills "
-		PlantersCollected=" TotalPlantersCollected "
-		QuestsComplete=" TotalQuestsComplete "
-		Disconnects=" TotalDisconnects
+		"실행 시간: " DurationFromSeconds(TotalRuntime+rundelta) "
+		채집: " DurationFromSeconds(TotalGatherTime+gatherdelta) "
+		변환: " DurationFromSeconds(TotalConvertTime+convertdelta) "
+		포악한 벌 처치=" TotalViciousKills "
+		보스 처치=" TotalBossKills "
+		몬스터 처치=" TotalBugKills "
+		화분 수확=" TotalPlantersCollected "
+		퀘스트 완료=" TotalQuestsComplete "
+		연결 끊김=" TotalDisconnects
 	)
 
 	SessionStatsString :=
 	(
-		"Runtime: " DurationFromSeconds(SessionRuntime+rundelta) "
-		Gather: " DurationFromSeconds(SessionGatherTime+gatherdelta) "
-		Convert: " DurationFromSeconds(SessionConvertTime+convertdelta) "
-		ViciousKills=" SessionViciousKills "
-		BossKills=" SessionBossKills "
-		BugKills=" SessionBugKills "
-		PlantersCollected=" SessionPlantersCollected "
-		QuestsComplete=" SessionQuestsComplete "
-		Disconnects=" SessionDisconnects
+		"실행 시간: " DurationFromSeconds(SessionRuntime+rundelta) "
+		채집: " DurationFromSeconds(SessionGatherTime+gatherdelta) "
+		변환: " DurationFromSeconds(SessionConvertTime+convertdelta) "
+		포악한 벌 처치=" SessionViciousKills "
+		보스 처치=" SessionBossKills "
+		몬스터 처치=" SessionBugKills "
+		화분 수확=" SessionPlantersCollected "
+		퀘스트 완료=" SessionQuestsComplete "
+		연결 끊김=" SessionDisconnects
 	)
 
 	MainGui["TotalStats"].Text := TotalStatsString
@@ -11030,7 +11030,7 @@ nm_imgSearch(fileName,v,aim := "full", trans:="none"){
 		else
 			return [1, 0, 0]
 	} else {
-		MsgBox "Folder location cannot be found:`n" A_WorkingDir "\nm_image_assets\"
+		MsgBox "폴더 위치를 찾을 수 없습니다:`n" A_WorkingDir "\nm_image_assets\"
 		return [3, 0, 0]
 	}
 }
@@ -18807,7 +18807,7 @@ nm_HoneyQuest(){
 				ProcessClose DllCall("GetCurrentProcessId")
 			}
 		} else {
-			MsgBox "Folder location cannot be found:`n" A_WorkingDir "\nm_image_assets\"
+			MsgBox "폴더 위치를 찾을 수 없습니다:`n" A_WorkingDir "\nm_image_assets\"
 		}
 		HoneyStart:=(result = 1) ? [0, FoundX-windowX, FoundY-windowY] : [1, 0, 0]
 		;Update Honey quest progress in GUI
@@ -18937,7 +18937,7 @@ nm_PolarQuestProg(){
 				ProcessClose DllCall("GetCurrentProcessId")
 			}
 		} else {
-			MsgBox "Folder location cannot be found:`n" A_WorkingDir "\nm_image_assets\"
+			MsgBox "폴더 위치를 찾을 수 없습니다:`n" A_WorkingDir "\nm_image_assets\"
 		}
 		PolarStart:=(result = 1) ? [0, FoundX-windowX, FoundY-windowY] : [1, 0, 0]
 		;determine Quest name
@@ -19158,7 +19158,7 @@ nm_RileyQuestProg(){
 				ProcessClose DllCall("GetCurrentProcessId")
 			}
 		} else {
-			MsgBox "Folder location cannot be found:`n" A_WorkingDir "\nm_image_assets\"
+			MsgBox "폴더 위치를 찾을 수 없습니다:`n" A_WorkingDir "\nm_image_assets\"
 		}
 		RileyStart:=(result = 1) ? [0, FoundX-windowX, FoundY-windowY] : [1, 0, 0]
 		;determine Quest name
@@ -19434,7 +19434,7 @@ nm_BuckoQuestProg(){
 				ProcessClose DllCall("GetCurrentProcessId")
 			}
 		} else {
-			MsgBox "Folder location cannot be found:`n" A_WorkingDir "\nm_image_assets\"
+			MsgBox "폴더 위치를 찾을 수 없습니다:`n" A_WorkingDir "\nm_image_assets\"
 		}
 		BuckoStart:=(result = 1) ? [0, FoundX-windowX, FoundY-windowY] : [1, 0, 0]
 		;determine Quest name
@@ -19734,7 +19734,7 @@ nm_BlackQuestProg(){
 				ProcessClose DllCall("GetCurrentProcessId")
 			}
 		} else {
-			MsgBox "Folder location cannot be found:`n" A_WorkingDir "\nm_image_assets\"
+			MsgBox "폴더 위치를 찾을 수 없습니다:`n" A_WorkingDir "\nm_image_assets\"
 		}
 		BlackStart:=(result = 1) ? [0, FoundX-windowX, FoundY-windowY] : [1, 0, 0]
 		;determine Quest name
@@ -19968,7 +19968,7 @@ nm_BrownQuestProg(){
 					ProcessClose DllCall("GetCurrentProcessId")
 				}
 			} else {
-				MsgBox "Folder location cannot be found:`n" A_WorkingDir "\nm_image_assets\"
+				MsgBox "폴더 위치를 찾을 수 없습니다:`n" A_WorkingDir "\nm_image_assets\"
 			}
 			BrownStart:=(result = 1) ? [0, FoundX-windowX, FoundY-windowY] : [1, 0, 0]
 			;determine Quest objecives
@@ -22384,11 +22384,11 @@ start(*){
 			return UnlockStartButton()
 		} else {
 			if robloxtype = RobloxTypes.UWP {
-				MsgBox "UWP Roblox installation is detected, Natro Macro currently does not support it.`nPlease install Roblox from https://www.roblox.com/download", "UWP Roblox Detected", 0x40010 " T60"
+				MsgBox "UWP 버전 로블록스가 감지되었습니다. Natro Macro는 현재 UWP 버전을 지원하지 않습니다.`nhttps://www.roblox.com/download 에서 로블록스를 설치하세요", "UWP 로블록스 감지됨", 0x40010 " T60"
 				return UnlockStartButton()
 			}
 			if robloxtype = RobloxTypes.NotFound {
-				MsgBox "Unable to detect a Roblox installation.`nPlease install Roblox from https://www.roblox.com/download", "Roblox Not Found", 0x40010 " T60"
+				MsgBox "로블록스 설치를 찾을 수 없습니다.`nhttps://www.roblox.com/download 에서 로블록스를 설치하세요", "로블록스를 찾을 수 없음", 0x40010 " T60"
 				return UnlockStartButton()
 			}
 		}
@@ -22405,11 +22405,11 @@ start(*){
 			} else {
 				MsgBox "
 				(
-				It seems like you have Touchscreen enabled. This means the macro will NOT reset your character properly!
+				터치스크린이 켜져 있는 것 같습니다. 이 상태에서는 매크로가 캐릭터를 제대로 리셋하지 못합니다!
 
-				To fix this:
-				Press Win+S and type in 'Device Manager' -> Right-click 'HID-compliant touch screen' -> Under 'Human Interface Devices', select 'Disable Device' -> Restart your PC.
-				)", "WARNING!!", 0x1030 " T60"
+				해결 방법:
+				Win+S를 누르고 '장치 관리자' 입력 -> '휴먼 인터페이스 장치'에서 'HID 규격 터치 스크린' 우클릭 -> '디바이스 사용 안 함' 선택 -> PC 다시 시작
+				)", "경고!!", 0x1030 " T60"
 			}
 		}
 
@@ -22422,15 +22422,15 @@ start(*){
 			if !RemoteStart {
 				MsgBox
 				(
-				"Automatic Field Boost is ACTIVATED.
+				"자동 필드 부스트가 켜져 있습니다.
 				------------------------------------------------------------------------------------
-				If you continue the following quantity of items can be used:
-				Dice: " futureDice "
-				Glitter: " futureGlitter "
+				계속하면 다음 수량의 아이템이 사용될 수 있습니다:
+				주사위: " futureDice "
+				반짝이: " futureGlitter "
 	
-				HIGHLY RECOMMENDED:
-				Disable any non-essential tasks such as quests, bug runs, stingers, etc. Any time away from your gathering field can result in the loss of your field boost."
-				), "WARNING!!", 257 " T30"
+				강력 권장:
+				퀘스트, 몬스터 처치, 포악한 벌 등 꼭 필요하지 않은 작업은 모두 끄세요. 채집 필드를 벗어나 있는 동안 필드 부스트가 사라질 수 있습니다."
+				), "경고!!", 257 " T30"
 			} else {
 				nm_setstatus("Warning","Automatic Field Boost is ACTIVATED.`nIf you continue the following quantity of items can be used`nDice: " futureGlitter "`nGlitter: " futureGlitter)
 			}
@@ -22454,10 +22454,10 @@ start(*){
 				if !RemoteStart {
 					MsgBox
 					(
-					"You have Field Drift Compensation enabled for gathering " formattedfields ". However, you do not have supreme saturator as your sprinkler type set in settings.
-					Please note that Field Drift Compensation requires you to own the Supreme saturator, as it searches for the blue pixel."
-					), "Field Drift Compensation", 0x1040 " T30"
-					if (MsgBox("Would you like to disable this warning for the future?", "Field Drift Compensation", 0x1124 " T30") = "Yes")
+					"다음 채집 필드에 필드 드리프트 보정이 켜져 있습니다: " formattedfields ". 하지만 설정의 스프링클러 종류가 슈프림 새추레이터(Supreme)로 되어 있지 않습니다.
+					필드 드리프트 보정은 파란 픽셀을 찾아 움직이므로 슈프림 새추레이터가 있어야 합니다."
+					), "필드 드리프트 보정", 0x1040 " T30"
+					if (MsgBox("앞으로 이 경고를 표시하지 않을까요?", "필드 드리프트 보정", 0x1124 " T30") = "Yes")
 						IniWrite (FDCWarn := 0), "settings\nm_config.ini", "Settings", "FDCWarn"
 				} else
 					nm_setStatus("Warning","`nField Drift Compensation is enabled for gathering " formattedfields " without supreme saturator. This means that you may run out of the fields easily in these fields.")
@@ -22468,16 +22468,16 @@ start(*){
 			if !RemoteStart
 				Msgbox(
 				(
-					"You have enabled the Sticker option for Sticker Stack!
-					Consider trading all of your valuable stickers to alternative account, to ensure that you do not lose any valuable stickers."
+					"스티커 스택에서 스티커 옵션을 켰습니다!
+					소중한 스티커를 잃지 않도록 가치 있는 스티커는 모두 부계정으로 옮겨 두는 것을 고려하세요."
 					(((StickerStackHive + StickerStackCub + StickerStackVoucher > 0) ?
 						(
-						"`n`nEXTRA WARNING!!
-						You have enabled the donation of:" ((StickerStackHive = 1) ? "`n- Hive Skins" : "") ((StickerStackCub = 1) ? "`n- Cub Skins" : "") ((StickerStackVoucher = 1) ? "`n- Vouchers" : "") "
-						Make sure this is correct because the macro WILL use them!"
+						"`n`n추가 경고!!
+						다음 항목의 기부를 켰습니다:" ((StickerStackHive = 1) ? "`n- 벌집 스킨" : "") ((StickerStackCub = 1) ? "`n- 아기곰(Cub) 스킨" : "") ((StickerStackVoucher = 1) ? "`n- 쿠폰(Voucher)" : "") "
+						매크로가 실제로 이 항목들을 사용하니 맞는지 꼭 확인하세요!"
 						))
 					: "")
-				), "Sticker Stack", 0x1040 " T30")
+				), "스티커 스택", 0x1040 " T30")
 			else
 				nm_setStatus("Warning",
 					(StickerStackHive + StickerStackCub > 0) ? ("`nSticker Stack is enabled. Unwanted stickers may be donated.`nYou have also enabled **VALUABLE STICKERS:**"
@@ -22506,12 +22506,12 @@ start(*){
 			if !RemoteStart 
 				MsgBox "
 				(
-				Your Roblox window is run as admin, but the macro is not!
-				This means the macro will be unable to send any inputs to Roblox.
-				You must either reinstall Roblox without administrative rights, or run Natro Macro as admin!
+				로블록스 창은 관리자 권한으로 실행 중인데 매크로는 아닙니다!
+				이 상태에서는 매크로가 로블록스에 입력을 보낼 수 없습니다.
+				로블록스를 관리자 권한 없이 다시 설치하거나, Natro Macro를 관리자 권한으로 실행하세요!
 
-				NOTE: It is recommended to stop the macro now, as this issue also causes hotkeys to not work while Roblox is active."
-				)", "WARNING!!", 0x1030 " T60"
+				참고: 이 문제가 있으면 로블록스가 활성화된 동안 단축키도 작동하지 않으므로 지금 매크로를 정지하는 것을 권장합니다.
+				)", "경고!!", 0x1030 " T60"
 			else
 				nm_setStatus("Error","`nRoblox is run as admin, but the macro is not. The macro cannot work in this state.")
 		}
@@ -22520,16 +22520,16 @@ start(*){
 			if !RemoteStart 
 				MsgBox "
 				(
-				Unable to detect in-game GUI offset!
-				This means the macro will NOT work correctly!
+				게임 내 GUI 위치를 감지할 수 없습니다!
+				이 상태에서는 매크로가 제대로 작동하지 않습니다!
 
-				There are a few reasons why this can happen, including:
-				- Incorrect graphics settings
-				- Your 'Experience Language' is not set to English
-				- Something is covering the top of your Roblox window
+				이 문제가 생기는 이유는 다음과 같습니다:
+				- 잘못된 그래픽 설정
+				- 로블록스 '경험 언어'가 영어(English)로 설정되어 있지 않음
+				- 로블록스 창 위쪽을 무언가가 가리고 있음
 
-				Join our Discord server for support and our Knowledge Base post on this topic (Unable to detect in-game GUI offset)!
-				)", "WARNING!!", 0x1030 " T60"
+				도움이 필요하면 디스코드 서버와 지식 베이스의 관련 글(Unable to detect in-game GUI offset)을 참고하세요!
+				)", "경고!!", 0x1030 " T60"
 			else 
 				nm_setStatus("Error","`nUnable to detect in-game GUI offset! Please check that all of your settings are correct.")
 	}
