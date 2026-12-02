@@ -58,6 +58,14 @@ def main(extract, tsv, out):
         if k in table:
             raise SystemExit(f"{tsv}:{n} id {k} 중복")
         table[k] = {"src": src, "ko": src[0] + ko + src[-1]}
+    # 앞뒤 공백 차이 경고 (다른 문자열과 이어 붙는 조각은 공백이 중요함)
+    for k, v in table.items():
+        sb, kb = v["src"][1:-1], v["ko"][1:-1]
+        if not sb or not kb:
+            continue
+        for side, a, b in (("앞", sb[0], kb[0]), ("뒤", sb[-1], kb[-1])):
+            if (a in " \t") != (b in " \t"):
+                print(f"  경고: id {k} {side} 공백 다름: {v['src'][:40]!r} -> {v['ko'][:40]!r}")
     json.dump(table, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(len(table), "entries ->", out)
 

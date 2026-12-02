@@ -424,12 +424,12 @@ ba_AddPlanter(GuiCtrl?, *) {
 		PlanterField%A_Index% := IniRead("settings\nm_config.ini", "Planters", "PlanterField" A_Index)
 		if (PlanterField%A_Index% = addField)
 		{
-			msgbox "이 필드는 이미 슬롯" A_Index "에서 사용 중입니다. 이 항목을 추가하려면 먼저 그 슬롯을 비워야 합니다!", "오류!", 0x40000
+			msgbox "이 필드는 이미 슬롯 " A_Index "에서 사용 중입니다. 이 항목을 추가하려면 먼저 그 슬롯을 비워야 합니다!", "오류!", 0x40000
 			return
 		}
 		else if (PlanterName%A_Index% = addPlanter)
 		{
-			msgbox "이 화분은 이미 슬롯" A_Index "에서 사용 중입니다. 이 항목을 추가하려면 먼저 그 슬롯을 비워야 합니다!", "오류!", 0x40000
+			msgbox "이 화분은 이미 슬롯 " A_Index "에서 사용 중입니다. 이 항목을 추가하려면 먼저 그 슬롯을 비워야 합니다!", "오류!", 0x40000
 			return
 		}
 	}
@@ -752,7 +752,7 @@ UpdateGui(var) {
 				, 2, '황혼'
 				, 1, '밤'
 			)
-			TimersGui["dayOrNight"].Text := "감지됨:" Humanize[dayOrNight]
+			TimersGui["dayOrNight"].Text := "감지됨: " Humanize[dayOrNight]
 	}
 }
 

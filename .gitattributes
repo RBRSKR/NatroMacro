@@ -9,3 +9,6 @@
 *.ini text eol=crlf
 *.txt text eol=lf
 *.log text eol=lf
+
+# 번역표는 앞뒤 공백이 의미가 있으므로 LF 로 고정
+*.tsv text eol=lf
