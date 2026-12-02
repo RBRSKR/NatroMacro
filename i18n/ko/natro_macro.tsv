@@ -1678,3 +1678,26 @@ Msgbox("경고:``n``n이 옵션은 매크로가 각 작업을 시도하는 순�
 ~~~ 10148
 Msgbox("Priority List``r``n``r``nDrag and drop to reorder the priority list.``r``nPress Reset to reset the priority list back to default.``n``nNote:``n - The priority list will not override interrupts, e.g., for bug kills or vicious bee.``n - In one loop each task will be completed.``n - The DEFAULT priority is usually optimal for most players.","Priority List"
 Msgbox("우선순위 목록``r``n``r``n끌어서 놓으면 순서를 바꿀 수 있습니다.``r``nReset을 누르면 기본 순서로 되돌립니다.``n``n참고:``n - 우선순위 목록은 몬스터 처치나 포악한 벌 같은 중단 동작보다 우선하지 않습니다.``n - 한 번의 루프에서 모든 작업을 한 번씩 수행합니다.``n - 대부분의 플레이어에게는 기본 우선순위가 가장 좋습니다.","우선순위 목록"
+
+# ---- Codex 3차 검토에서 찾은 항목 ----
+6403	퀘스트/화분 채집 때도 바뀐 설정을 사용합니다.
+6404	필드 기본값 변경
+<<< 8830
+
+		(
+		경고:
+		이 기능을 쓰다가 로블록스에서 경고를 받았다는 제보가 있습니다. 비공개 서버에서만 켜는 것을 권장합니다.
+		비공개 서버에서도 경고나 정지를 받을 가능성은 남아 있습니다. 사용에 따른 책임은 본인에게 있습니다.
+
+		설명:
+		화면 오른쪽 아래에 "Guiding star in (field)" 문구가 감지되면, 로블록스 채팅에 <<Guiding Star in (field) until __:mm>> 메시지를 보냅니다.
+
+		"취소"를 누르면 이 기능이 꺼집니다.
+		)
+>>>
+~~~ 9770
+msgbox `'Can not use language "`' lang `'" for OCR, please install language pack.`'
+msgbox `'OCR에 "`' lang `'" 언어를 쓸 수 없습니다. 언어 팩을 설치하세요.`'
+~~~ 9770
+msgbox "Image is to big - " width "x" height ".``nIt should be maximum - " MaxDimension " pixels"
+msgbox "이미지가 너무 큽니다 - " width "x" height ".``n최대 크기는 " MaxDimension " 픽셀입니다"

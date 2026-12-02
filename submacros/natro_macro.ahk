@@ -4892,7 +4892,7 @@ nm_SaveFieldDefault(GuiCtrl, *){
 	if (FieldName%i% != "None")
 	{
 		if (MsgBox("" FieldName%i% " 필드의 기본 설정을 지금 선택한 설정으로 바꾸시겠습니까? 이 필드로 바꿀 때 이 설정이 기본값이 됩니다.`n`n"
-			. "The macro will use the updated settings when gathering for Quests/Planters.", "Change Field Defaults", 0x40044 " Owner" MainGui.Hwnd) = "Yes")
+			. "퀘스트/화분 채집 때도 바뀐 설정을 사용합니다.", "필드 기본값 변경", 0x40044 " Owner" MainGui.Hwnd) = "Yes")
 		{
 			FieldDefault[FieldName%i%]["pattern"]:=FieldPattern%i%
 			FieldDefault[FieldName%i%]["size"]:=FieldPatternSize%i%
@@ -7671,14 +7671,14 @@ nm_AnnounceGuidWarn(GuiCtrl, *){
 	else {
 		if (MsgBox("
 		(
-		WARNING:
-		There have been reports of players getting warned on Roblox for using this feature. It is recommended to only enable when using private servers.
-		There is still a chance of being warned, or potentially banned, even in private servers. Use at your own risk.
+		경고:
+		이 기능을 쓰다가 로블록스에서 경고를 받았다는 제보가 있습니다. 비공개 서버에서만 켜는 것을 권장합니다.
+		비공개 서버에서도 경고나 정지를 받을 가능성은 남아 있습니다. 사용에 따른 책임은 본인에게 있습니다.
 
-		DESCRIPTION:
-		When enabled, the macro will send a message to the Roblox chat reading <<Guiding Star in (field) until __:mm>> when the "Guiding star in (field)" text is detected on the bottom right of your screen.
+		설명:
+		화면 오른쪽 아래에 "Guiding star in (field)" 문구가 감지되면, 로블록스 채팅에 <<Guiding Star in (field) until __:mm>> 메시지를 보냅니다.
 
-		Pressing "Cancel" will disable this feature.
+		"취소"를 누르면 이 기능이 꺼집니다.
 		)", "인도의 별 알림", 0x40031)="Ok")
 			IniWrite (GuiCtrl.Value := AnnounceGuidingStar := 1), "settings\nm_config.ini", "Settings", "AnnounceGuidingStar"
 		 else 
@@ -9646,7 +9646,7 @@ blc_mutations(*) {
 			}
 			if (OcrEngine = 0)
 			{
-				msgbox `'Can not use language "`' lang `'" for OCR, please install language pack.`'
+				msgbox `'OCR에 "`' lang `'" 언어를 쓸 수 없습니다. 언어 팩을 설치하세요.`'
 				ExitApp
 			}
 			CurrentLanguage := lang
@@ -9659,7 +9659,7 @@ blc_mutations(*) {
 		ComCall(13, BitmapFrame, "uint*", &height:=0)   ; get_PixelHeight
 		if (width > MaxDimension) or (height > MaxDimension)
 		{
-			msgbox "Image is to big - " width "x" height ".``nIt should be maximum - " MaxDimension " pixels"
+			msgbox "이미지가 너무 큽니다 - " width "x" height ".``n최대 크기는 " MaxDimension " 픽셀입니다"
 			ExitApp
 		}
 		BitmapFrameWithSoftwareBitmap := ComObjQuery(BitmapDecoder, IBitmapFrameWithSoftwareBitmap := "{FE287C9A-420C-4963-87AD-691436E08383}")
