@@ -79,7 +79,7 @@ for x, y in hBitmapsSBT
 hBitmapsSB["None"] := 0
 
 ;GUI
-TimersGui := Gui("+AlwaysOnTop +border +minsize50x30 +E0x08040000 +lastfound", "Timers Revision 4.0")
+TimersGui := Gui("+AlwaysOnTop +border +minsize50x30 +E0x08040000 +lastfound", "타이머")
 setTimerGuiTransparency()
 TimersGui.OnEvent("Close", (*) => ExitApp())
 TimersGui.SetFont("s8 cDefault w1000", "Tahoma")
@@ -95,15 +95,15 @@ TimersGui.Add("picture", "x206 y16 h18 w18 vvplanternectar3 +BackgroundTrans")
 TimersGui.Add("text", "x2 y2 w82 vp1timer +center +BackgroundTrans", "h m s")
 TimersGui.Add("text", "x88 y2 w82 vp2timer +center +BackgroundTrans", "h m s")
 TimersGui.Add("text", "x174 y2 w82 vp3timer +center +BackgroundTrans", "h m s")
-TimersGui.Add("text", "x258 y4 w66 +center +BackgroundTrans", "Next King")
-TimersGui.Add("text", "x258 y40 w66 +center +BackgroundTrans", "Next Bear")
-TimersGui.Add("text", "x258 y76 w66 +center +BackgroundTrans", "Next Wolf")
+TimersGui.Add("text", "x258 y4 w66 +center +BackgroundTrans", "다음 킹")
+TimersGui.Add("text", "x258 y40 w66 +center +BackgroundTrans", "다음 곰")
+TimersGui.Add("text", "x258 y76 w66 +center +BackgroundTrans", "다음 늑대")
 TimersGui.Add("text", "x262 y20 w58 vpkingTimer +center +BackgroundTrans", "h m s")
 TimersGui.Add("text", "x262 y56 w58 vptunnelTimer +center +BackgroundTrans", "h m s")
 TimersGui.Add("text", "x262 y92 w58 vpwolfTimer +center +BackgroundTrans", "h m s")
-TimersGui.Add("text", "x322 y4 w66 +center +BackgroundTrans", "Per Hour")
-TimersGui.Add("text", "x322 y40 w66 +center +BackgroundTrans", "Session")
-TimersGui.Add("text", "x322 y76 w66 +center +BackgroundTrans", "Reset")
+TimersGui.Add("text", "x322 y4 w66 +center +BackgroundTrans", "시간당 꿀")
+TimersGui.Add("text", "x322 y40 w66 +center +BackgroundTrans", "세션 꿀")
+TimersGui.Add("text", "x322 y76 w66 +center +BackgroundTrans", "재접속")
 TimersGui.Add("text", "x326 y20 w58 vphoneyaverage +center +BackgroundTrans", 0)
 TimersGui.Add("text", "x326 y56 w58 vpsessiontotalhoney +center +BackgroundTrans", 0)
 TimersGui.Add("text", "x326 y92 w58 vpserverTimer +center +BackgroundTrans", "N/A")
@@ -116,15 +116,15 @@ TimersGui.Add("Text", "x259 y36 w128 h2 0x7")
 TimersGui.Add("Text", "x259 y72 w241 h2 0x7")
 TimersGui.Add("Text", "x0 y108 w499 h2 0x7")
 TimersGui.Add("Text", "x387 y86 w113 h2 0x7")
-TimersGui.Add("Text", "x390 y90 +left +BackgroundTrans", "Transparency")
+TimersGui.Add("Text", "x390 y90 +left +BackgroundTrans", "투명도")
 TimersGui.Add("Text", "x469 y90 w29 h14 +Center")
 TimersGui.Add("updown", "Range0-70 vtimerGuiTransparency", TimerGuiTransparency).OnEvent("Change", setTimerGuiTransparency)
-TimersGui.Add("Button", "x1 y76 w42 h15 vReady1", "Ready").OnEvent("Click", ba_resetPlanterTimer)
-TimersGui.Add("Button", "xp+86 y76 wp h15 vReady2", "Ready").OnEvent("Click", ba_resetPlanterTimer)
-TimersGui.Add("Button", "xp+86 y76 wp h15 vReady3", "Ready").OnEvent("Click", ba_resetPlanterTimer)
-TimersGui.Add("Button", "x43 y76 wp h15 vClear1", "Add").OnEvent("Click", ba_setPlanterData)
-TimersGui.Add("Button", "xp+86 y76 wp h15 vClear2", "Add").OnEvent("Click", ba_setPlanterData)
-TimersGui.Add("Button", "xp+86 y76 wp h15 vClear3", "Add").OnEvent("Click", ba_setPlanterData)
+TimersGui.Add("Button", "x1 y76 w42 h15 vReady1", "준비").OnEvent("Click", ba_resetPlanterTimer)
+TimersGui.Add("Button", "xp+86 y76 wp h15 vReady2", "준비").OnEvent("Click", ba_resetPlanterTimer)
+TimersGui.Add("Button", "xp+86 y76 wp h15 vReady3", "준비").OnEvent("Click", ba_resetPlanterTimer)
+TimersGui.Add("Button", "x43 y76 wp h15 vClear1", "추가").OnEvent("Click", ba_setPlanterData)
+TimersGui.Add("Button", "xp+86 y76 wp h15 vClear2", "추가").OnEvent("Click", ba_setPlanterData)
+TimersGui.Add("Button", "xp+86 y76 wp h15 vClear3", "추가").OnEvent("Click", ba_setPlanterData)
 TimersGui.Add("Button", "x1 y92 wp h15 vSubHour1", "-1HR").OnEvent("Click", ba_setPlanterTimer)
 TimersGui.Add("Button", "xp+86 y92 wp h15 vSubHour2", "-1HR").OnEvent("Click", ba_setPlanterTimer)
 TimersGui.Add("Button", "xp+86 y92 wp h15 vSubHour3", "-1HR").OnEvent("Click", ba_setPlanterTimer)
@@ -133,9 +133,9 @@ TimersGui.Add("Button", "xp+86 y92 wp h15 vAddHour2", "+1HR").OnEvent("Click", b
 TimersGui.Add("Button", "xp+86 y92 wp h15 vAddHour3", "+1HR").OnEvent("Click", ba_setPlanterTimer)
 
 ;Blender
-TimersGui.Add("Button", "x1 y184 w42 h15 vBlenderReady1", "Ready").OnEvent("Click", ba_resetBlenderTimer)
-TimersGui.Add("Button", "x87 y184 w42 h15 vBlenderReady2", "Ready").OnEvent("Click", ba_resetBlenderTimer)
-TimersGui.Add("Button", "x173 y184 w42 h15 vBlenderReady3", "Ready").OnEvent("Click", ba_resetBlenderTimer)
+TimersGui.Add("Button", "x1 y184 w42 h15 vBlenderReady1", "준비").OnEvent("Click", ba_resetBlenderTimer)
+TimersGui.Add("Button", "x87 y184 w42 h15 vBlenderReady2", "준비").OnEvent("Click", ba_resetBlenderTimer)
+TimersGui.Add("Button", "x173 y184 w42 h15 vBlenderReady3", "준비").OnEvent("Click", ba_resetBlenderTimer)
 TimersGui.Add("picture", "x24 y140 h40 w40 vBlenderItem1Picture +BackgroundTrans +0xE")
 TimersGui.Add("picture", "x110 y140 h40 w40 vBlenderItem2Picture +BackgroundTrans +0xE")
 TimersGui.Add("picture", "x195 y140 h40 w40 vBlenderItem3Picture +BackgroundTrans +0xE")
@@ -147,9 +147,9 @@ TimersGui.Add("text", "x4 y123 w80 vBlenderTextAmount1 +center +BackgroundTrans"
 TimersGui.Add("text", "x89 y123 w80 vBlenderTextAmount2 +center +BackgroundTrans")
 TimersGui.Add("text", "x175 y123 w80 vBlenderTextAmount3 +center +BackgroundTrans")
 TimersGui.SetFont("s8")
-TimersGui.Add("Button", "x43 y184 w42 h15 vBlenderClear1", "Add").OnEvent("Click", ba_setBlenderData)
-TimersGui.Add("Button", "x129 y184 w42 h15 vBlenderClear2", "Add").OnEvent("Click", ba_setBlenderData)
-TimersGui.Add("Button", "x215 y184 w42 h15 vBlenderClear3", "Add").OnEvent("Click", ba_setBlenderData)
+TimersGui.Add("Button", "x43 y184 w42 h15 vBlenderClear1", "추가").OnEvent("Click", ba_setBlenderData)
+TimersGui.Add("Button", "x129 y184 w42 h15 vBlenderClear2", "추가").OnEvent("Click", ba_setBlenderData)
+TimersGui.Add("Button", "x215 y184 w42 h15 vBlenderClear3", "추가").OnEvent("Click", ba_setBlenderData)
 TimersGui.Add("Button", "x17 y200 w25 h15 vSubBlenderAmount1", "-1").OnEvent("Click", ba_setBlenderAmount)
 TimersGui.Add("Button", "x103 y200 w25 h15 vSubBlenderAmount2", "-1").OnEvent("Click", ba_setBlenderAmount)
 TimersGui.Add("Button", "x189 y200 w25 h15 vSubBlenderAmount3", "-1").OnEvent("Click", ba_setBlenderAmount)
@@ -158,8 +158,8 @@ TimersGui.Add("Button", "x130 y200 w25 h15 vAddBlenderAmount2", "+1").OnEvent("C
 TimersGui.Add("Button", "x216 y200 w25 h15 vAddBlenderAmount3", "+1").OnEvent("Click", ba_setBlenderAmount)
 
 ;Shrine
-TimersGui.Add("Button", "x279 y184 w42 h15 vShrineReady1", "Ready").OnEvent("Click", ba_resetShrineTimer)
-TimersGui.Add("Button", "x394 y184 w42 h15 vShrineReady2", "Ready").OnEvent("Click", ba_resetShrineTimer)
+TimersGui.Add("Button", "x279 y184 w42 h15 vShrineReady1", "준비").OnEvent("Click", ba_resetShrineTimer)
+TimersGui.Add("Button", "x394 y184 w42 h15 vShrineReady2", "준비").OnEvent("Click", ba_resetShrineTimer)
 TimersGui.Add("picture", "x302 y140 h40 w40 vShrineitem1Picture +BackgroundTrans +0xE")
 TimersGui.Add("picture", "x416 y140 h40 w40 vShrineitem2Picture +BackgroundTrans +0xE")
 TimersGui.Add("text", "x280 y110 w82 vs1timer +center +BackgroundTrans", "h m s")
@@ -168,17 +168,17 @@ TimersGui.SetFont("s7")
 TimersGui.Add("text", "x282 y123 w80 vShrineTextAmount1 +center +BackgroundTrans")
 TimersGui.Add("text", "x396 y123 w80 vShrineTextAmount2 +center +BackgroundTrans")
 TimersGui.SetFont("s8")
-TimersGui.Add("Button", "x321 y184 w42 h15 vShrineClear1", "Add").OnEvent("Click", ba_setShrineData)
-TimersGui.Add("Button", "x435 y184 w42 h15 vShrineClear2", "Add").OnEvent("Click", ba_setShrineData)
+TimersGui.Add("Button", "x321 y184 w42 h15 vShrineClear1", "추가").OnEvent("Click", ba_setShrineData)
+TimersGui.Add("Button", "x435 y184 w42 h15 vShrineClear2", "추가").OnEvent("Click", ba_setShrineData)
 TimersGui.Add("Button", "x295 y200 w25 h15 vSubShrineAmount1", "-1").OnEvent("Click", ba_setShrineAmount)
 TimersGui.Add("Button", "x409 y200 w25 h15 vSubShrineAmount2", "-1").OnEvent("Click", ba_setShrineAmount)
 TimersGui.Add("Button", "x322 y200 w25 h15 vAddShrineAmount1", "+1").OnEvent("Click", ba_setShrineAmount)
 TimersGui.Add("Button", "x436 y200 w25 h15 vAddShrineAmount2", "+1").OnEvent("Click", ba_setShrineAmount)
 
 
-TimersGui.Add("text", "x388 y73 w112 +center +BackgroundTrans vdayOrNight", "Detected: Day")
-TimersGui.Add("text", "x391 y2 w110 h60 vstatus +center +BackgroundTrans", "Status:")
-TimersGui.Add("text", "x392 y13 w104 h56 vpstatus +left +BackgroundTrans", "unknown")
+TimersGui.Add("text", "x388 y73 w112 +center +BackgroundTrans vdayOrNight", "감지됨: 낮")
+TimersGui.Add("text", "x391 y2 w110 h60 vstatus +center +BackgroundTrans", "상태:")
+TimersGui.Add("text", "x392 y13 w104 h56 vpstatus +left +BackgroundTrans", "알 수 없음")
 
 TimersGui.Show("x" TimerX " y" TimerY "w490 h208 NoActivate")
 
@@ -221,14 +221,14 @@ Loop {
 			}
 		}
 
-		if (TimersGui["Clear" i].Text != (text := ((PlanterName%i% = "None") ? "Add" : "Clear")))
+		if (TimersGui["비우기" i].Text != (text := ((PlanterName%i% = "None") ? "추가" : "비우기")))
 			TimersGui["Clear" i].Text := text
 
 		MPlanterHold%i% := IniRead("settings/nm_config.ini", "Planters", "MPlanterHold" i)
 		MPlanterSmoking%i% := IniRead("settings/nm_config.ini", "Planters", "MPlanterSmoking" i)
 		PlanterMode := IniRead("settings/nm_config.ini", "Planters", "PlanterMode")
 
-		TimersGui["p" i "timer"].Text := DurationFromSeconds(p%i%timer := PlanterHarvestTime%i% -nowUnix(), (p%i%timer > 360000) ? "'No Planter'" : (p%i%timer > 0) ? (((p%i%timer >= 3600) ? "h'h' m" : "") . ((p%i%timer >= 60) ? "m'm' s" : "") . "s's'") : ((MPlanterSmoking%i%) && (PlanterMode = 1)) ? "'Smoking'" : ((MPlanterHold%i%) && (PlanterMode = 1)) ? "'Holding'" : "'Ready'")
+		TimersGui["p" i "timer"].Text := DurationFromSeconds(p%i%timer := PlanterHarvestTime%i% -nowUnix(), (p%i%timer > 360000) ? "'화분 없음'" : (p%i%timer > 0) ? (((p%i%timer >= 3600) ? "h'h' m" : "") . ((p%i%timer >= 60) ? "m'm' s" : "") . "s's'") : ((MPlanterSmoking%i%) && (PlanterMode = 1)) ? "'훈연 중'" : ((MPlanterHold%i%) && (PlanterMode = 1)) ? "'보류 중'" : "'준비됨'")
 	}
 	Loop 3 {
 		i := A_Index
@@ -242,9 +242,9 @@ Loop {
 			LastBlenderItem%i% := BlenderItem%i%
 		}
 
-		if (TimersGui["BlenderClear" i].Text != (text := ((BlenderItem%i% = "None" || BlenderItem%i% = "") ? "Add" : "Clear")))
+		if (TimersGui["BlenderClear" i].Text != (text := ((BlenderItem%i% = "None" || BlenderItem%i% = "") ? "추가" : "비우기")))
 			TimersGui["BlenderClear" i].Text := text
-		TimersGui["b" i "timer"].Text := DurationFromSeconds(b%i%timer := BlenderTime%i% -nowUnix(), (BlenderItem%i% = "None") ? "'No Item'" : (b%i%timer > 0) ? (((b%i%timer >= 3600) ? "h'h' m" : "") . ((b%i%timer >= 60) ? "m'm' s" : "") . "s's'") : "'Ready'")
+		TimersGui["b" i "timer"].Text := DurationFromSeconds(b%i%timer := BlenderTime%i% -nowUnix(), (BlenderItem%i% = "None") ? "'아이템 없음'" : (b%i%timer > 0) ? (((b%i%timer >= 3600) ? "h'h' m" : "") . ((b%i%timer >= 60) ? "m'm' s" : "") . "s's'") : "'준비됨'")
 	}
 
 	BlenderRot := IniRead("settings\nm_config.ini", "Blender", "BlenderRot")
@@ -278,12 +278,12 @@ Loop {
 			LastShrineItem%i% := ShrineItem%i%
 		}
 
-		if (TimersGui["ShrineClear" i].Text != (text := ((ShrineItem%i% = "None") ? "Add" : "Clear")))
+		if (TimersGui["ShrineClear" i].Text != (text := ((ShrineItem%i% = "None") ? "추가" : "비우기")))
 			TimersGui["ShrineClear" i].Text := text
 
 		LastShrine1 := LastShrine + 3600, LastShrine2 := LastShrine1 + 3600
 
-		TimersGui["s" i "timer"].Text := DurationFromSeconds(s%i%timer := LastShrine%i% -nowUnix(), (ShrineItem%i% = "None") ? "'No Item'" : (s%i%timer > 0) ? (((s%i%timer >= 3600) ? "h'h' m" : "") . ((s%i%timer >= 60) ? "m'm' s" : "") . "s's'") : "'Ready'")
+		TimersGui["s" i "timer"].Text := DurationFromSeconds(s%i%timer := LastShrine%i% -nowUnix(), (ShrineItem%i% = "None") ? "'아이템 없음'" : (s%i%timer > 0) ? (((s%i%timer >= 3600) ? "h'h' m" : "") . ((s%i%timer >= 60) ? "m'm' s" : "") . "s's'") : "'준비됨'")
 		TimersGui["ShrineTextAmount" A_Index].Text := "(" ShrineAmount%A_Index% ") [" ((ShrineIndex%A_Index% = "Infinite") ? "∞" : ShrineIndex%A_Index%) "]" ; Update Shrine amount to inf symbol
 	}
 
@@ -291,7 +291,7 @@ Loop {
 	for k, v in ["king", "tunnel", "wolf"]
 	{
 		Last%v% := IniRead("settings\nm_config.ini", "Collect", "Last" . ((v = "king") ? "KingBeetle" : (v = "tunnel") ? "TunnelBear" : "BugrunWerewolf"))
-		TimersGui["p" v "timer"].Text := DurationFromSeconds(p%v%timer := Last%v%-(nowUnix() - ((v = "king") ? 86400 : (v = "tunnel") ? 172800 : 3600) * (1 - (MonsterRespawnTime ? MonsterRespawnTime : 0) * 0.01)), (p%v%timer > 360000) ? "'N/A'" : (p%v%timer > 0) ? (((p%v%timer >= 3600) ? "h'h' m" : "") . ((p%v%timer >= 60) ? "m'm' s" : "") . "s's'") : "'Now'")
+		TimersGui["p" v "timer"].Text := DurationFromSeconds(p%v%timer := Last%v%-(nowUnix() - ((v = "king") ? 86400 : (v = "tunnel") ? 172800 : 3600) * (1 - (MonsterRespawnTime ? MonsterRespawnTime : 0) * 0.01)), (p%v%timer > 360000) ? "'없음'" : (p%v%timer > 0) ? (((p%v%timer >= 3600) ? "h'h' m" : "") . ((p%v%timer >= 60) ? "m'm' s" : "") . "s's'") : "'지금'")
 	}
 
 	ReconnectHour := IniRead("settings\nm_config.ini", "Settings", "ReconnectHour")
@@ -374,7 +374,7 @@ ba_addPlanterData(PlanterIndex) {
 			AddGui.Destroy(), AddGui := ""
 	}
 	GuiClose()
-	AddGui := Gui("+AlwaysOnTop +Border -Resize", "Add Planter")
+	AddGui := Gui("+AlwaysOnTop +Border -Resize", "화분 추가")
 	AddGui.OnEvent("Close", GuiClose)
 	AddGui.SetFont("s8 cDefault Norm", "Tahoma")
 	AddGui.Add("Picture", "x20 y4 w50 h50 vAddField", "nm_image_assets\ptimers\fields\Bamboo.png")
@@ -383,18 +383,18 @@ ba_addPlanterData(PlanterIndex) {
 	AddGui.Add("Button", "x50 y58 w18 h18 vfright", ">").OnEvent("Click", ba_AddFieldButton)
 	AddGui.Add("Button", "x92 y58 w18 h18 vpleft", "<").OnEvent("Click", ba_AddPlanterButton)
 	AddGui.Add("Button", "x120 y58 w18 h18 vpright", ">").OnEvent("Click", ba_AddPlanterButton)
-	AddGui.Add("Text", "x6 y80", "Harvest in:")
+	AddGui.Add("Text", "x6 y80", "수확까지:")
 	AddGui.Add("Text", "x64 y80 w28 h16 +Center", 0)
 	AddGui.Add("UpDown", "vAddHours Range0-23")
 	AddGui.Add("Text", "x96 y80 w28 h16 +Center", 0)
 	AddGui.Add("UpDown", "vAddMins Range0-59")
 	AddGui.Add("Text", "x128 y80 w28 h16 +Center", 0)
 	AddGui.Add("UpDown", "vAddSecs Range0-59")
-	AddGui.Add("Text", "x65 y96 w32 +Center", "Hours")
-	AddGui.Add("Text", "x98 y96 w32 +Center", "Mins")
-	AddGui.Add("Text", "x128 y96 w32 +Center", "Secs")
+	AddGui.Add("Text", "x65 y96 w32 +Center", "시간")
+	AddGui.Add("Text", "x98 y96 w32 +Center", "분")
+	AddGui.Add("Text", "x128 y96 w32 +Center", "초")
 	AddGui.SetFont("w1000")
-	AddGui.Add("Button", "x40 y114 w80 h16 +Center", "Add to Slot " PlanterIndex).OnEvent("Click", ba_AddPlanter)
+	AddGui.Add("Button", "x40 y114 w80 h16 +Center", "슬롯에 추가 #" PlanterIndex).OnEvent("Click", ba_AddPlanter)
 
 	wp := Buffer(44), DllCall("GetWindowPlacement", "UInt", TimersGui.Hwnd, "Ptr", wp)
 	x := NumGet(wp, 28, "Int"), y := NumGet(wp, 32, "Int")
@@ -424,12 +424,12 @@ ba_AddPlanter(GuiCtrl?, *) {
 		PlanterField%A_Index% := IniRead("settings\nm_config.ini", "Planters", "PlanterField" A_Index)
 		if (PlanterField%A_Index% = addField)
 		{
-			msgbox "This field is already used in Slot " A_Index ". You must clear that slot before adding this entry!", "Error!", 0x40000
+			msgbox "이 필드는 이미 슬롯" A_Index "에서 사용 중입니다. 이 항목을 추가하려면 먼저 그 슬롯을 비워야 합니다!", "오류!", 0x40000
 			return
 		}
 		else if (PlanterName%A_Index% = addPlanter)
 		{
-			msgbox "This planter is already used in Slot " A_Index ". You must clear that slot before adding this entry!", "Error!", 0x40000
+			msgbox "이 화분은 이미 슬롯" A_Index "에서 사용 중입니다. 이 항목을 추가하려면 먼저 그 슬롯을 비워야 합니다!", "오류!", 0x40000
 			return
 		}
 	}
@@ -523,22 +523,22 @@ ba_addBlenderData(GBlenderIndex) {
 			AddGui.Destroy(), AddGui := ""
 	}
 	GuiClose()
-	AddGui := Gui("+AlwaysOnTop +Border -Resize", "Add Item")
+	AddGui := Gui("+AlwaysOnTop +Border -Resize", "아이템 추가")
 	AddGui.OnEvent("Close", GuiClose)
 	AddGui.SetFont("s8 cDefault Norm", "Tahoma")
 	AddGui.Add("Picture", "x15 y10 w40 h40 vAddBlenderItem +0xE")
 	SetImage(AddGui["AddBlenderItem"].Hwnd, hBitmapsSB["RedExtract"])
 	AddGui.Add("Button", "x15 y56 w16 h16 vfleft", "<").OnEvent("Click", ba_AddBlenderItemButton)
 	AddGui.Add("Button", "x39 y56 w16 h16 vfright", ">").OnEvent("Click", ba_AddBlenderItemButton)
-	AddGui.Add("Text", "x94 y4", "Repeat:")
-	AddGui.Add("checkbox", "x85 yp+16 vBAddindexOption", "Infinite").OnEvent("Click", ba_BlenderIndexOption)
+	AddGui.Add("Text", "x94 y4", "반복:")
+	AddGui.Add("checkbox", "x85 yp+16 vBAddindexOption", "무한").OnEvent("Click", ba_BlenderIndexOption)
 	AddGui.Add("Text", "x87 yp+16 w41 h16 +Center +0x200")
 	AddGui.Add("UpDown", "vBAddindex Range1-999", 1)
-	AddGui.Add("Text", "x72 y60", "Amount:")
+	AddGui.Add("Text", "x72 y60", "수량:")
 	AddGui.Add("Text", "x+0 yp-1 w41 h16 +Center +0x200")
 	AddGui.Add("UpDown", "vBAddamount Range1-999", 1)
 	AddGui.SetFont("w1000")
-	AddGui.Add("Button", "x40 y80 w80 h16 +Center", "Add to Slot " BlenderaddIndex).OnEvent("Click", ba_AddBlenderItem)
+	AddGui.Add("Button", "x40 y80 w80 h16 +Center", "슬롯에 추가 #" BlenderaddIndex).OnEvent("Click", ba_AddBlenderItem)
 
 	wp := Buffer(44), DllCall("GetWindowPlacement", "UInt", TimersGui.Hwnd, "Ptr", wp)
 	x := NumGet(wp, 28, "Int"), y := NumGet(wp, 32, "Int")
@@ -615,22 +615,22 @@ ba_addShrineData(GShrineIndex) {
 			AddGui.Destroy(), AddGui := ""
 	}
 	GuiClose()
-	AddGui := Gui("+AlwaysOnTop +Border -Resize", "Add Item")
+	AddGui := Gui("+AlwaysOnTop +Border -Resize", "아이템 추가")
 	AddGui.OnEvent("Close", GuiClose)
 	AddGui.SetFont("s8 cDefault Norm", "Tahoma")
 	AddGui.Add("Picture", "x15 y10 w40 h40 vAddShrineItem +0xE")
 	SetImage(AddGui["AddShrineItem"].Hwnd, hBitmapsSB["RedExtract"])
 	AddGui.Add("Button", "x15 y56 w16 h16 vfleft", "<").OnEvent("Click", ba_AddShrineItemButton)
 	AddGui.Add("Button", "x39 y56 w16 h16 vfright", ">").OnEvent("Click", ba_AddShrineItemButton)
-	AddGui.Add("Text", "x94 y4", "Repeat:")
-	AddGui.Add("checkbox", "x85 yp+16 vSAddindexOption", "Infinite").OnEvent("Click", ba_ShrineIndexOption)
+	AddGui.Add("Text", "x94 y4", "반복:")
+	AddGui.Add("checkbox", "x85 yp+16 vSAddindexOption", "무한").OnEvent("Click", ba_ShrineIndexOption)
 	AddGui.Add("Text", "x87 yp+16 w41 h16 +Center +0x200")
 	AddGui.Add("UpDown", "vSAddindex Range1-999", 1)
-	AddGui.Add("Text", "x72 y60", "Amount:")
+	AddGui.Add("Text", "x72 y60", "수량:")
 	AddGui.Add("Text", "x+0 yp-1 w41 h16 +Center +0x200")
 	AddGui.Add("UpDown", "vSAddamount Range1-999", 1)
 	AddGui.SetFont("w1000")
-	AddGui.Add("Button", "x40 y80 w80 h16 +Center", "Add to Slot " ShrineaddIndex).OnEvent("Click", ba_AddShrineItem)
+	AddGui.Add("Button", "x40 y80 w80 h16 +Center", "슬롯에 추가 #" ShrineaddIndex).OnEvent("Click", ba_AddShrineItem)
 
 	wp := Buffer(44), DllCall("GetWindowPlacement", "UInt", TimersGui.Hwnd, "Ptr", wp)
 	x := NumGet(wp, 28, "Int"), y := NumGet(wp, 32, "Int")
@@ -748,11 +748,11 @@ UpdateGui(var) {
 
 	switch var {
 		case "dayOrNight":
-			Humanize := Map(0, 'Day'
-				, 2, 'Dusk'
-				, 1, 'Night'
+			Humanize := Map(0, '낮'
+				, 2, '황혼'
+				, 1, '밤'
 			)
-			TimersGui["dayOrNight"].Text := "Detected: " Humanize[dayOrNight]
+			TimersGui["dayOrNight"].Text := "감지됨:" Humanize[dayOrNight]
 	}
 }
 
