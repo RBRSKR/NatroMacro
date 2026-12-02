@@ -30,7 +30,7 @@ CoordMode "Mouse", "Client"
 
 if (A_Args.Length = 0)
 {
-	MsgBox "This script needs to be run by Natro Macro! You are not supposed to run it manually."
+	MsgBox "이 스크립트는 Natro Macro가 실행해야 합니다! 직접 실행하면 안 됩니다."
 	ExitApp
 }
 
@@ -94,7 +94,7 @@ OnMessage(0x5553, nm_setGlobalStr, 255)
 OnMessage(0x5556, nm_sendHeartbeat)
 OnMessage(0x5559, nm_sendItemPicture)
 
-discord.SendEmbed("Connected to Discord!", 5066239)
+discord.SendEmbed("디스코드에 연결되었습니다!", 5066239)
 
 planters := Map(), planters.CaseSense := 0
 planters["blueclayplanter"] := {bitmap: Gdip_BitmapFromBase64("iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAMAAAC7IEhfAAAB2lBMVEUAAAAeHh42NjY1NTUyMjIoKCgkJCQaGho1NTU2NjYzMzM0NDQzMzMvLy8tLS0qKio2NjY2NjYzMzM0NDQxMTEuLi4uLi4qKio2NjY1NTU0NDQsLCwvLy8kJCQyMjIzMzMzMzMzMzMyMjI0NDQ1NTUyMjIyMjIxMTEvLy8wMDEtLS0tLS05WbpAZs8/UH82NjY2NjdAZs5NcddAZcw4WLZOctg2N0I1NjY5WrsyTqE4WLg3V7QyT6Q5Wrg1VLE/UIJMb9Y9Ycc6W70tSJU+UYRMb9NFadFCZ9BBZ85Mbco4VbEzUKc3UKYxTZ4sRpM3O0w1Nz01NztJbdVFaM1KacJBYLo2VrMwTKAuSpo/VJE3TJFAU403SYo/Uoc4R3s3RHA6QmQ3P2A2PVc2O1E2NjlNb9BHactBZMlGZ8ZFZL40VK40U6w3U6szUqpAWaQ2Tp88U5wwTJw1SY03Qmw2QGk2OkdGa9NHa9JJa88+ZMpKasg6XcBEYbU8W643VK1EXqo4U6Y3UaItSJc6To41RYs/Uok3RXg3PVtEZsJAYcI/YL4+XbdBXbFGYK9EXKM2TZo/VplBVpY3TJU7TIo7S4c4SIIyO1xKbM9CZMY8X8I4Va49UJIuQ4U1QYKebRTcAAAALHRSTlMABP33xTITCfH73sqGY0Ia6uK7tXtMLB3awKxGOyWwpZmTb9fQzoBsW1lZI7SYQXAAAANuSURBVDjLfdVnV9pQGMDxECxiAdFau/ceofdmEPaSpSAbyl6Ce++9q3bvPb5rb5KCKNj/i5wc7i95yD05J1i1ZuUjheJGE5dMDABoa2q6pLjcjB3rqvyOVAMAhGwgECj1FQulAAsBaGm/eUVUwx7fbAOh+YLjw9s30R5Uf79z6MWrqc/5+TIUXzpfdecuQPbJmxUnRanVFGV19vesDD1/8Z2m6ZdTsyHQpBSY6NQFWFhDxvptYGj49cT79J7DYbE4ssmJWPfC4BQLLgr/9JYUFqKUMxKbSO45LE9qs2xSVOQTFPPDr0qDuRVrZDOJTF3ZAbUzNo8rOHgK7EeskYknDUsuqRcHD8BZHmo+dbvpZEOXfq6m3HShAr/QKvK1o05Z9t5GKcqlomfBPQHmaZWKjL1PZy0CcGSz6fSHzWg/2ioXqSJzQCbiYXFQhepe6okOD6+txYaHBgaWnJSasi64uAXyMzzNwXMtgZc8DFspCi2r+ajwoptEd+PgrgCbb7OvOIio2+1aCIfDiy6Xu1t12C8BYnfL66qGkSqhXY0AZXCXbKyE6DwQ4Fm8OPgfSK6zsAPjOi8OTdHkSdOXuw6guJWHzTLIrp8EbV0eFl5vrr6O+zYVeYygaNuqltgKwU7sX514ybBqs9F8JIkOy8s2249VrZYgiMlyS2sFSqTBbcJEaLXaLi5unSNCKdimrEBRB8gQJ/R0JoTfxyopYF5fb7ifGKP9K7hWha0tfRtmhl98ahZOmFGj0WvWj0/7v4KOKryM9037vHo0yDid8BnN6ILxhN/u03l99t8suH54Rzw4s7MzQph1dr8/odONGrwJf3x0XKfz2UsacWcVSmQgN2JPGOM7du+IwaxDwB9n0IDRke2gRi7Camcbxqd18biZf1Kv0WhEjusdxK9ihymlwS1Cb2CIujKgXVIDRWfgDNGwHDiD1SYHc3pTA8fMHYOdOLtNHMZfM+Yhenv7wI0jUHIRzDFEr8FEML0MQuhgmpkkNj4GwQPsSK3i0EfTs0kt4fnjQROf/UR4TD9W1IivHIWia+DAMDbJGY8J7YoBnW1kShrNJRF2tHNt5RSDCMFvEuPZSs3OQ4CfkWDHkwN2bnb/SyaVyuTyxQBb1kC8/Wy9w863AwAgH+BqEV98qMQadaoDB5Wk8ltXJLXfjr8sUSDBBtdhwQAAAABJRU5ErkJggg==")
@@ -755,11 +755,11 @@ nm_status(status)
 			' (NightAnnouncementPingID ? ('"content": "<@' NightAnnouncementPingID '>",') : '') '
 			"embeds": [{
 				"author": {
-					"name": "Night Detected in ' (NightAnnouncementName ? (NightAnnouncementName "'s ") : "") 'Server",
+					"name": "밤 감지됨: ' (NightAnnouncementName ? (NightAnnouncementName "'s ") : "") '서버",
 					"url": "' PrivServer '",
 					"icon_url": "attachment://moon.png"
 				},
-				"description": "A Vicious Bee **may** be found in [this server](' PrivServer ')!",
+				"description": "[이 서버](' PrivServer ')에서 포악한 벌을 만날 **수도** 있습니다!",
 				"color": "0",
 				"timestamp": "' FormatTime(A_NowUTC, "yyyy-MM-ddTHH:mm:ssZ") '"
 			}]
@@ -816,7 +816,7 @@ nm_command(command)
 	id := command.id, params := [], user_id := command.user_id
 
 	if !UserHasPermission() {
-		discord.SendEmbed("Only <@" discordUIDCommands "> can use commands", 16711731,,,,id)
+		discord.SendEmbed("<@" discordUIDCommands "> 만 명령어를 쓸 수 있습니다", 16711731,,,,id)
 		return command_buffer.RemoveAt(1)
 	}
 
@@ -872,7 +872,7 @@ nm_command(command)
 
 			; split lists into max 4096 character embeds
 			enum := sections.__Enum(), enum.Call(,&section)
-			embeds := [], embed := Map("title", "List of Settings for ``?set``")
+			embeds := [], embed := Map("title", "``?set`` 설정 목록")
 			Loop 10
 			{
 				embed["color"] := 5066239, embed["description"] := section
@@ -917,66 +917,66 @@ nm_command(command)
 			'
 			{
 				"embeds": [{
-					"title": "Advanced Commands",
+					"title": "고급 명령어",
 					"color": "7569663",
 					"fields": [{
 						"name": "' commandPrefix 'set [setting] [value]",
-						"value": "Sets a setting to ``value`` (use ``' commandPrefix 'help set`` for a list)",
+						"value": "설정을 ``value``로 바꿉니다 (목록: ``' commandPrefix 'help set``)",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'get [setting]",
-						"value": "Gets the current value of a setting in the macro",
+						"value": "매크로 설정의 현재 값을 확인합니다",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'send [keys]",
-						"value": "Uses AHK`'s ``Send`` command (see docs)",
+						"value": "AHK의 ``Send`` 명령을 사용합니다 (문서 참고)",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'upload [filepath]",
-						"value": "Uploads a specific file from ``filepath``",
+						"value": "``filepath``의 파일을 업로드합니다",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'download [directory]",
-						"value": "Downloads the attached file to ``directory``",
+						"value": "첨부 파일을 ``directory``에 내려받습니다",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'click [options]",
-						"value": "Uses AHK`'s ``Click`` command (see docs)",
+						"value": "AHK의 ``Click`` 명령을 사용합니다 (문서 참고)",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'activate [window]",
-						"value": "Uses ``WinActivate`` to activate a window",
+						"value": "``WinActivate``로 창을 활성화합니다",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'minimize [window]",
-						"value": "Uses ``WinMinimize`` to minimize a window",
+						"value": "``WinMinimize``로 창을 최소화합니다",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'shiftlock [on/off]",
-						"value": "Enables/disables Shift Lock switch in-game",
+						"value": "게임 안의 시프트 락을 켜거나 끕니다",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'restart",
-						"value": "Restarts your computer",
+						"value": "컴퓨터를 다시 시작합니다",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'finditem [item]",
-						"value": "finds an item in your inventory and send you a screenshot",
+						"value": "인벤토리에서 아이템을 찾아 스크린샷을 보냅니다",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'debug",
-						"value": "uploads a debug report",
+						"value": "디버그 보고서를 업로드합니다",
 						"inline": true
 					}]
 				}],
@@ -997,9 +997,9 @@ nm_command(command)
 				{
 					"embeds": [
 					{
-						"title": "Priority List",
+						"title": "우선순위 목록",
 						"color": 2829617,
-						"description": "To change the priority list, use the following command:\n``````\n' commandPrefix 'set priorityListNumeric [numbers|default]\n``````\nEach digit represents its slot in the default priority list.\nFor example:\n``````\n' commandPrefix 'set priorityListNumeric 12345678\n``````\n\n**Default Priority List**``````ansi\n1 - Night\n2 - Mondo\n3 - Planter\n4 - Bugrun\n5 - Collect\n6 - Quest Rotate\n7 - Boost\n8 - Go Gather``````"
+						"description": "우선순위 목록을 바꾸려면 다음 명령을 쓰세요:\n``````\n' commandPrefix 'set priorityListNumeric [numbers|default]\n``````\n각 숫자는 기본 우선순위 목록에서의 칸 번호를 뜻합니다.\n예시:\n``````\n' commandPrefix 'set priorityListNumeric 12345678\n``````\n\n**기본 우선순위 목록**``````ansi\n1 - Night\n2 - Mondo\n3 - Planter\n4 - Bugrun\n5 - Collect\n6 - Quest Rotate\n7 - Boost\n8 - Go Gather``````"
 					}
 					],
 					"allowed_mentions": {
@@ -1018,66 +1018,66 @@ nm_command(command)
 			'
 			{
 				"embeds": [{
-					"title": "Useful Commands",
+					"title": "자주 쓰는 명령어",
 					"color": "5066239",
 					"fields": [{
 						"name": "' commandPrefix 'help",
-						"value": "Display a list of useful commands",
+						"value": "자주 쓰는 명령어 목록을 보여 줍니다",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'screenshot",
-						"value": "Uploads a screenshot of all monitors",
+						"value": "모든 모니터의 스크린샷을 올립니다",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'stop",
-						"value": "Stop and reload Natro Macro (``F3``)",
+						"value": "Natro Macro를 정지하고 다시 불러옵니다 (``F3``)",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'pause",
-						"value": "Pause/unpause Natro Macro (``F2``)",
+						"value": "Natro Macro를 일시정지/재개합니다 (``F2``)",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'start",
-						"value": "Start Natro Macro (``F1``)",
+						"value": "Natro Macro를 시작합니다 (``F1``)",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'close [window]",
-						"value": "Closes a specific window, e.g. ``' commandPrefix 'close Roblox``",
+						"value": "지정한 창을 닫습니다. 예: ``' commandPrefix 'close Roblox``",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'rejoin (delay)",
-						"value": "Closes Roblox and rejoins after an optional ``delay``",
+						"value": "로블록스를 닫고 (선택) ``delay`` 후 다시 접속합니다",
 						"inline": true
 					},
 					{
-						"name": "' commandPrefix 'keep or ' commandPrefix 'replace",
-						"value": "Keeps/replaces an amulet if prompt is on screen",
+						"name": "' commandPrefix 'keep 또는 ' commandPrefix 'replace",
+						"value": "부적 선택 창이 떠 있으면 유지/교체합니다",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'log",
-						"value": "Uploads your debug_log.txt",
+						"value": "debug_log.txt를 업로드합니다",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'planters",
-						"value": "Displays information about placed planters",
+						"value": "놓아 둔 화분 정보를 보여 줍니다",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'timers",
-						"value": "Displays information about macro timers",
+						"value": "매크로 타이머 정보를 보여 줍니다",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'prefix [prefix]",
-						"value": "Sets the command prefix, e.g. ``' commandPrefix 'prefix +``",
+						"value": "명령어 접두사를 정합니다. 예: ``' commandPrefix 'prefix +``",
 						"inline": true
 					}]
 				}],
@@ -1102,10 +1102,10 @@ nm_command(command)
 			if ((params[3] = "all") || (params[3] = "window") || (params[3] = "screen"))
 			{
 				ssmode := RegExReplace(params[3], "(?:^|\.|\R)[- 0-9\*\(]*\K(.)([^\.\r\n]*)", "$U1$L2")
-				discord.SendEmbed("Set screenshot mode to " ssmode "!", 5066239, , , , id)
+				discord.SendEmbed("스크린샷 모드 설정: " ssmode "!", 5066239, , , , id)
 			}
 			else
-				discord.SendEmbed("Invalid ``Mode``!\nMust be either ``All``, ``Window``, or ``Screen``", 16711731, , , , id)
+				discord.SendEmbed("잘못된 ``Mode``입니다!\n``All``, ``Window``, ``Screen`` 중 하나여야 합니다", 16711731, , , , id)
 
 			default:
 			switch ssmode, 0
@@ -1121,7 +1121,7 @@ nm_command(command)
 				pBM := Gdip_BitmapFromScreen(1)
 
 				default:
-				discord.SendEmbed("Error: Invalid screenshot mode!", 16711731, , , , id)
+				discord.SendEmbed("오류: 잘못된 스크린샷 모드입니다!", 16711731, , , , id)
 				pBM := Gdip_BitmapFromScreen()
 			}
 			discord.SendImage(pBM, "ss.png", id)
@@ -1134,25 +1134,25 @@ nm_command(command)
 		if WinExist("natro_macro ahk_class AutoHotkey")
 		{
 			PostMessage 0x5550, 3
-			discord.SendEmbed("Stopping Macro...", 5066239, , , , id)
+			discord.SendEmbed("매크로를 정지하는 중...", 5066239, , , , id)
 		}
 		else
-			discord.SendEmbed("Error: Macro not found!", 16711731, , , , id)
+			discord.SendEmbed("오류: 매크로를 찾을 수 없습니다!", 16711731, , , , id)
 
 
 		case "pause","unpause":
 		if (MacroState = 0)
-			discord.SendEmbed("Macro is not running!", 16711731, , , , id)
+			discord.SendEmbed("매크로가 실행 중이 아닙니다!", 16711731, , , , id)
 		else
 		{
 			DetectHiddenWindows 1
 			if WinExist("natro_macro ahk_class AutoHotkey")
 			{
 				PostMessage 0x5550, 2
-				discord.SendEmbed(((MacroState = 2) ? "Pausing" : "Unpausing") " Macro...", 5066239, , , , id)
+				discord.SendEmbed(((MacroState = 2) ? "매크로를 일시정지하는 중" : "매크로를 재개하는 중") "...", 5066239, , , , id)
 			}
 			else
-				discord.SendEmbed("Error: Macro not found!", 16711731, , , , id)
+				discord.SendEmbed("오류: 매크로를 찾을 수 없습니다!", 16711731, , , , id)
 		}
 
 
@@ -1162,13 +1162,13 @@ nm_command(command)
 			DetectHiddenWindows 1
 			if WinExist("natro_macro ahk_class AutoHotkey"){
 				PostMessage 0x5550, 1
-				discord.SendEmbed("Starting Macro...", 5066239, , , , id)
+				discord.SendEmbed("매크로를 시작하는 중...", 5066239, , , , id)
 			}
 			else
-				discord.SendEmbed("Error: Macro not found!", 16711731, , , , id)
+				discord.SendEmbed("오류: 매크로를 찾을 수 없습니다!", 16711731, , , , id)
 		}
 		else
-			discord.SendEmbed("Macro has already been started!", 16711731, , , , id)
+			discord.SendEmbed("매크로가 이미 시작되었습니다!", 16711731, , , , id)
 
 
 		case "close":
@@ -1181,18 +1181,18 @@ nm_command(command)
 				natroPID := WinGetPID()
 			DetectHiddenWindows 0
 			if (windowPID = natroPID)
-				discord.SendEmbed("Cannot close Natro Macro window!", 16711731, , , , id)
+				discord.SendEmbed("Natro Macro 창은 닫을 수 없습니다!", 16711731, , , , id)
 			else
 			{
 				title := WinGetTitle("ahk_id " hwnd)
 				Loop 3
 					if WinExist("ahk_id" hwnd)
 						WinKill
-				discord.SendEmbed('Closed Window: ``' StrReplace(StrReplace(title, "\", "\\"), '"', '\"') '``', 5066239, , , , id)
+				discord.SendEmbed('창을 닫았습니다: ``' StrReplace(StrReplace(title, "\", "\\"), '"', '\"') '``', 5066239, , , , id)
 			}
 		}
 		else
-			discord.SendEmbed('Window ``' StrReplace(StrReplace(window, "\", "\\"), '"', '\"') '`` not found!', 16711731, , , , id)
+			discord.SendEmbed('창 ``' StrReplace(StrReplace(window, "\", "\\"), '"', '\"') '``을(를) 찾을 수 없습니다!', 16711731, , , , id)
 
 
 		case "activate":
@@ -1203,13 +1203,13 @@ nm_command(command)
 			try
 			{
 				WinActivate "ahk_id " hwnd
-				discord.SendEmbed('Activated Window: ``' StrReplace(StrReplace(title, "\", "\\"), '"', '\"') '``', 5066239, , , , id)
+				discord.SendEmbed('창을 활성화했습니다: ``' StrReplace(StrReplace(title, "\", "\\"), '"', '\"') '``', 5066239, , , , id)
 			}
 			catch as e
-				discord.SendEmbed("Error:\n" e.Message " " e.What, 16711731, , , , id)
+				discord.SendEmbed("오류:\n" e.Message " " e.What, 16711731, , , , id)
 		}
 		else
-			discord.SendEmbed('Window ``' StrReplace(StrReplace(window, "\", "\\"), '"', '\"') '`` not found!', 16711731, , , , id)
+			discord.SendEmbed('창 ``' StrReplace(StrReplace(window, "\", "\\"), '"', '\"') '``을(를) 찾을 수 없습니다!', 16711731, , , , id)
 
 
 		case "minimise","minimize":
@@ -1220,13 +1220,13 @@ nm_command(command)
 			try
 			{
 				WinMinimize "ahk_id " hwnd
-				discord.SendEmbed('Minimized Window: ``' StrReplace(StrReplace(title, "\", "\\"), '"', '\"') '``', 5066239, , , , id)
+				discord.SendEmbed('창을 최소화했습니다: ``' StrReplace(StrReplace(title, "\", "\\"), '"', '\"') '``', 5066239, , , , id)
 			}
 			catch as e
-				discord.SendEmbed("Error:\n" e.Message " " e.What, 16711731, , , , id)
+				discord.SendEmbed("오류:\n" e.Message " " e.What, 16711731, , , , id)
 		}
 		else
-			discord.SendEmbed('Window ``' StrReplace(StrReplace(window, "\", "\\"), '"', '\"') '`` not found!', 16711731, , , , id)
+			discord.SendEmbed('창 ``' StrReplace(StrReplace(window, "\", "\\"), '"', '\"') '``을(를) 찾을 수 없습니다!', 16711731, , , , id)
 
 
 		case "rejoin":
@@ -1237,13 +1237,13 @@ nm_command(command)
 			if WinExist("natro_macro ahk_class AutoHotkey")
 			{
 				PostMessage 0x5557, delay
-				discord.SendEmbed((delay > 0) ? ("Rejoining after " delay " seconds!") : "Rejoining...", 5066239, , , , id)
+				discord.SendEmbed((delay > 0) ? ("다음 시간 후 재접속합니다: " delay "초!") : "재접속하는 중...", 5066239, , , , id)
 			}
 			else
-				discord.SendEmbed("Error: Macro not found!", 16711731, , , , id)
+				discord.SendEmbed("오류: 매크로를 찾을 수 없습니다!", 16711731, , , , id)
 		}
 		else
-			discord.SendEmbed("Reconnect delay must be an integer less than or equal to 600!\nYou entered ``" params[2] "``.", 16711731, , , , id)
+			discord.SendEmbed("재접속 대기 시간은 600 이하의 정수여야 합니다!\n입력한 값: ``" params[2] "``.", 16711731, , , , id)
 
 
 		case "log":
@@ -1261,20 +1261,20 @@ nm_command(command)
 			switch result
 			{
 				case 2:
-				discord.SendEmbed("No Roblox window found!", 16711731, , , , id)
+				discord.SendEmbed("로블록스 창을 찾을 수 없습니다!", 16711731, , , , id)
 
 				case 1:
-				discord.SendEmbed("Kept Old Amulet", 5066239, , , , id)
+				discord.SendEmbed("기존 부적을 유지했습니다", 5066239, , , , id)
 
 				case 0:
-				discord.SendEmbed("No Keep/Replace prompt found!", 16711731, , , , id)
+				discord.SendEmbed("유지/교체 선택 창을 찾을 수 없습니다!", 16711731, , , , id)
 
 				default:
-				discord.SendEmbed("Error: SendMessage Timeout!", 16711731, , , , id)
+				discord.SendEmbed("오류: SendMessage 시간 초과!", 16711731, , , , id)
 			}
 		}
 		else
-			discord.SendEmbed("Error: Macro not found!", 16711731, , , , id)
+			discord.SendEmbed("오류: 매크로를 찾을 수 없습니다!", 16711731, , , , id)
 
 
 		case "replace":
@@ -1288,20 +1288,20 @@ nm_command(command)
 			switch result
 			{
 				case 2:
-				discord.SendEmbed("No Roblox window found!", 16711731, , , , id)
+				discord.SendEmbed("로블록스 창을 찾을 수 없습니다!", 16711731, , , , id)
 
 				case 1:
-				discord.SendEmbed("Replaced Amulet!", 5066239, , , , id)
+				discord.SendEmbed("부적을 교체했습니다!", 5066239, , , , id)
 
 				case 0:
-				discord.SendEmbed("No Keep/Replace prompt found!", 16711731, , , , id)
+				discord.SendEmbed("유지/교체 선택 창을 찾을 수 없습니다!", 16711731, , , , id)
 
 				default:
-				discord.SendEmbed("Error: SendMessage Timeout!", 16711731, , , , id)
+				discord.SendEmbed("오류: SendMessage 시간 초과!", 16711731, , , , id)
 			}
 		}
 		else
-			discord.SendEmbed("Error: Macro not found!", 16711731, , , , id)
+			discord.SendEmbed("오류: 매크로를 찾을 수 없습니다!", 16711731, , , , id)
 
 
 		case "planter","planters":
@@ -1321,13 +1321,13 @@ nm_command(command)
 				{
 					UpdateInt("PlanterHarvestNow" n, 1, "Planters")
 					UpdateInt("PlanterHarvestTime" n, nowUnix()-1, "Planters")
-					discord.SendEmbed("Harvest planter in Slot " n "!", 5066239, , , , id)
+					discord.SendEmbed("화분 수확: 슬롯 " n "!", 5066239, , , , id)
 				}
 				else
-					discord.SendEmbed("There is no planter in Slot " n "!", 16711731, , , , id)
+					discord.SendEmbed("화분이 없습니다: 슬롯 " n "!", 16711731, , , , id)
 			}
 			else
-				discord.SendEmbed((StrLen(params[3]) = 0) ? "You must specify a Planter Slot to harvest!" : ("Planter Slot must be 1, 2, or 3!\nYou entered " params[3] "."), 16711731, , , , id)
+				discord.SendEmbed((StrLen(params[3]) = 0) ? "수확할 화분 슬롯을 지정해야 합니다!" : ("화분 슬롯은 1, 2, 3 중 하나여야 합니다!\n입력한 값: " params[3] "."), 16711731, , , , id)
 
 			case "smoking":
 			if ((params[3] = 1) || (params[3] = 2) || (params[3] = 3))
@@ -1337,13 +1337,13 @@ nm_command(command)
 				if (vars["PlanterName" n] && (vars["PlanterName" n] != "None") && (vars["MPlanterHold" n] = 1) && (vars["PlanterMode"] = 1))
 				{
 					UpdateInt("MPlanterSmoking" n, 1, "Planters")
-					discord.SendEmbed("Set held planter in Slot " n " to smoking!", 5066239, , , , id)
+					discord.SendEmbed("보류 중인 화분을 연기 나는 상태로 설정: 슬롯 " n "!", 5066239, , , , id)
 				}
 				else
-					discord.SendEmbed("There is no held planter in Slot " n "!", 16711731, , , , id)
+					discord.SendEmbed("보류 중인 화분이 없습니다: 슬롯 " n "!", 16711731, , , , id)
 			}
 			else
-				discord.SendEmbed((StrLen(params[3]) = 0) ? "You must specify a Planter Slot to set as smoking!" : ("Planter Slot must be 1, 2, or 3!\nYou entered " params[3] "."), 16711731, , , , id)
+				discord.SendEmbed((StrLen(params[3]) = 0) ? "연기 나는 상태로 설정할 화분 슬롯을 지정해야 합니다!" : ("화분 슬롯은 1, 2, 3 중 하나여야 합니다!\n입력한 값: " params[3] "."), 16711731, , , , id)
 
 			case "add":
 			if ((params[4] = 1) || (params[4] = 2) || (params[4] = 3))
@@ -1366,22 +1366,22 @@ nm_command(command)
 								time_delta += times[A_Index]*(60**(A_Index-1))
 							else
 							{
-								discord.SendEmbed("``" params[3] "`` is not a valid time!\nMake sure your time is in the form ``h:m:s`` and does not exceed 24 hours!", 16711731, , , , id)
+								discord.SendEmbed("``" params[3] "``은(는) 올바른 시간이 아닙니다!\n시간은 ``h:m:s`` 형식이어야 하고 24시간을 넘을 수 없습니다!", 16711731, , , , id)
 								break 2
 							}
 						}
 
 						UpdateInt("PlanterHarvestTime" n, vars["PlanterHarvestTime" n] := Max(t, vars["PlanterHarvestTime" n]) + time_delta, "Planters")
 						delta := hmsFromSeconds(time_delta)
-						duration := DurationFromSeconds(timer := (vars["PlanterHarvestTime" n] - nowUnix()), (timer > 0) ? (((timer >= 86400) ? "d'd' h" : "") ((timer >= 3600) ? "h'h' m" : "") ((timer >= 60) ? "m'm' s" : "") "s's'") : "'Ready'")
-						discord.SendEmbed("Added " delta " to planter in Slot " n "!\nNew Remaining Time: " duration, 5066239, , , , id)
+						duration := DurationFromSeconds(timer := (vars["PlanterHarvestTime" n] - nowUnix()), (timer > 0) ? (((timer >= 86400) ? "d'd' h" : "") ((timer >= 3600) ? "h'h' m" : "") ((timer >= 60) ? "m'm' s" : "") "s's'") : "'준비됨'")
+						discord.SendEmbed("시간 추가 " delta " → 화분 슬롯 " n "!\n남은 시간: " duration, 5066239, , , , id)
 					}
 				}
 				else
-					discord.SendEmbed("There is no planter in Slot " n "!", 16711731, , , , id)
+					discord.SendEmbed("화분이 없습니다: 슬롯 " n "!", 16711731, , , , id)
 			}
 			else
-				discord.SendEmbed((StrLen(params[4]) = 0) ? "You must specify a Planter Slot to add time to!" : ("Planter Slot must be 1, 2, or 3!\nYou entered " params[4] "."), 16711731, , , , id)
+				discord.SendEmbed((StrLen(params[4]) = 0) ? "시간을 추가할 화분 슬롯을 지정해야 합니다!" : ("화분 슬롯은 1, 2, 3 중 하나여야 합니다!\n입력한 값: " params[4] "."), 16711731, , , , id)
 
 			case "sub","subtract":
 			if ((params[4] = 1) || (params[4] = 2) || (params[4] = 3))
@@ -1404,22 +1404,22 @@ nm_command(command)
 								time_delta += times[A_Index]*(60**(A_Index-1))
 							else
 							{
-								discord.SendEmbed("``" params[3] "`` is not a valid time!\nMake sure your time is in the form ``h:m:s`` and does not exceed 24 hours!", 16711731, , , , id)
+								discord.SendEmbed("``" params[3] "``은(는) 올바른 시간이 아닙니다!\n시간은 ``h:m:s`` 형식이어야 하고 24시간을 넘을 수 없습니다!", 16711731, , , , id)
 								break 2
 							}
 						}
 
 						UpdateInt("PlanterHarvestTime" n, vars["PlanterHarvestTime" n] := Max(t, vars["PlanterHarvestTime" n] - time_delta), "Planters")
 						delta := hmsFromSeconds(time_delta)
-						duration := DurationFromSeconds(timer := (vars["PlanterHarvestTime" n] - nowUnix()), (timer > 0) ? (((timer >= 86400) ? "d'd' h" : "") ((timer >= 3600) ? "h'h' m" : "") ((timer >= 60) ? "m'm' s" : "") "s's'") : "'Ready'")
-						discord.SendEmbed("Subtracted " delta " from planter in Slot " n "!\nNew Remaining Time: " duration, 5066239, , , , id)
+						duration := DurationFromSeconds(timer := (vars["PlanterHarvestTime" n] - nowUnix()), (timer > 0) ? (((timer >= 86400) ? "d'd' h" : "") ((timer >= 3600) ? "h'h' m" : "") ((timer >= 60) ? "m'm' s" : "") "s's'") : "'준비됨'")
+						discord.SendEmbed("시간 빼기 " delta " → 화분 슬롯 " n "!\n남은 시간: " duration, 5066239, , , , id)
 					}
 				}
 				else
-					discord.SendEmbed("There is no planter in Slot " n "!", 16711731, , , , id)
+					discord.SendEmbed("화분이 없습니다: 슬롯 " n "!", 16711731, , , , id)
 			}
 			else
-				discord.SendEmbed((StrLen(params[4]) = 0) ? "You must specify a Planter Slot to subtract time from!" : ("Planter Slot must be 1, 2, or 3!\nYou entered " params[4] "."), 16711731, , , , id)
+				discord.SendEmbed((StrLen(params[4]) = 0) ? "시간을 뺄 화분 슬롯을 지정해야 합니다!" : ("화분 슬롯은 1, 2, 3 중 하나여야 합니다!\n입력한 값: " params[4] "."), 16711731, , , , id)
 
 			case "clear":
 			if ((params[3] = 1) || (params[3] = 2) || (params[3] = 3))
@@ -1433,10 +1433,10 @@ nm_command(command)
 				UpdateInt("PlanterEstPercent" n, 0, "Planters")
 				UpdateInt("PlanterGlitter" n, 0, "Planters")
 				UpdateInt("PlanterGlitterC" n, 0, "Planters")
-				discord.SendEmbed("Cleared planter in Slot " n "!", 5066239, , , , id)
+				discord.SendEmbed("화분을 비웠습니다: 슬롯 " n "!", 5066239, , , , id)
 			}
 			else
-				discord.SendEmbed((StrLen(params[3]) = 0) ? "You must specify a Planter Slot to clear!" : ("Planter Slot must be 1, 2, or 3!\nYou entered " params[3] "."), 16711731, , , , id)
+				discord.SendEmbed((StrLen(params[3]) = 0) ? "비울 화분 슬롯을 지정해야 합니다!" : ("화분 슬롯은 1, 2, 3 중 하나여야 합니다!\n입력한 값: " params[3] "."), 16711731, , , , id)
 
 			case "screenshot","ss":
 			if ((params[3] = 1) || (params[3] = 2) || (params[3] = 3))
@@ -1445,13 +1445,13 @@ nm_command(command)
 				if (vars["PlanterName" n] && (vars["PlanterName" n] != "None"))
 					{
 						UpdateInt("PlanterSS" n, 1, "Planters")
-						discord.SendEmbed("Take screenshot of planter in Slot " n "!", 5066239, , , , id)
+						discord.SendEmbed("화분 스크린샷: 슬롯 " n "!", 5066239, , , , id)
 					}
 				else
-					discord.SendEmbed("There is no planter in Slot " n "!", 16711731, , , , id)
+					discord.SendEmbed("화분이 없습니다: 슬롯 " n "!", 16711731, , , , id)
 			}
 			else
-				discord.SendEmbed((StrLen(params[3]) = 0) ? "You must specify a Planter Slot to screenshot!" : ("Planter Slot must be 1, 2, or 3!\nYou entered " params[3] "."), 16711731, , , , id)
+				discord.SendEmbed((StrLen(params[3]) = 0) ? "스크린샷을 찍을 화분 슬롯을 지정해야 합니다!" : ("화분 슬롯은 1, 2, 3 중 하나여야 합니다!\n입력한 값: " params[3] "."), 16711731, , , , id)
 
 			default:
 			objParam := []
@@ -1468,36 +1468,36 @@ nm_command(command)
 				},
 				"embeds": [{
 					"color": "5066239",
-					"title": "Planters",
-					"description": "The macro`'s currently placed planters are shown below.\nYou can use these commands to edit the timers:",
+					"title": "화분",
+					"description": "매크로가 지금 놓아 둔 화분입니다.\n아래 명령으로 타이머를 바꿀 수 있습니다:",
 					"fields": [{
 						"name": "' commandPrefix 'planter harvest [``n``]",
-						"value": "Harvests planter in Slot ``n`` and moves to the next Slot, even if the planter is not ready or is held/smoking",
+						"value": "``n``번 슬롯 화분을 수확하고 다음 슬롯으로 넘어갑니다 (덜 자랐거나 보류/연기 나는 중이어도)",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'planter add [``h:m:s``] [``n``]",
-						"value": "Adds ``h:m:s`` to planter timer in Slot ``n``",
+						"value": "``n``번 슬롯 화분 타이머에 ``h:m:s``를 더합니다",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'planter sub [``h:m:s``] [``n``]",
-						"value": "Subtracts ``h:m:s`` from planter timer in Slot ``n``",
+						"value": "``n``번 슬롯 화분 타이머에서 ``h:m:s``를 뺍니다",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'planter clear [``n``]",
-						"value": "Clears planter in Slot ``n`` from the macro Planter Timers",
+						"value": "화분 타이머에서 ``n``번 슬롯 화분을 비웁니다",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'planter smoking [``n``]",
-						"value": "Sets held planter in Slot ``n`` to smoking (Manual planters `'disable auto harvest`' option)",
+						"value": "``n``번 슬롯의 보류 중인 화분을 연기 나는 상태로 표시합니다 (수동 화분의 `'자동 수확 끄기`' 옵션)",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'planter screenshot [``n``]",
-						"value": "Takes a screenshot of planter in Slot ``n``",
+						"value": "``n``번 슬롯 화분의 스크린샷을 찍습니다",
 						"inline": true
 					}]
 				}
@@ -1511,30 +1511,30 @@ nm_command(command)
 				if (vars["PlanterName" A_Index] && (vars["PlanterName" A_Index] != "None") && planters.Has(vars["PlanterName" A_Index]))
 				{
 					objParam.Push(Map("name",("files[" A_Index-1 "]"),"filename",(vars["PlanterName" A_Index] ".png"),"content-type","image/png","pBitmap",planters[vars["PlanterName" A_Index]].bitmap))
-					duration := DurationFromSeconds(ptimer := (vars["PlanterHarvestTime" A_Index] - t), (ptimer > 0) ? (((ptimer >= 3600) ? "h'h' m" : "") ((ptimer >= 60) ? "m'm' s" : "") "s's'") : ((vars["MPlanterSmoking" A_Index]) && (vars["PlanterMode"] = 1)) ? "'Smoking'" : ((vars["MPlanterHold" A_Index]) && (vars["PlanterMode"] = 1)) ? "'Holding'" : "'Ready'")
+					duration := DurationFromSeconds(ptimer := (vars["PlanterHarvestTime" A_Index] - t), (ptimer > 0) ? (((ptimer >= 3600) ? "h'h' m" : "") ((ptimer >= 60) ? "m'm' s" : "") "s's'") : ((vars["MPlanterSmoking" A_Index]) && (vars["PlanterMode"] = 1)) ? "'연기 나는 중'" : ((vars["MPlanterHold" A_Index]) && (vars["PlanterMode"] = 1)) ? "'보류 중'" : "'준비됨'")
 					payload_json .=
 					(
 					'
 					,{
-						"title": "Slot ' A_Index '",
+						"title": "슬롯 ' A_Index '",
 						"author": {
 							"name": "' planters[vars["PlanterName" A_Index]].name '",
 							"icon_url": "attachment://' vars["PlanterName" A_Index] '.png"
 						},
 						"color": "' planters[vars["PlanterName" A_Index]].color '",
 						"fields": [{
-							"name": "Field Planted",
+							"name": "심은 필드",
 							"value": "' vars["PlanterField" A_Index] ' (' Format("{1:Us}", SubStr(vars["PlanterNectar" A_Index], 1, 3)) ')",
 							"inline": true
 						},
 						{
-							"name": "Time Remaining",
+							"name": "남은 시간",
 							"value": "' duration '",
 							"inline": true
 						},
 						{
-							"name": "Glitter Used",
-							"value": "' (vars["PlanterGlitter" A_Index] ? "Yes" : "No") '",
+							"name": "반짝이 사용",
+							"value": "' (vars["PlanterGlitter" A_Index] ? "예" : "아니요") '",
 							"inline": true
 						}]
 					}
@@ -1579,12 +1579,12 @@ nm_command(command)
 			{
 				UpdateInt("Last" varname, nowUnix(), "Collect")
 				duration := DurationFromSeconds(time := (cooldown*((section = "mobs") ? (1-(vars["MonsterRespawnTime"]?vars["MonsterRespawnTime"]:0)*0.01) : 1)), ((time >= 86400) ? "d'd' h" : "") ((time >= 3600) ? "h'h' m" : "") ((time >= 60) ? "m'm' s" : "") "s's'")
-				discord.SendEmbed("Reset timer for " displayname "!\n" displayname " will now be " ((section = "mobs") ? "killed" : "collected") " in " duration ".", 5066239, , , , id)
+				discord.SendEmbed("타이머 초기화: " displayname "!\n" displayname ": 다음 " ((section = "mobs") ? "처치" : "수집") "까지 남은 시간 " duration ".", 5066239, , , , id)
 			}
 			else if IsSet(varname)
-				discord.SendEmbed(displayname " is not enabled!\nUse ``?set`` to enable this timer first.", 16711731, , , , id)
+				discord.SendEmbed(displayname " 기능이 꺼져 있습니다!\n먼저 ``?set``으로 이 타이머를 켜세요.", 16711731, , , , id)
 			else
-				discord.SendEmbed("``" ((StrLen(var) > 0) ? var : "<blank>") "`` is not recognised as a valid timer!\nUse ``?timers`` for a list of enabled timers.", 16711731, , , , id)
+				discord.SendEmbed("``" ((StrLen(var) > 0) ? var : "<blank>") "``은(는) 올바른 타이머가 아닙니다!\n켜져 있는 타이머 목록은 ``?timers``로 확인하세요.", 16711731, , , , id)
 
 			case "ready":
 			var := StrReplace(SubStr(command.content, InStr(command.content, "ready")+5), " ")
@@ -1604,12 +1604,12 @@ nm_command(command)
 			if IsSet(cooldown)
 			{
 				UpdateInt("Last" varname, 1, "Collect")
-				discord.SendEmbed("Set " displayname " to be " ((section = "mobs") ? "killed" : "collected") " as soon as possible!", 5066239, , , , id)
+				discord.SendEmbed("" displayname ": 가능한 한 빨리 " ((section = "mobs") ? "처치" : "수집") "하도록 설정했습니다!", 5066239, , , , id)
 			}
 			else if IsSet(varname)
-				discord.SendEmbed(displayname " is not enabled!\nUse ``?set`` to enable this timer first.", 16711731, , , , id)
+				discord.SendEmbed(displayname " 기능이 꺼져 있습니다!\n먼저 ``?set``으로 이 타이머를 켜세요.", 16711731, , , , id)
 			else
-				discord.SendEmbed("``" ((StrLen(var) > 0) ? var : "<blank>") "`` is not recognised as a valid timer!\nUse ``?timers`` for a list of enabled timers.", 16711731, , , , id)
+				discord.SendEmbed("``" ((StrLen(var) > 0) ? var : "<blank>") "``은(는) 올바른 타이머가 아닙니다!\n켜져 있는 타이머 목록은 ``?timers``로 확인하세요.", 16711731, , , , id)
 
 			case "add":
 			var := params[3] ? StrReplace(SubStr(command.content, InStr(command.content, params[3])+StrLen(params[3])), " ") : ""
@@ -1643,21 +1643,21 @@ nm_command(command)
 							time_delta += times[A_Index]*(60**(A_Index-1))
 						else
 						{
-							discord.SendEmbed("``" params[3] "`` is not a valid time!\nMake sure your time is in the form ``h:m:s`` and does not exceed 24 hours!", 16711731, , , , id)
+							discord.SendEmbed("``" params[3] "``은(는) 올바른 시간이 아닙니다!\n시간은 ``h:m:s`` 형식이어야 하고 24시간을 넘을 수 없습니다!", 16711731, , , , id)
 							break 2
 						}
 					}
 
 					UpdateInt("Last" varname, vars["Last" varname] := Round(Max(t-(cooldown*((section = "mobs") ? (1-(vars["MonsterRespawnTime"]?vars["MonsterRespawnTime"]:0)*0.01) : 1)), vars["Last" varname]) + time_delta), "Collect")
 					delta := hmsFromSeconds(time_delta)
-					duration := DurationFromSeconds(timer := (vars["Last" varname] + cooldown*((section = "mobs") ? (1-(vars["MonsterRespawnTime"]?vars["MonsterRespawnTime"]:0)*0.01) : 1) - t), (timer > 0) ? (((timer >= 86400) ? "d'd' h" : "") ((timer >= 3600) ? "h'h' m" : "") ((timer >= 60) ? "m'm' s" : "") "s's'") : ((section = "mobs") ? "'Alive'" : "'Ready'"))
-					discord.SendEmbed("Added " delta " to " displayname " timer!\nNew Remaining Time: " duration, 5066239, , , , id)
+					duration := DurationFromSeconds(timer := (vars["Last" varname] + cooldown*((section = "mobs") ? (1-(vars["MonsterRespawnTime"]?vars["MonsterRespawnTime"]:0)*0.01) : 1) - t), (timer > 0) ? (((timer >= 86400) ? "d'd' h" : "") ((timer >= 3600) ? "h'h' m" : "") ((timer >= 60) ? "m'm' s" : "") "s's'") : ((section = "mobs") ? "'살아 있음'" : "'준비됨'"))
+					discord.SendEmbed("시간 추가 " delta " → " displayname " 타이머!\n남은 시간: " duration, 5066239, , , , id)
 				}
 			}
 			else if IsSet(varname)
-				discord.SendEmbed(displayname " is not enabled!\nUse ``?set`` to enable this timer first.", 16711731, , , , id)
+				discord.SendEmbed(displayname " 기능이 꺼져 있습니다!\n먼저 ``?set``으로 이 타이머를 켜세요.", 16711731, , , , id)
 			else
-				discord.SendEmbed("``" ((StrLen(var) > 0) ? var : "<blank>") "`` is not recognised as a valid timer!\nUse ``?timers`` for a list of enabled timers.", 16711731, , , , id)
+				discord.SendEmbed("``" ((StrLen(var) > 0) ? var : "<blank>") "``은(는) 올바른 타이머가 아닙니다!\n켜져 있는 타이머 목록은 ``?timers``로 확인하세요.", 16711731, , , , id)
 
 			case "sub","subtract":
 			var := params[3] ? StrReplace(SubStr(command.content, InStr(command.content, params[3])+StrLen(params[3])), " ") : ""
@@ -1691,21 +1691,21 @@ nm_command(command)
 							time_delta += times[A_Index]*(60**(A_Index-1))
 						else
 						{
-							discord.SendEmbed("``" params[3] "`` is not a valid time!\nMake sure your time is in the form ``h:m:s`` and does not exceed 24 hours!", 16711731, , , , id)
+							discord.SendEmbed("``" params[3] "``은(는) 올바른 시간이 아닙니다!\n시간은 ``h:m:s`` 형식이어야 하고 24시간을 넘을 수 없습니다!", 16711731, , , , id)
 							break 2
 						}
 					}
 
 					UpdateInt("Last" varname, vars["Last" varname] := Round(Max(t-(cooldown*((section = "mobs") ? (1-(vars["MonsterRespawnTime"]?vars["MonsterRespawnTime"]:0)*0.01) : 1)), vars["Last" varname] - time_delta)), "Collect")
 					delta := hmsFromSeconds(time_delta)
-					duration := DurationFromSeconds(timer := (vars["Last" varname] + cooldown*((section = "mobs") ? (1-(vars["MonsterRespawnTime"]?vars["MonsterRespawnTime"]:0)*0.01) : 1) - t), (timer > 0) ? (((timer >= 86400) ? "d'd' h" : "") ((timer >= 3600) ? "h'h' m" : "") ((timer >= 60) ? "m'm' s" : "") "s's'") : ((section = "mobs") ? "'Alive'" : "'Ready'"))
-					discord.SendEmbed("Subtracted " delta " from " displayname " timer!\nNew Remaining Time: " duration, 5066239, , , , id)
+					duration := DurationFromSeconds(timer := (vars["Last" varname] + cooldown*((section = "mobs") ? (1-(vars["MonsterRespawnTime"]?vars["MonsterRespawnTime"]:0)*0.01) : 1) - t), (timer > 0) ? (((timer >= 86400) ? "d'd' h" : "") ((timer >= 3600) ? "h'h' m" : "") ((timer >= 60) ? "m'm' s" : "") "s's'") : ((section = "mobs") ? "'살아 있음'" : "'준비됨'"))
+					discord.SendEmbed("시간 빼기 " delta " → " displayname " 타이머!\n남은 시간: " duration, 5066239, , , , id)
 				}
 			}
 			else if IsSet(varname)
-				discord.SendEmbed(displayname " is not enabled!\nUse ``?set`` to enable this timer first.", 16711731, , , , id)
+				discord.SendEmbed(displayname " 기능이 꺼져 있습니다!\n먼저 ``?set``으로 이 타이머를 켜세요.", 16711731, , , , id)
 			else
-				discord.SendEmbed("``" ((StrLen(var) > 0) ? var : "<blank>") "`` is not recognised as a valid timer!\nUse ``?timers`` for a list of enabled timers.", 16711731, , , , id)
+				discord.SendEmbed("``" ((StrLen(var) > 0) ? var : "<blank>") "``은(는) 올바른 타이머가 아닙니다!\n켜져 있는 타이머 목록은 ``?timers``로 확인하세요.", 16711731, , , , id)
 
 			default:
 			objParam := []
@@ -1722,21 +1722,21 @@ nm_command(command)
 				},
 				"embeds": [{
 					"color": "5066239",
-					"title": "Timers",
-					"description": "The macro`'s ongoing timers are shown below.\nYou can use these commands to edit them:",
+					"title": "타이머",
+					"description": "매크로의 진행 중인 타이머입니다.\n아래 명령으로 바꿀 수 있습니다:",
 					"fields": [{
 						"name": "' commandPrefix 'timer reset [``var``]",
-						"value": "Resets timer, e.g. sets Coco Crab to 1.5 days",
+						"value": "타이머를 초기화합니다. 예: 코코넛 게를 1.5일로",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'timer add [``h:m:s``] [``var``]",
-						"value": "Adds ``h:m:s`` to ``var```'s timer",
+						"value": "``var`` 타이머에 ``h:m:s``를 더합니다",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'timer sub [``h:m:s``] [``var``]",
-						"value": "Subtracts ``h:m:s`` from ``var```'s timer",
+						"value": "``var`` 타이머에서 ``h:m:s``를 뺍니다",
 						"inline": true
 					}]
 				}
@@ -1751,7 +1751,7 @@ nm_command(command)
 			'
 			,{
 				"author": {
-					"name": "Mobs",
+					"name": "몬스터",
 					"icon_url": "attachment://Mobs.png"
 				},
 				"color": "' timers.mobs.color '",
@@ -1761,7 +1761,7 @@ nm_command(command)
 			for i,j in timers.mobs.values
 			{
 				varname := j.varname
-				duration := DurationFromSeconds(time := (vars["Last" varname] + j.cooldown*(1-(vars["MonsterRespawnTime"]?vars["MonsterRespawnTime"]:0)*0.01) - t), (time > 0) ? (((time >= 86400) ? "d'd' h" : "") ((time >= 3600) ? "h'h' m" : "") ((time >= 60) ? "m'm' s" : "") "s's'") : "'Alive'")
+				duration := DurationFromSeconds(time := (vars["Last" varname] + j.cooldown*(1-(vars["MonsterRespawnTime"]?vars["MonsterRespawnTime"]:0)*0.01) - t), (time > 0) ? (((time >= 86400) ? "d'd' h" : "") ((time >= 3600) ? "h'h' m" : "") ((time >= 60) ? "m'm' s" : "") "s's'") : "'살아 있음'")
 				payload_json .=
 				(
 				'
@@ -1800,7 +1800,7 @@ nm_command(command)
 						varname := j.varname
 						if (vars[varname "Check"] = 1)
 						{
-							duration := DurationFromSeconds(time := (vars["Last" varname] + j.cooldown - t), (time > 0) ? (((time >= 86400) ? "d'd' h" : "") ((time >= 3600) ? "h'h' m" : "") ((time >= 60) ? "m'm' s" : "") "s's'") : "'Ready'")
+							duration := DurationFromSeconds(time := (vars["Last" varname] + j.cooldown - t), (time > 0) ? (((time >= 86400) ? "d'd' h" : "") ((time >= 3600) ? "h'h' m" : "") ((time >= 60) ? "m'm' s" : "") "s's'") : "'준비됨'")
 							payload_json .=
 							(
 							'
@@ -1829,10 +1829,10 @@ nm_command(command)
 		{
 			commandPrefix := newPrefix
 			IniWrite commandPrefix, "settings\nm_config.ini", "Status", "commandPrefix"
-			discord.SendEmbed("Set ``" newPrefix "`` as your command prefix!" ((StrLen(params[2]) > 3) ? "\nThe maximum prefix length is 3." : ""), 5066239, , , , id)
+			discord.SendEmbed("명령어 접두사를 ``" newPrefix "``(으)로 설정했습니다!" ((StrLen(params[2]) > 3) ? "\n접두사는 최대 3글자입니다." : ""), 5066239, , , , id)
 		}
 		else
-			discord.SendEmbed("``" ((StrLen(params[2]) > 0) ? params[2] : "<blank>") "`` is not a valid prefix!" ((StrLen(params[2]) = 0) ? "\nYou cannot have an empty prefix!" : ""), 16711731, , , , id)
+			discord.SendEmbed("``" ((StrLen(params[2]) > 0) ? params[2] : "<blank>") "``은(는) 올바른 접두사가 아닙니다!" ((StrLen(params[2]) = 0) ? "\n접두사는 비워 둘 수 없습니다!" : ""), 16711731, , , , id)
 
 
 		case "set":
@@ -1848,7 +1848,7 @@ nm_command(command)
 				UpdateInt("BugrunMantisCheck", 1, "Collect")
 				UpdateInt("BugrunScorpionsCheck", 1, "Collect")
 				UpdateInt("BugrunWerewolfCheck", 1, "Collect")
-				discord.SendEmbed("Set ``BugrunLadybugsCheck``, ``BugrunRhinoBeetlesCheck``, ``BugrunSpiderCheck``, ``BugrunMantisCheck``, ``BugrunScorpionCheck``, ``BugrunWerewolfCheck``, to ``1``!", 5066239, , , , id)
+				discord.SendEmbed("``BugrunLadybugsCheck``, ``BugrunRhinoBeetlesCheck``, ``BugrunSpiderCheck``, ``BugrunMantisCheck``, ``BugrunScorpionCheck``, ``BugrunWerewolfCheck``를 ``1``로 설정했습니다!", 5066239, , , , id)
 
 				case "off",0:
 				UpdateInt("BugrunLadybugsCheck", 0, "Collect")
@@ -1857,10 +1857,10 @@ nm_command(command)
 				UpdateInt("BugrunMantisCheck", 0, "Collect")
 				UpdateInt("BugrunScorpionsCheck", 0, "Collect")
 				UpdateInt("BugrunWerewolfCheck", 0, "Collect")
-				discord.SendEmbed("Set ``BugrunLadybugsCheck``, ``BugrunRhinoBeetlesCheck``, ``BugrunSpiderCheck``, ``BugrunMantisCheck``, ``BugrunScorpionCheck``, ``BugrunWerewolfCheck``, to ``0``!", 5066239, , , , id)
+				discord.SendEmbed("``BugrunLadybugsCheck``, ``BugrunRhinoBeetlesCheck``, ``BugrunSpiderCheck``, ``BugrunMantisCheck``, ``BugrunScorpionCheck``, ``BugrunWerewolfCheck``를 ``0``으로 설정했습니다!", 5066239, , , , id)
 
 				default:
-				discord.SendEmbed("``" ((StrLen(params[3]) > 0) ? params[3] : "<blank>") "`` is not a valid setting!\n``?set bugrun`` must be followed by ``on``, ``off``, ``1``, or ``0``", 16711731, , , , id)
+				discord.SendEmbed("``" ((StrLen(params[3]) > 0) ? params[3] : "<blank>") "``은(는) 올바른 값이 아닙니다!\n``?set bugrun`` 뒤에는 ``on``, ``off``, ``1``, ``0`` 중 하나가 와야 합니다", 16711731, , , , id)
 			}
 			case "priority", "priorityList", "priorityListNumeric":
 			value:=((params[3] = "default") ? 12345678 : params[3]),v := Settings["PriorityListNumeric"]
@@ -1869,7 +1869,7 @@ nm_command(command)
 				for i,j in listArr:=StrSplit(value) {
 					for k, v in listArr
 						if (k !== i && j == v) {
-							discord.SendEmbed("``" ((StrLen(value) > 0) ? value : "<blank>") "`` is not an acceptable value for ``PriorityListNumeric``!\n``" commandPrefix "help priority`` for help", 16711731, , , , id)
+							discord.SendEmbed("``" ((StrLen(value) > 0) ? value : "<blank>") "``은(는) ``PriorityListNumeric``에 쓸 수 없는 값입니다!\n도움말: ``" commandPrefix "help priority``", 16711731, , , , id)
 							return command_buffer.RemoveAt(1)
 						}
 					if !defaultPriorityList.Has(i)
@@ -1877,10 +1877,10 @@ nm_command(command)
 					newList .= "\n" i " - " defaultPriorityList[j]
 				}
 				UpdateInt("PriorityListNumeric", value, "Settings")
-				discord.SendEmbed("**New Priority List**: ``````" newList "``````\n\nnumeric: ``" (priorityListNumeric ?? IniRead(A_ScriptDir . "\..\settings\nm_config.ini", "settings", "PriorityListNumeric")) "``", 2829617, , , , id)
+				discord.SendEmbed("**새 우선순위 목록**: ``````" newList "``````\n\nnumeric: ``" (priorityListNumeric ?? IniRead(A_ScriptDir . "\..\settings\nm_config.ini", "settings", "PriorityListNumeric")) "``", 2829617, , , , id)
 			}
 			else
-				discord.SendEmbed("``" ((StrLen(value) > 0) ? value : "<blank>") "`` is not an acceptable value for ``PriorityListNumeric``!\n``" commandPrefix "help priority`` for help", 16711731, , , , id)
+				discord.SendEmbed("``" ((StrLen(value) > 0) ? value : "<blank>") "``은(는) ``PriorityListNumeric``에 쓸 수 없는 값입니다!\n도움말: ``" commandPrefix "help priority``", 16711731, , , , id)
 			default:
 			Loop 1
 			{
@@ -1892,14 +1892,14 @@ nm_command(command)
 						if (value ~= v.regex)
 						{
 							(v.type = "str") ? UpdateStr(k, (value = "<blank>") ? "" : value, v.section) : UpdateInt(k, value, v.section)
-							discord.SendEmbed("Set ``" k "`` to ``" value "``!", 5066239, , , , id)
+							discord.SendEmbed("``" k "``을(를) ``" value "``(으)로 설정했습니다!", 5066239, , , , id)
 						}
 						else
-							discord.SendEmbed("``" ((StrLen(value) > 0) ? value : "<blank>") "`` is not an acceptable value for ``" k "``!", 16711731, , , , id)
+							discord.SendEmbed("``" ((StrLen(value) > 0) ? value : "<blank>") "``은(는) 다음 설정에 쓸 수 없는 값입니다: ``" k "``!", 16711731, , , , id)
 						break 2
 					}
 				}
-				discord.SendEmbed("``" ((StrLen(params[2]) > 0) ? params[2] : "<blank>") "`` is not a valid setting!\nUse ``?help set`` for a list of settings.", 16711731, , , , id)
+				discord.SendEmbed("``" ((StrLen(params[2]) > 0) ? params[2] : "<blank>") "``은(는) 올바른 설정이 아닙니다!\n설정 목록은 ``?help set``으로 확인하세요.", 16711731, , , , id)
 			}
 		}
 
@@ -1963,12 +1963,12 @@ nm_command(command)
 				discord.SendMessageAPI(postdata)
 			}
 			else
-				discord.SendEmbed("``" (k ? k : "<blank>") "`` is not a valid variable!", 16711731, , , , id)
+				discord.SendEmbed("``" (k ? k : "<blank>") "``은(는) 올바른 변수가 아닙니다!", 16711731, , , , id)
 		}
 
 		case "send":
 		Send (options := Trim(SubStr(command.content, InStr(command.content, name)+StrLen(name))))
-		discord.SendEmbed('Used ``````ahk\nSend \"' StrReplace(options, '"', '\"') '\"``````', 5066239, , , , id)
+		discord.SendEmbed('실행한 코드: ``````ahk\nSend \"' StrReplace(options, '"', '\"') '\"``````', 5066239, , , , id)
 
 
 		case "upload":
@@ -1984,9 +1984,9 @@ nm_command(command)
 				if !FileExist(path)
 				{
 					try
-						DirCreate(path), message .= 'Created folder ``' StrReplace(StrReplace(path, "\", "\\"), '"', '\"') '``\n'
+						DirCreate(path), message .= '폴더를 만들었습니다: ``' StrReplace(StrReplace(path, "\", "\\"), '"', '\"') '``\n'
 					catch as e
-						message .= "DirCreate Error:\n" e.Message " " e.What "\n\n"
+						message .= "폴더 생성 오류:\n" e.Message " " e.What "\n\n"
 				}
 				if InStr(FileExist(path), "D")
 				{
@@ -1995,17 +1995,17 @@ nm_command(command)
 					try
 					{
 						Download url, (path .= "\" filename)
-						discord.SendEmbed(message .= 'Downloaded ``' StrReplace(StrReplace(path, "\", "\\"), '"', '\"') '``', 5066239, , , , id)
+						discord.SendEmbed(message .= '내려받았습니다: ``' StrReplace(StrReplace(path, "\", "\\"), '"', '\"') '``', 5066239, , , , id)
 					}
 					catch as e
-						discord.SendEmbed(message .= "Download Error:\n" e.Message " " e.What, 16711731, , , , id)
+						discord.SendEmbed(message .= "다운로드 오류:\n" e.Message " " e.What, 16711731, , , , id)
 				}
 			}
 			else
-				discord.SendEmbed("You must specify a valid directory!", 16711731, , , , id)
+				discord.SendEmbed("올바른 폴더를 지정해야 합니다!", 16711731, , , , id)
 		}
 		else
-			discord.SendEmbed("No attachment found to download!", 16711731, , , , id)
+			discord.SendEmbed("다운로드할 첨부 파일이 없습니다!", 16711731, , , , id)
 
 
 		case "click":
@@ -2015,10 +2015,10 @@ nm_command(command)
 			if ((params[3] = "screen") || (params[3] = "relative") || (params[3] = "window") || (params[3] = "client"))
 			{
 				CoordMode "Mouse", params[3]
-				discord.SendEmbed("Used ``````ahk\nCoordMode, Mouse, " RegExReplace(params[3], "(?:^|\.|\R)[- 0-9\*\(]*\K(.)([^\.\r\n]*)", "$U1$L2") "``````", 5066239, , , , id)
+				discord.SendEmbed("실행한 코드: ``````ahk\nCoordMode, Mouse, " RegExReplace(params[3], "(?:^|\.|\R)[- 0-9\*\(]*\K(.)([^\.\r\n]*)", "$U1$L2") "``````", 5066239, , , , id)
 			}
 			else
-				discord.SendEmbed("Invalid ``CoordMode``!\nMust be either ``Screen``, ``Relative``, ``Window``, or ``Client``", 16711731, , , , id)
+				discord.SendEmbed("잘못된 ``CoordMode``입니다!\n``Screen``, ``Relative``, ``Window``, ``Client`` 중 하나여야 합니다", 16711731, , , , id)
 
 			default:
 			options := Trim(SubStr(command.content, InStr(command.content, name)+StrLen(name)))
@@ -2047,15 +2047,15 @@ nm_command(command)
 									Click options
 									Sleep 50
 								}
-								discord.SendEmbed('Used ``````ahk\nLoop ' count '\n{\n  Click \"' options '\"\n  Sleep 50\n}``````', 5066239, , , , id)
+								discord.SendEmbed('실행한 코드: ``````ahk\nLoop ' count '\n{\n  Click \"' options '\"\n  Sleep 50\n}``````', 5066239, , , , id)
 							}
 							else
-								discord.SendEmbed("Click options are not valid!\nWheel scroll count must be an integer!", 16711731, , , , id)
+								discord.SendEmbed("클릭 옵션이 올바르지 않습니다!\n휠 스크롤 횟수는 정수여야 합니다!", 16711731, , , , id)
 						}
 						else
 						{
 							Click options
-							discord.SendEmbed('Used ``````ahk\nClick \"' options '\"``````', 5066239, , , , id)
+							discord.SendEmbed('실행한 코드: ``````ahk\nClick \"' options '\"``````', 5066239, , , , id)
 						}
 					}
 				}
@@ -2063,7 +2063,7 @@ nm_command(command)
 			else
 			{
 				Click options
-				discord.SendEmbed('Used ``````ahk\nClick' ((StrLen(options) > 0) ? (' \"' options '\"') : "") '``````', 5066239, , , , id)
+				discord.SendEmbed('실행한 코드: ``````ahk\nClick' ((StrLen(options) > 0) ? (' \"' options '\"') : "") '``````', 5066239, , , , id)
 			}
 		}
 
@@ -2083,25 +2083,25 @@ nm_command(command)
 				switch result
 				{
 					case 2:
-					discord.SendEmbed("No Roblox window found!", 16711731, , , , id)
+					discord.SendEmbed("로블록스 창을 찾을 수 없습니다!", 16711731, , , , id)
 
 					case -1:
-					discord.SendEmbed("Error: SendMessage Timeout!", 16711731, , , , id)
+					discord.SendEmbed("오류: SendMessage 시간 초과!", 16711731, , , , id)
 
 					default:
-					discord.SendEmbed(((state = 1) ? "Enabled" : "Disabled") " Shift Lock!", 5066239, , , , id)
+					discord.SendEmbed(((state = 1) ? "시프트 락을 켰습니다" : "시프트 락을 껐습니다") "!", 5066239, , , , id)
 				}
 			}
 			else
-				discord.SendEmbed("Error: Macro not found!", 16711731, , , , id)
+				discord.SendEmbed("오류: 매크로를 찾을 수 없습니다!", 16711731, , , , id)
 
 			default:
-			discord.SendEmbed("You must specify ``on`` or ``off``!", 16711731, , , , id)
+			discord.SendEmbed("``on`` 또는 ``off``를 지정해야 합니다!", 16711731, , , , id)
 		}
 
 
 		case "restart":
-		discord.SendEmbed("Restarting System...", 5066239, , , , id)
+		discord.SendEmbed("컴퓨터를 다시 시작하는 중...", 5066239, , , , id)
 		Shutdown 6
 
 
@@ -2120,10 +2120,10 @@ nm_command(command)
 				n := params[3]
 				Iniwrite 0, "settings\nm_config.ini", "Shrine", "LastShrine"
 				IniWrite n, "settings\nm_config.ini", "Shrine", "ShrineRot"
-				discord.SendEmbed("Readied Slot " n "!", 5066239, , , , id)
+				discord.SendEmbed("준비 완료: 슬롯 " n "!", 5066239, , , , id)
 			}
 			else
-				discord.SendEmbed((StrLen(params[3]) = 0) ? "You must specify a slot to make ready!" : ("Slot must be 1, 2, or 3!\nYou entered " params[3] "."), 16711731, , , , id)
+				discord.SendEmbed((StrLen(params[3]) = 0) ? "준비할 슬롯을 지정해야 합니다!" : ("슬롯은 1, 2, 3 중 하나여야 합니다!\n입력한 값: " params[3] "."), 16711731, , , , id)
 
 			case "clear":
 			if ((params[3] = 1) || (params[3] = 2) || (params[3] = 3))
@@ -2139,13 +2139,13 @@ nm_command(command)
 					PostMessage 0x5553, 56+n, 9 ; ShrineIndex
 					PostMessage 0x5553, 54+n, 9 ; ShrineItem
 				}
-				discord.SendEmbed("Cleared Slot " n "!", 5066239, , , , id)
+				discord.SendEmbed("비웠습니다: 슬롯 " n "!", 5066239, , , , id)
 			}
 			else
-				discord.SendEmbed((StrLen(params[3]) = 0) ? "You must specify a slot to clear!" : ("Slot must be 1, 2, or 3!\nYou entered " params[3] "."), 16711731, , , , id)
+				discord.SendEmbed((StrLen(params[3]) = 0) ? "비울 슬롯을 지정해야 합니다!" : ("슬롯은 1, 2, 3 중 하나여야 합니다!\n입력한 값: " params[3] "."), 16711731, , , , id)
 
 			default:
-			ShrineRotTemp := (vars["ShrineRot"] = 2) ? 1 : 2, t := nowUnix(), duration := DurationFromSeconds(time := (vars["LastShrine"] + 3600 - t), (time > 0) ? (((time >= 86400) ? "d'd' h" : "") ((time >= 3600) ? "h'h' m" : "") ((time >= 60) ? "m'm' s" : "") "s's'") : "'Ready'")
+			ShrineRotTemp := (vars["ShrineRot"] = 2) ? 1 : 2, t := nowUnix(), duration := DurationFromSeconds(time := (vars["LastShrine"] + 3600 - t), (time > 0) ? (((time >= 86400) ? "d'd' h" : "") ((time >= 3600) ? "h'h' m" : "") ((time >= 60) ? "m'm' s" : "") "s's'") : "'준비됨'")
 			postdata :=
 			(
 			'
@@ -2158,20 +2158,20 @@ nm_command(command)
 					"fail_if_not_exists": false
 				},
 				"embeds": [{
-					"title": "Wind Shrine",
+					"title": "바람 신전",
 					"color": "5066239",
 					"fields": [{
-						"name": "Current Donation",
+						"name": "현재 기부",
 						"value": "' vars["ShrineItem" ShrineRot] '",
 						"inline": true
 					},
 					{
-						"name": "Next Donation",
+						"name": "다음 기부",
 						"value": "' vars["ShrineItem" ShrineRotTemp] '",
 						"inline": true
 					},
 					{
-						"name": "Time Until Next Donation",
+						"name": "다음 기부까지 남은 시간",
 						"value": "' duration '",
 						"inline": true
 					}]
@@ -2200,10 +2200,10 @@ nm_command(command)
 				Iniwrite 0, "settings\nm_config.ini", "Blender", "BlenderTime" n
 				IniWrite n, "settings\nm_config.ini", "Blender", "BlenderRot"
 				IniWrite 1, "settings\nm_config.ini", "Blender", "BlenderEnd"
-				discord.SendEmbed("Readied Slot " n "!", 5066239, , , , id)
+				discord.SendEmbed("준비 완료: 슬롯 " n "!", 5066239, , , , id)
 			}
 			else
-				discord.SendEmbed((StrLen(params[3]) = 0) ? "You must specify a slot to make ready!" : ("Slot must be 1, 2, or 3!\nYou entered " params[3] "."), 16711731, , , , id)
+				discord.SendEmbed((StrLen(params[3]) = 0) ? "준비할 슬롯을 지정해야 합니다!" : ("슬롯은 1, 2, 3 중 하나여야 합니다!\n입력한 값: " params[3] "."), 16711731, , , , id)
 
 			case "clear":
 			if ((params[3] = 1) || (params[3] = 2) || (params[3] = 3))
@@ -2222,11 +2222,11 @@ nm_command(command)
 					PostMessage 0x5553, 58+n, 8 ; BlenderIndex
 					PostMessage 0x5553, 61+n, 8 ; BlenderItem
 				}
-				discord.SendEmbed("Cleared Slot " n "!", 5066239, , , , id)
+				discord.SendEmbed("비웠습니다: 슬롯 " n "!", 5066239, , , , id)
 
 			}
 			else
-				discord.SendEmbed((StrLen(params[3]) = 0) ? "You must specify a slot to clear!" : ("Slot must be 1, 2, or 3!\nYou entered " params[3] "."), 16711731, , , , id)
+				discord.SendEmbed((StrLen(params[3]) = 0) ? "비울 슬롯을 지정해야 합니다!" : ("슬롯은 1, 2, 3 중 하나여야 합니다!\n입력한 값: " params[3] "."), 16711731, , , , id)
 
 			default:
 			objParam := []
@@ -2243,8 +2243,8 @@ nm_command(command)
 			},
 			"embeds": [{
 				"color": "5066239",
-				"title": "Blender",
-				"description": "The macro`'s currently rotating between the items shown below.",
+				"title": "블렌더",
+				"description": "매크로가 지금 아래 아이템들을 번갈아 만들고 있습니다.",
 				"fields": []
 			}
 			'
@@ -2254,31 +2254,31 @@ nm_command(command)
 			{
 				if ((vars["BlenderIndex" A_Index] = "Infinite" || vars["BlenderIndex" A_Index] > 0) && vars["BlenderItem" A_Index] != "None" && blender.Has(vars["BlenderItem" A_Index]))
 				{
-					duration := DurationFromSeconds(btimer := (vars["BlenderTime" A_Index] - nowUnix()), (btimer > 0) ? (((btimer >= 3600) ? "h'h' m" : "") ((btimer >= 60) ? "m'm' s" : "") "s's'") : "'Ready'")
+					duration := DurationFromSeconds(btimer := (vars["BlenderTime" A_Index] - nowUnix()), (btimer > 0) ? (((btimer >= 3600) ? "h'h' m" : "") ((btimer >= 60) ? "m'm' s" : "") "s's'") : "'준비됨'")
 
 					objParam.Push(Map("name",("files[" A_Index-1 "]"),"filename",(vars["BlenderItem" A_Index] ".png"),"content-type","image/png","pBitmap",Blender[vars["BlenderItem" A_Index]].bitmap))
 					payload_json .=
 					(
 					'
 					,{
-						"title": "Slot ' A_Index '",
+						"title": "슬롯 ' A_Index '",
 						"author": {
 							"name": "' blender[vars["BlenderItem" A_Index]].name '",
 							"icon_url": "attachment://' vars["BlenderItem" A_Index] '.png"
 						},
 						"color": "' blender[vars["BlenderItem" A_Index]].color '",
 						"fields": [{
-							"name": "Item Amount",
+							"name": "아이템 수량",
 							"value": "' vars["BlenderAmount" A_Index] '",
 							"inline": true
 						},
 						{
-							"name": "Times to loop",
+							"name": "반복 횟수",
 								"value": "' vars["BlenderIndex" A_Index] '",
 							"inline": true
 						},
 						{
-							"name": "Time Left",
+							"name": "남은 시간",
 							"value": "' duration '",
 							"inline": true
 						}]
@@ -2309,12 +2309,12 @@ nm_command(command)
 			if vars.Has(var := params[3] "MemoryMatchCheck")
 			{
 				if (vars[var] = (params[2] = "enable"))
-					discord.SendEmbed(StrTitle(params[3]) " Memory Match is already " StrLower(params[2]) "d!", 16711731, , , , id)
+					discord.SendEmbed(StrTitle(params[3]) " 메모리 매치는 이미 이 상태입니다: " StrLower(params[2]) "d!", 16711731, , , , id)
 				else
-					UpdateInt(var, (params[2] = "enable"), "Collect"), discord.SendEmbed(StrTitle(params[2]) "d " StrTitle(params[3]) " Memory Match!", 5066239, , , , id)
+					UpdateInt(var, (params[2] = "enable"), "Collect"), discord.SendEmbed(StrTitle(params[2]) "d " StrTitle(params[3]) " 메모리 매치!", 5066239, , , , id)
 			}
 			else
-				discord.SendEmbed((StrLen(params[3]) = 0) ? ("You must specify a game to " StrLower(params[2]) "!") : ("[``game``] must be one of the following: ``normal``, ``mega``, ``night``, ``extreme``, ``winter``!\nYou entered " params[3] "."), 16711731, , , , id)
+				discord.SendEmbed((StrLen(params[3]) = 0) ? ("게임을 지정해야 합니다. 작업: " StrLower(params[2]) "!") : ("[``game``]은(는) ``normal``, ``mega``, ``night``, ``extreme``, ``winter`` 중 하나여야 합니다!\n입력한 값: " params[3] "."), 16711731, , , , id)
 
 			case "ignore":
 			Loop 1
@@ -2330,26 +2330,26 @@ nm_command(command)
 							if (data.games & (bit := MemoryMatchGames[game].bit))
 							{
 								if (vars[var] & bit)
-									UpdateInt(var, vars[var] & ~bit, "Collect"), discord.SendEmbed("Set " data.name " to be **matched** in " game " Memory Match!", 5066239, , , , id)
+									UpdateInt(var, vars[var] & ~bit, "Collect"), discord.SendEmbed("" data.name ": 다음 메모리 매치에서 **맞추도록** 설정했습니다: " game "", 5066239, , , , id)
 								else
-									UpdateInt(var, vars[var] | bit, "Collect"), discord.SendEmbed("Set " data.name " to be **ignored** in " game " Memory Match!", 5066239, , , , id)
+									UpdateInt(var, vars[var] | bit, "Collect"), discord.SendEmbed("" data.name ": 다음 메모리 매치에서 **무시하도록** 설정했습니다: " game "", 5066239, , , , id)
 							}
 							else
-								discord.SendEmbed(data.name " are not a possible item in " game " Memory Match!", 16711731, , , , id)
+								discord.SendEmbed(data.name ": 다음 메모리 매치에는 나오지 않는 아이템입니다: " game "", 16711731, , , , id)
 
 							case "":
 							if (vars[var] > 0)
-								UpdateInt(var, 0, "Collect"), discord.SendEmbed("Set " data.name " to be **matched** in all Memory Match games!", 5066239, , , , id)
+								UpdateInt(var, 0, "Collect"), discord.SendEmbed("" data.name ": 모든 메모리 매치에서 **맞추도록** 설정했습니다!", 5066239, , , , id)
 							else
-								UpdateInt(var, data.games, "Collect"), discord.SendEmbed("Set " data.name " to be **ignored** in all Memory Match games!", 5066239, , , , id)
+								UpdateInt(var, data.games, "Collect"), discord.SendEmbed("" data.name ": 모든 메모리 매치에서 **무시하도록** 설정했습니다!", 5066239, , , , id)
 
 							default:
-							discord.SendEmbed("You entered an invalid game!\n[``game``] must be either left blank, or one of the following: ``normal``, ``mega``, ``night``, ``extreme``, ``winter``!\nYou entered " params[4] ".", 16711731, , , , id)
+							discord.SendEmbed("잘못된 게임입니다!\n[``game``]은(는) 비워 두거나 ``normal``, ``mega``, ``night``, ``extreme``, ``winter`` 중 하나여야 합니다!\n입력한 값: " params[4] ".", 16711731, , , , id)
 						}
 						break 2
 					}
 				}
-				discord.SendEmbed((StrLen(params[3]) = 0) ? ("You must specify an item to ignore!") : ("[``item``] must be a valid item name, e.g. ``royaljelly``!\nYou entered " params[3] "."), 16711731, , , , id)
+				discord.SendEmbed((StrLen(params[3]) = 0) ? ("무시할 아이템을 지정해야 합니다!") : ("[``item``]은(는) 올바른 아이템 이름이어야 합니다. 예: ``royaljelly``\n입력한 값: " params[3] "."), 16711731, , , , id)
 			}
 
 			default:
@@ -2366,21 +2366,21 @@ nm_command(command)
 				},
 				"embeds": [{
 					"color": "5066239",
-					"title": "Memory Match",
-					"description": "The macro`'s currently enabled Memory Match games are shown below.\nYou can use ``' commandPrefix 'timers`` to change the timers, and you can also use these commands to change certain Memory Match settings:",
+					"title": "메모리 매치",
+					"description": "매크로에서 켜져 있는 메모리 매치 게임입니다.\n다음 명령을 쓸 수 있습니다: ``' commandPrefix 'timers``로 타이머를 바꿀 수 있고, 아래 명령으로 일부 메모리 매치 설정도 바꿀 수 있습니다:",
 					"fields": [{
 						"name": "' commandPrefix 'mm enable [``game``]",
-						"value": "Enables the macro playing the selected Memory Match game",
+						"value": "선택한 메모리 매치 게임을 하도록 켭니다",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'mm disable [``game``]",
-						"value": "Disables the macro playing the selected Memory Match game",
+						"value": "선택한 메모리 매치 게임을 하지 않도록 끕니다",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'mm ignore [``item``] (``game``)",
-						"value": "Toggles whether ``item`` is ignored (if ``game`` is omitted, ignore is turned on/off for all games)",
+						"value": "``item``을 무시할지 켜고 끕니다 (``game``을 생략하면 모든 게임에 적용)",
 						"inline": true
 					}]
 				}
@@ -2403,11 +2403,11 @@ nm_command(command)
 						"title": "' game ' Memory Match",
 						"color": "5066239",
 						"fields": [{
-							"name": "Time Left",
-							"value": "' DurationFromSeconds(time := (vars["Last" game "MemoryMatch"] + MemoryMatchGames[game].cooldown - nowUnix()), (time > 0) ? (((time >= 86400) ? "d'd' h" : "") ((time >= 3600) ? "h'h' m" : "") ((time >= 60) ? "m'm' s" : "") "s's'") : "'Ready'") '"
+							"name": "남은 시간",
+							"value": "' DurationFromSeconds(time := (vars["Last" game "MemoryMatch"] + MemoryMatchGames[game].cooldown - nowUnix()), (time > 0) ? (((time >= 86400) ? "d'd' h" : "") ((time >= 3600) ? "h'h' m" : "") ((time >= 60) ? "m'm' s" : "") "s's'") : "'준비됨'") '"
 						},
 						{
-							"name": "Ignored Items",
+							"name": "무시하는 아이템",
 							"value": "' StrReplace(ignore, "None, ") '"
 						}]
 					}
@@ -2425,11 +2425,11 @@ nm_command(command)
 		UI := SubStr(command.content, StrLen(commandPrefix)+10) ; user input
 		if !(UI) {
 			command_buffer.RemoveAt(1)
-			return discord.SendEmbed("Missing item name!\n``````" . commandPrefix . "finditem [itemname]``````", 16711731, , , , id)
+			return discord.SendEmbed("아이템 이름이 없습니다!\n``````" . commandPrefix . "finditem [itemname]``````", 16711731, , , , id)
 		}
 		closestItem:=findClosestItem(items,UI)
 		if closestItem.dist > 6 || not closestItem.item
-			discord.SendEmbed("Item ``" UI "`` is not valid", 5066239, , , , id)
+			discord.SendEmbed("아이템 ``" UI "``은(는) 올바르지 않습니다", 5066239, , , , id)
 		else
 			DetectHiddenWindows 1
 			if WinExist("natro_macro ahk_class AutoHotkey")
@@ -2458,7 +2458,7 @@ nm_command(command)
 				try result := SendMessage(0x5560, 1)
 
 				if !result
-					discord.SendEmbed("Timed out", 5066239, , , , id)
+					discord.SendEmbed("시간 초과", 5066239, , , , id)
 				else {
 					point(key, value) => "`n- " key ": " value
 					str := A_Clipboard
@@ -2477,7 +2477,7 @@ nm_command(command)
 
 
 		default:
-		discord.SendEmbed("``" commandPrefix name "`` is not a valid command!\nUse ``" commandPrefix "help`` for a list of commonly used commands.", 16711731, , , , id)
+		discord.SendEmbed("``" commandPrefix name "``은(는) 올바른 명령어가 아닙니다!\n자주 쓰는 명령어 목록은 ``" commandPrefix "help``로 확인하세요.", 16711731, , , , id)
 	}
 
 	command_buffer.RemoveAt(1)
@@ -2627,15 +2627,15 @@ nm_sendItemPicture(wParam, lParam,*) {
 		case 0:
 			switch lParam {
 				case 0:
-					discord.SendEmbed("No Roblox window found!", 16711731)
+					discord.SendEmbed("로블록스 창을 찾을 수 없습니다!", 16711731)
 				case 1:
-					discord.SendEmbed("Item was not found.", 16711731)
+					discord.SendEmbed("아이템을 찾지 못했습니다.", 16711731)
 				case 2:
-					discord.SendEmbed("Can't open inventory!", 16711731)
+					discord.SendEmbed("인벤토리를 열 수 없습니다!", 16711731)
 			}
 		default:
 			GetRobloxClientPos()
-			discord.SendEmbed("Item Found!", 5066239, , (pBMScreen := Gdip_BitmapFromScreen(windowX "|" wParam "|306|97")))
+			discord.SendEmbed("아이템을 찾았습니다!", 5066239, , (pBMScreen := Gdip_BitmapFromScreen(windowX "|" wParam "|306|97")))
 			Gdip_DisposeImage(pBMScreen)
 	}
 }
