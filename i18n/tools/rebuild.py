@@ -1,4 +1,4 @@
-"""원본(git 태그 upstream-v1.1.2)에서 번역본을 다시 만든다.
+"""원본(git 태그 v1.1.2)에서 번역본을 다시 만든다.
 
 python -I i18n/tools/rebuild.py            (저장소 최상위 폴더에서 실행)
 
@@ -16,7 +16,7 @@ sys.path.insert(0, HERE)
 import ahk_strings  # noqa: E402
 import build  # noqa: E402
 
-BASE = "upstream-v1.1.2"
+BASE = "v1.1.2"  # NatroTeam/NatroMacro 의 원본 태그
 FILES = {  # 번역표 이름 -> 저장소 안 경로
     "natro_macro": "submacros/natro_macro.ahk",
     "PlanterTimers": "submacros/PlanterTimers.ahk",
@@ -43,6 +43,10 @@ def main():
         if b"\r\n" not in data:
             data = data.replace(b"\n", b"\r\n")
             open(orig, "wb").write(data)
+        # 한글이 들어가므로 .ahk 는 UTF-8 BOM 을 붙여 인코딩을 명시한다
+        bom = bytes([0xEF, 0xBB, 0xBF])
+        if not data.startswith(bom):
+            data = bom + data
         ext = os.path.join(tmp, name + ".json")
         table = os.path.join(tmp, name + ".ko.json")
         ahk_strings.cmd_extract(orig, ext)

@@ -64,7 +64,7 @@ i18n/
 └─ tools/
    ├─ ahk_strings.py     AutoHotkey v2 문자열 추출 / 적용 / 코드 동일성 검사
    ├─ build.py           번역표(TSV) → 적용용 JSON
-   ├─ rebuild.py         원본(git 태그 upstream-v1.1.2)에서 번역본 전체를 다시 생성
+   ├─ rebuild.py         원본(git 태그 v1.1.2)에서 번역본 전체를 다시 생성
    └─ validate.ps1       동봉된 AutoHotkey 로 문법 검사 (/validate)
 ```
 

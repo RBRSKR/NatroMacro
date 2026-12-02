@@ -45,3 +45,6 @@ lib-cov
 /coverage
 /test/test-apps/*/dist
 MMScreenshots/*
+
+# Python
+__pycache__/
