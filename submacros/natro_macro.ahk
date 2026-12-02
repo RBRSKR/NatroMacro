@@ -8203,7 +8203,7 @@ nm_BitterberryFeeder(*)
 {
 	if !GetRobloxHWND()
 	{
-		MsgBox "이 기능을 쓰려면 벌때 시뮬레이터가 켜져 있어야 합니다!", "쓴베리 자동 먹이기", 0x40030 " T20"
+		MsgBox "이 기능을 쓰려면 벌떼 시뮬레이터가 켜져 있어야 합니다!", "쓴베리 자동 먹이기", 0x40030 " T20"
 		return
 	}
 
@@ -8352,7 +8352,7 @@ nm_BasicEggHatcher(*)
 {
 	if !GetRobloxHWND()
 	{
-		MsgBox "이 기능을 쓰려면 벌때 시뮬레이터가 켜져 있어야 합니다!", "기본 벌 교체 프로그램", 0x40030 " T20"
+		MsgBox "이 기능을 쓰려면 벌떼 시뮬레이터가 켜져 있어야 합니다!", "기본 벌 교체 프로그램", 0x40030 " T20"
 		return
 	}
 
@@ -8518,7 +8518,7 @@ nm_GenerateBeeList(*)
 
 	if !GetRobloxHWND()
 	{
-		MsgBox "이 기능을 쓰려면 벌때 시뮬레이터가 켜져 있어야 합니다!", "벌 목록 내보내기", 0x40030 " T20"
+		MsgBox "이 기능을 쓰려면 벌떼 시뮬레이터가 켜져 있어야 합니다!", "벌 목록 내보내기", 0x40030 " T20"
 		return
 	}
 
@@ -9483,7 +9483,7 @@ blc_mutations(*) {
 			if ((ocr_language := SubStr(list, 1, InStr(list, "``n")-1)) = "")
 				return msgbox("OCR을 지원하는 언어가 설치되어 있지 않습니다! 지식 베이스 안내에 따라 윈도우에 지원 언어(예: 영어)를 보조 언어로 설치하세요.", "경고!!", 0x1030)
 		if !(hwndRoblox:=GetRobloxHWND()) || !(GetRobloxClientPos(), windowWidth)
-			return msgbox("이 기능을 쓰려면 벌때 시뮬레이터가 켜져 있어야 합니다!", "자동 젤리", 0x40030)
+			return msgbox("이 기능을 쓰려면 벌떼 시뮬레이터가 켜져 있어야 합니다!", "자동 젤리", 0x40030)
 		if !selectedBees.length
 			return msgbox("벌을 하나 이상 선택해야 실행할 수 있습니다!", "자동 젤리", 0x40030)
 		yOffset := GetYOffset(hwndRoblox, &fail)
@@ -10068,7 +10068,7 @@ nm_testButton(*){
 
 	if !GetRobloxHWND()
 	{
-		MsgBox "이 기능을 쓰려면 벌때 시뮬레이터가 켜져 있어야 합니다!", "경로/패턴 테스트", 0x40030 " T20 Owner" MainGui.Hwnd
+		MsgBox "이 기능을 쓰려면 벌떼 시뮬레이터가 켜져 있어야 합니다!", "경로/패턴 테스트", 0x40030 " T20 Owner" MainGui.Hwnd
 		return 0
 	}
 

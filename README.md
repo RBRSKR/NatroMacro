@@ -11,6 +11,7 @@ Natro Macro 한국어판을 내려받아 주셔서 감사합니다!
  - GitHub: https://github.com/NatroTeam/NatroMacro
  - 디스코드: https://discord.gg/natromacro
 한국어판 관련 문제는 원본 Natro Team 에 문의하지 말고 이 저장소의 이슈로 알려 주세요.
+   한국어판 저장소: https://github.com/RBRSKR/NatroMacro
 
 >>> 아래 내용은 무시하세요 <<<
 -->
@@ -18,16 +19,16 @@ Natro Macro 한국어판을 내려받아 주셔서 감사합니다!
 # Natro Macro 한국어판 (비공식)
 
 [Natro Macro](https://github.com/NatroTeam/NatroMacro) v1.1.2 의 화면 문구를 한국어로 옮긴 **비공식 번역판**입니다.
-로블록스 게임 **벌때 시뮬레이터(Bee Swarm Simulator)** 용 오픈 소스 AutoHotkey 매크로입니다.
+로블록스 게임 **벌떼 시뮬레이터(Bee Swarm Simulator)** 용 오픈 소스 AutoHotkey 매크로입니다.
 
 > [!IMPORTANT]
 > 이 번역판은 Natro Team 이 만들거나 검토한 것이 아닙니다.
-> 번역판에서 생긴 문제는 원본 Natro Team 이 아니라 이 저장소의 이슈로 알려 주세요.
+> 번역판에서 생긴 문제는 원본 Natro Team 이 아니라 [이 저장소의 이슈](https://github.com/RBRSKR/NatroMacro/issues)로 알려 주세요.
 > 원본 영어판 안내는 [README.en.md](./README.en.md) 에 그대로 남겨 두었습니다.
 
 ## 🛠️ 설치
 
-1. 이 저장소의 Releases 에서 `Natro_Macro_v1.1.2_KR.zip` 을 내려받습니다.
+1. [Releases](https://github.com/RBRSKR/NatroMacro/releases/latest) 에서 `Natro_Macro_v1.1.2_KR.zip` 을 내려받습니다.
 2. 압축을 풀고 안의 폴더로 들어갑니다.
 3. `START.bat` 을 실행하고 매크로가 뜰 때까지 기다립니다.
 
@@ -58,7 +59,7 @@ Natro Macro 한국어판을 내려받아 주셔서 감사합니다!
 
 ```
 i18n/
-├─ glossary.csv          벌때 시뮬레이터 용어집 (영어 → 한국어)
+├─ glossary.csv          벌떼 시뮬레이터 용어집 (영어 → 한국어)
 ├─ ko/natro_macro.tsv    파일별 번역표 (리터럴 id → 번역문)
 ├─ ko/PlanterTimers.tsv
 └─ tools/
