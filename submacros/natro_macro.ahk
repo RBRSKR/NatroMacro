@@ -3076,7 +3076,7 @@ MainGui.Add("GroupBox", "x10 y42 w134 h188 vBugRunGroupBox Hidden", "몬스터 �
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
 MainGui.Add("CheckBox", "x76 y43 vBugRunCheck Disabled Hidden", "전체 선택").OnEvent("Click", nm_BugRunCheck)
 MainGui.Add("Text", "x16 y62 +BackgroundTrans Hidden vTextMonsterRespawnPercent", "–       %")
-MainGui.Add("Text", "x52 y55 w80 +BackgroundTrans +Center vTextMonsterRespawn Hidden", "몬스터 리스폰 시간")
+MainGui.Add("Text", "x52 y55 w80 +BackgroundTrans +Center vTextMonsterRespawn Hidden", "리스폰 시간")
 MainGui.Add("Edit", "x24 y61 w18 h16 Limit2 number vMonsterRespawnTime Disabled Hidden", ValidateNumber(&MonsterRespawnTime)).OnEvent("Change", nm_MonsterRespawnTime)
 MainGui.Add("Button", "x128 y63 w12 h14 vMonsterRespawnTimeHelp Disabled Hidden", "?").OnEvent("Click", nm_MonsterRespawnTimeHelp)
 GuiCtrl := MainGui.Add("CheckBox", "x16 y82 w125 h15 vBugrunInterruptCheck Disabled Hidden Checked" BugrunInterruptCheck, "채집 중단 허용")
@@ -3101,7 +3101,7 @@ MainGui.Add("Text", "x40 y100 w1 h124 0x7 Hidden vTextLineBugRun2")
 
 ;stingers
 MainGui.SetFont("w700")
-MainGui.Add("GroupBox", "x149 y42 w341 h60 vStingersGroupBox Hidden", "포악한 벌 (침)")
+MainGui.Add("GroupBox", "x149 y42 w341 h60 vStingersGroupBox Hidden", "침")
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
 MainGui.Add("CheckBox", "x217 y43 vStingerCheck Disabled Hidden Checked" StingerCheck, "포악한 벌 처치").OnEvent("Click", nm_saveStingers)
 (GuiCtrl := MainGui.Add("CheckBox", "x315 y43 vStingerDailyBonusCheck Disabled Hidden Checked" StingerDailyBonusCheck, "일일 보너스만")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
@@ -3482,7 +3482,7 @@ Loop 3 {
 		(GuiCtrl := MainGui.Add("DropDownList", "x" x " ys+17 w92 vMSlot" i "Cycle" A_Index "Field Disabled" hiddenPlanter, MFieldList)).OnEvent("Change", mp_SaveConfig)
 		if MSlot%i%Cycle%A_Index%Field
 			GuiCtrl.Text := MSlot%i%Cycle%A_Index%Field
-		MainGui.Add("CheckBox", "x" x " ys+41 w46 vMSlot" i "Cycle" A_Index "Glitter Disabled" hiddenPlanter " Checked" MSlot%i%Cycle%A_Index%Glitter, "반짝이").OnEvent("Click", mp_SaveConfig)
+		MainGui.Add("CheckBox", "x" x " ys+41 w46 vMSlot" i "Cycle" A_Index "Glitter Disabled" hiddenPlanter " Checked" MSlot%i%Cycle%A_Index%Glitter, "Glitter").OnEvent("Click", mp_SaveConfig)
 		x := (Mod(A_Index, 3) = 1) ? "s+108" : "p+46"
 		(GuiCtrl := MainGui.Add("DropDownList", "x" x " ys+38 w46 vMSlot" i "Cycle" A_Index "AutoFull Disabled" hiddenPlanter, ["Full", "Timed"])).OnEvent("Change", mp_SaveConfig)
 		GuiCtrl.Text := MSlot%i%Cycle%A_Index%AutoFull
@@ -5952,7 +5952,7 @@ nm_BoostedFieldSelectButton(*){
 	BoostedFieldSelectGui.Add("Text", "x10 y138", "기타")
 	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp-2 yp+18 vCoconutBoosterCheck Checked" CoconutBoosterCheck, "코코넛")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_coconutBoosterCheck)
 
-	BoostedFieldSelectGui.Add("Text", "x134 y54", "산꼭대기")
+	BoostedFieldSelectGui.Add("Text", "x134 y54", "산꼭대기 부스터")
 	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp-2 yp+18 vDandelionBoosterCheck Checked" DandelionBoosterCheck, "민들레")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
 	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp yp+14 vSunflowerBoosterCheck Checked" SunflowerBoosterCheck, "해바라기")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
 	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp yp+14 vCloverBoosterCheck Checked" CloverBoosterCheck, "클로버")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
@@ -6025,7 +6025,7 @@ nm_autoFieldBoostGui(*){
 	AFBGui.Add("Text", "x160 y163 +BackgroundTrans", "|")
 	AFBGui.Add("Button", "x170 y70 w10 h15", "?").OnEvent("Click", nm_AFBDeactivationLimitsHelpButton)
 	AFBGui.Add("Text", "x185 y70 cRED +BackgroundTrans", "비활성화 조건:")
-	AFBGui.Add("Text", "x298 y42 +BackgroundTrans", "사용량 초기화:")
+	AFBGui.Add("Text", "x298 y42 +BackgroundTrans", "초기화:")
 	AFBGui.Add("Button", "x318 y55 w40 h15", "주사위").OnEvent("Click", nm_resetUsedDice)
 	AFBGui.Add("Button", "x318 y70 w40 h15", "반짝이").OnEvent("Click", nm_resetUsedGlitter)
 	;AFBGui.Add("Text", "x155 y40 +BackgroundTrans", "Set Limits")
@@ -8698,7 +8698,7 @@ nm_AutoClickerButton(*)
 	AutoClickerGui.Add("Text", "x10 y41", "클릭 간격 (ms):")
 	AutoClickerGui.Add("Edit", "x100 y39 w61 h18 Number Limit5", ClickDelay).OnEvent("Change", (*) => nm_saveConfig(GuiCtrlDelay))
 	(GuiCtrlDelay := AutoClickerGui.Add("UpDown", "vClickDelay Range0-99999", ClickDelay)).Section := "Settings", GuiCtrlDelay.OnEvent("Change", nm_saveConfig)
-	AutoClickerGui.Add("Text", "x10 y61", "클릭 유지 시간 (ms):")
+	AutoClickerGui.Add("Text", "x10 y61", "누름 시간(ms):")
 	AutoClickerGui.Add("Edit", "x104 y59 w57 h18 Number Limit4", ClickDuration).OnEvent("Change", (*) => nm_saveConfig(GuiCtrlDuration))
 	(GuiCtrlDuration := AutoClickerGui.Add("UpDown", "vClickDuration Range0-9999", ClickDuration)).Section := "Settings", GuiCtrlDuration.OnEvent("Change", nm_saveConfig)
 	AutoClickerGui.Add("Button", "x45 y88 w80 h20", "시작 (" AutoClickerHotkey ")").OnEvent("Click", nm_StartAutoClicker)
@@ -8737,7 +8737,7 @@ nm_HotkeyGUI(*){
 	HotkeyGui.Add("Text", "x10 yp+19 w60 +BackgroundTrans", "정지:")
 	HotkeyGui.Add("Text", "x10 yp+19 w60 +BackgroundTrans", "오토클리커:")
 	HotkeyGui.Add("Text", "x10 yp+19 w60 +BackgroundTrans", "타이머:")
-	HotkeyGui.Add("Text", "x10 yp+19 w60 +BackgroundTrans", "디버그 보고서:")
+	HotkeyGui.Add("Text", "x10 yp+19 w60 +BackgroundTrans", "디버그:")
 	HotkeyGui.Add("Hotkey", "x70 y20 w120 h18 vStartHotkeyEdit", StartHotkey).OnEvent("Change", nm_saveHotkey)
 	HotkeyGui.Add("Hotkey", "x70 yp+19 w120 h18 vPauseHotkeyEdit", PauseHotkey).OnEvent("Change", nm_saveHotkey)
 	HotkeyGui.Add("Hotkey", "x70 yp+19 w120 h18 vStopHotkeyEdit", StopHotkey).OnEvent("Change", nm_saveHotkey)
@@ -8889,9 +8889,9 @@ nm_AutoStartManager(*){
 	CenterText(ASMGui["StatusLabel"], ASMGui["StatusVal"], ASMGui["StatusLabel"])
 	ASMGui.SetFont("s9 cDefault Bold", "Tahoma")
 	ASMGui.Add("Text", "x0 y24 w" w " h36 vStatusText +Center c" ((status > 0) ? "Red" : "Green")
-		, ((status = 0) ? "Natro Macro will automatically start on user login using the settings below:"
-		: (status = 1) ? "No Natro Macro auto-start found!`nUse the 'Add' button below."
-		: "Your auto-start needs updating!`nUse 'Add' to create a new auto-start."))
+		, ((status = 0) ? "로그인하면 아래 설정으로 Natro Macro가 자동으로 시작됩니다:"
+		: (status = 1) ? "Natro Macro 자동 시작 항목이 없습니다!`n아래 '추가' 버튼을 누르세요."
+		: "자동 시작 항목을 갱신해야 합니다!`n'추가'를 눌러 새 자동 시작 항목을 만드세요."))
 
 	ASMGui.Add("Text", "x0 yp+34 vNTLabel", "Natro Macro 경로: ")
 	ASMGui.Add("Text", "x0 yp vNTVal c" ((validScript) ? "Green" : "Red"), (status = 1) ? "없음" : (validScript) ? "정상" : "잘못됨")
@@ -10490,13 +10490,13 @@ robloxFPSGui(*) {
 	fpsUnlockerGui := Gui("+AlwaysOnTop -MinimizeBox +Owner" MainGui.Hwnd, "FPS 언락커")
 	fpsUnlockerGui.SetFont("s8 cDefault Norm", "Tahoma")
 	fpsUnlockerGui.Show("w150 h60")
-	fpsUnlockerGui.AddText("vWebFPSCountLabel w100 x5 Disabled", "Web Roblox FPS")
+	fpsUnlockerGui.AddText("vWebFPSCountLabel w100 x5 Disabled", "웹 로블록스 FPS")
 	fpsUnlockerGui.AddText("vWebFPSCountEdit yp xp+100 w50 Right Disabled")
 	fpsUnlockerGui.AddUpDown("vWebFPSCount Range15-1000 Disabled", 60)
-	fpsUnlockerGui.AddText("vUWPFPSCountLabel w100 x5 Disabled", "UWP Roblox FPS")
+	fpsUnlockerGui.AddText("vUWPFPSCountLabel w100 x5 Disabled", "UWP 로블록스 FPS")
 	fpsUnlockerGui.AddText("vUWPFPSCountEdit yp xp+100 w50 Right Disabled")
 	fpsUnlockerGui.AddUpDown("vUWPFPSCount Range15-1000 Disabled", 60)
-	fpsUnlockerGui.AddButton("vApply x5 yp+20 w140 Disabled","Apply").OnEvent("Click", (*) => WriteFPSCounts())
+	fpsUnlockerGui.AddButton("vApply x5 yp+20 w140 Disabled","적용").OnEvent("Click", (*) => WriteFPSCounts())
 	fpsUnlockerGui.Add("Button", "xp+140 yp w12", "?").OnEvent("Click", nm_FPSUnlockerHelp)
 	uwpxml := webxml := ""
 	uwpfps := webfps := 60
