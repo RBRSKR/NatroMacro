@@ -1,119 +1,92 @@
 <!--
-  /\ \ \__ _| |_ _ __ ___     /\/\   __ _  ___ _ __ ___  
- /  \/ / _` | __| '__/ _ \   /    \ / _` |/ __| '__/ _ \ 
-/ /\  / (_| | |_| | | (_) | / /\/\ \ (_| | (__| | | (_) |
-\_\ \/ \__,_|\__|_|  \___/  \/    \/\__,_|\___|_|  \___/                                                    
+  Natro Macro 한국어판 (비공식 번역)
 
-Thanks for downloading Natro Macro!
+Natro Macro 한국어판을 내려받아 주셔서 감사합니다!
 
-To start the macro, just open 'START.bat'!
+매크로를 시작하려면 'START.bat' 을 실행하세요!
 
-If you need help or want to discuss, join our Discord server!
+중요:
+이 한국어판은 Natro Team 이 만든 공식 배포판이 아닙니다.
+원본 Natro Macro 의 공식 배포처는 아래 두 곳뿐입니다.
+ - GitHub: https://github.com/NatroTeam/NatroMacro
+ - 디스코드: https://discord.gg/natromacro
+한국어판 관련 문제는 원본 Natro Team 에 문의하지 말고 이 저장소의 이슈로 알려 주세요.
 
-Feel free to give us a Star on GitHub!
-
-IMPORTANT:
-Make sure you are only downloading from an official source!
-The only official sources are:
- - our GitHub page (https://github.com/NatroTeam/NatroMacro)
- - our Discord server (https://discord.gg/natromacro)
-
->>> IGNORE BELOW THIS LINE <<<
+>>> 아래 내용은 무시하세요 <<<
 -->
 
-<!-- no official site warning -->
-> [!CAUTION]
-> We do **not** have a website. The only official place to download Natro Macro is this repository and [discord.gg/natromacro][discord-link].
+# Natro Macro 한국어판 (비공식)
 
-<div align="center">
+[Natro Macro](https://github.com/NatroTeam/NatroMacro) v1.1.2 의 화면 문구를 한국어로 옮긴 **비공식 번역판**입니다.
+로블록스 게임 **벌때 시뮬레이터(Bee Swarm Simulator)** 용 오픈 소스 AutoHotkey 매크로입니다.
 
-<!-- logo banner -->
-<picture>
-  <source width="200px" media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NatroTeam/.github/main/profile/assets/banners/natro-logo-light.svg"> <!-- light theme (black text) -->
-  <img src="https://raw.githubusercontent.com/NatroTeam/.github/main/profile/assets/banners/natro-logo-dark.svg"> <!-- dark theme (light text) -->
-</picture>
-<br>
+> [!IMPORTANT]
+> 이 번역판은 Natro Team 이 만들거나 검토한 것이 아닙니다.
+> 번역판에서 생긴 문제는 원본 Natro Team 이 아니라 이 저장소의 이슈로 알려 주세요.
+> 원본 영어판 안내는 [README.en.md](./README.en.md) 에 그대로 남겨 두었습니다.
 
-<!-- shields and contents -->
-[![][latest-release-shield]][latest-release-link]
-[![][downloads-shield]][downloads-link]
-[![][discord-shield]][discord-link]
-<br>
-An open-source Bee Swarm Simulator macro written in AutoHotkey!<br>
-</div>
+## 🛠️ 설치
 
+1. 이 저장소의 Releases 에서 `Natro_Macro_v1.1.2_KR.zip` 을 내려받습니다.
+2. 압축을 풀고 안의 폴더로 들어갑니다.
+3. `START.bat` 을 실행하고 매크로가 뜰 때까지 기다립니다.
 
-<a name="installation"><h2>🛠️ Installation</h2></a>
+윈도우 디스플레이 배율은 **100%** 여야 하고, 로블록스 '경험 언어'는 **영어(English)** 로 두어야 합니다.
+매크로는 게임 화면의 영어 글자와 그림을 찾아서 움직이므로, 게임을 한국어로 바꾸면 제대로 작동하지 않습니다.
 
-1. Download `Natro_Macro_v#.#.#.zip` from the [latest release][latest-release-link]
-2. Open `Natro_Macro_v#.#.#` and double-click the folder inside
-3. Run `START.bat` and wait for the macro to load
+## 🌐 무엇을 번역했나요?
 
+| 번역함 | 영어로 둠 (번역하면 매크로가 고장남) |
+| --- | --- |
+| 메인 창의 탭, 버튼, 체크박스, 라벨 | 드롭다운에서 고르는 값 (필드 이름 `Pine Tree`, 패턴 이름, `Walk`, `Center` 등) |
+| `?` 도움말 창과 경고·확인 메시지 | 설정 파일(`settings/*.ini`)에 저장되는 값 |
+| 트레이 메뉴, 업데이트 창, 하위 설정 창 | 상태 표시줄과 상태 기록 (`Traveling: ...` 등), 디스코드로 보내는 메시지 |
+| 화분 타이머 창 (`PlanterTimers.ahk`) | 변수 이름, 함수 이름, 창 제목 등 코드 |
+| `START.bat` 안내 문구 | 통계 이미지(`StatMonitor.ahk`), 디스코드 봇(`Status.ahk`) 메시지 |
 
-<a name="community"><h2>🌎 Community</h2></a>
+필드 이름처럼 화면에서 영어로 보이는 값은 [용어집](./i18n/glossary.csv) 에서 한국어 이름을 확인할 수 있습니다.
+예: `Pine Tree` = 소나무 숲, `Planter` = 화분, `Sprinkler` = 스프링클러
 
-[**Join us on Discord!**][discord-link]
+### 알려진 제한
 
-This is where you can connect with the community, access guides and help channels, and download custom patterns, paths, and themes!
+- 단축키를 바꾸면 메인 창 아래쪽 시작/멈춤/정지 버튼 글자가 영어로 돌아갑니다. 매크로를 다시 시작하면 한국어로 표시됩니다.
+- 매크로 안의 자동 업데이트는 원본 Natro Macro 의 새 버전을 알려 줍니다. 그 업데이트를 받으면 **영어판으로 바뀝니다.**
 
-Discord is our main platform for troubleshooting and update news!
+## 🔧 번역 작업 방법 (기여자용)
 
-<a href="https://discord.gg/natromacro">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="http://invidget.switchblade.xyz/natromacro?theme=light"> <!-- light theme -->
-    <img alt="discord-invite-widget" width=500 src="http://invidget.switchblade.xyz/natromacro"> <!-- dark theme -->
-  </picture>
-</a>
+번역은 코드에 직접 손대지 않고, 문자열 리터럴만 바꾸는 도구로 적용합니다.
 
+```
+i18n/
+├─ glossary.csv          벌때 시뮬레이터 용어집 (영어 → 한국어)
+├─ ko/natro_macro.tsv    파일별 번역표 (리터럴 id → 번역문)
+├─ ko/PlanterTimers.tsv
+└─ tools/
+   ├─ ahk_strings.py     AutoHotkey v2 문자열 추출 / 적용 / 코드 동일성 검사
+   ├─ build.py           번역표(TSV) → 적용용 JSON
+   ├─ rebuild.py         원본(git 태그 upstream-v1.1.2)에서 번역본 전체를 다시 생성
+   └─ validate.ps1       동봉된 AutoHotkey 로 문법 검사 (/validate)
+```
 
-<a name="contributing"><h2>⌨️ Contributing</h2></a>
+번역표를 고친 뒤에는 저장소 최상위 폴더에서 아래 두 명령을 실행하세요.
 
-Natro Macro is an open-source project. We greatly appreciate all contributions, whether you are helping us fix bugs or suggesting new features. If you want to get started, read our [Contributing Guidelines][contributing-link] first.
+```powershell
+python -I i18n/tools/rebuild.py
+```
 
-- **Bugs**: If you find an issue or run into an error message while using the macro, please create a [bug report][bug-report-link].
-- **Suggestions**: If you have an idea for a feature that you'd like to see in the macro, please submit a [suggestion][suggestion-link].
-- **Code/Development**: If you are interested in developing features for the macro, check out the development repository @ [NatroMacroDev][natromacrodev-link]
+```powershell
+powershell -ExecutionPolicy Bypass -File i18n/tools/validate.ps1
+```
 
-For discussions, please join us on [Discord][discord-link] instead!
+`rebuild.py` 는 번역본에서 문자열을 모두 지웠을 때 원본과 한 글자도 다르지 않은지 검사합니다.
+즉 변수 이름, 함수 이름, 로직이 바뀌지 않았음을 매번 확인합니다.
 
+규칙:
+1. 변수명, 함수명은 그대로 둡니다.
+2. 화면에 보이기만 하는 문자열만 번역합니다. 비교·저장·전송에 쓰이는 문자열은 번역하지 않습니다.
+3. `.ahk` 파일은 UTF-8 (BOM 포함) + CRLF, `START.bat` 은 BOM 없는 UTF-8 로 저장합니다.
 
-<a name="credits"><h2>💝 Credits</h2></a>
+## 📝 라이선스
 
-Natro Macro wouldn't be possible without the help and inspiration of many extraordinary individuals.<br>
-We want to show our gratitude to all of you, so please check out our [list of credits][credits-link]!
-
-Thank you all for your hard work and support!
-
-
-<a name="stars"><h2>🌠 Stars</h2></a>
-
-If Natro Macro helped you, let us know by giving it a ⭐ $\color{yellow}{\textsf{Star}}$ on GitHub!<br>
-You can do this by clicking the Star button at the top of the page!
-
-<a href="https://github.com/NatroTeam/NatroMacro/stargazers">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="http://reporoster.com/stars/NatroTeam/NatroMacro"> <!-- light theme -->
-    <img alt="stargazer-widget" src="http://reporoster.com/stars/dark/NatroTeam/NatroMacro"> <!-- dark theme -->
-  </picture>
-</a>
-
-<a name="license"><details><summary><h4>📝 License</h4></summary></a>
-Copyright © [Natro Team][github-profile-link]<br>
-This project is licensed under [GNU GPL v3.0](./LICENSE.md)
-
-</details>
-
-<!-- links -->
-[latest-release-shield]: https://img.shields.io/github/v/release/NatroTeam/NatroMacro?logo=github&logoColor=white&labelColor=black&color=faa125
-[latest-release-link]: https://github.com/NatroTeam/NatroMacro/releases/latest
-[downloads-shield]: https://img.shields.io/github/downloads/NatroTeam/NatroMacro/total?label=downloads&labelColor=black&color=40ca53&logo=data:image/svg%2bxml;base64,PHN2ZwogICB2aWV3Qm94PSIwIDAgMjQgMjQiCiAgIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHBhdGgKICAgICBmaWxsPSIjZmZmIgogICAgIGQ9Ik0gMTIsMC4yMDk2MTUxNSBBIDExLjc5MDM4NSwxMS43OTAzODUgMCAxIDAgMjMuNzkwMzg1LDEyIDExLjc5MDM4NSwxMS43OTAzODUgMCAwIDAgMTIsMC4yMDk2MTUxNSBaIE0gOS4zMDAwMDE5LDkuOTgzODQ0MiAxMC44MjA5NjIsMTEuNTE2NTk0IFYgNC45MjU3NjkxIGggMi4zNTgwNzYgViAxMS41MTY1OTQgTCAxNC42OTk5OTgsOS45OTU2MzQ2IDE2LjM2MjQ0MiwxMS42NTgwNzkgMTIsMTYuMDIwNTIxIDcuNjI1NzY3MiwxMS42NTgwNzkgWiBNIDE2LjcxNjE1NCwxOS4wNzQyMzEgSCA3LjI4Mzg0NjEgdiAtMi4zNTgwNzcgaCA5LjQzMjMwNzkgeiIKICAgICAvPgo8L3N2Zz4K
-[downloads-link]: https://github.com/NatroTeam/NatroMacro/releases
-[discord-shield]: https://img.shields.io/discord/1012610056921038868?logo=discord&logoColor=white&label=discord&labelColor=black&color=5865f2
-[discord-link]: https://discord.gg/natromacro
-[contributing-link]: https://github.com/NatroTeam/.github/blob/main/CONTRIBUTING.md
-[credits-link]: https://github.com/NatroTeam/.github/blob/main/CREDITS.md
-[bug-report-link]: https://github.com/NatroTeam/NatroMacro/issues/new?assignees=&labels=bug%2Cneeds+triage&projects=&template=bug.yml
-[suggestion-link]: https://github.com/NatroTeam/NatroMacro/issues/new?assignees=&labels=suggestion%2Cneeds+triage&projects=&template=suggestion.yml
-[github-profile-link]: http://github.com/NatroTeam
-[discord-banner-link]: https://invidget.switchblade.xyz/natromacro
-[natromacrodev-link]: https://github.com/NatroTeam/NatroMacroDev
+원본: Copyright © [Natro Team](https://github.com/NatroTeam)
+이 번역판도 원본과 같은 [GNU GPL v3.0](./LICENSE.md) 을 따릅니다. 변경 내역은 [TRANSLATION_NOTICE.md](./TRANSLATION_NOTICE.md) 를 보세요.

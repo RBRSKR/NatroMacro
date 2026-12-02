@@ -9,8 +9,8 @@ if exist "submacros\natro_macro.ahk" (
 	if exist "submacros\AutoHotkey32.exe" (
 		if not [%~3]==[] (
 			set /a "delay=%~3" 2>nul
-			echo Starting Natro Macro in !delay! seconds.
-			<nul set /p =Press any key to skip . . . 
+			echo !delay!초 후 Natro Macro를 시작합니다.
+			<nul set /p =아무 키나 누르면 바로 시작합니다 . . . 
 			timeout /t !delay! >nul
 		)
 		start "" "%~dp0submacros\AutoHotkey32.exe" "%~dp0submacros\natro_macro.ahk" %*
@@ -28,16 +28,16 @@ set yellow=%\e%[93m
 set reset=%\e%[0m
 
 if "%exe_missing%" == "1" (
-	echo %red%Could not find submacros\AutoHotkey32.exe^^!%reset%
-	echo %red%This is most likely due to a third-party antivirus deleting the file:%reset%
-	echo %red% 1. Disable any third-party antivirus software ^(or add the Natro Macro folder as an exception^)%reset%
-	echo %red% 2. Re-extract the macro and check that AutoHotkey32.exe exists in 'submacros' folder%reset%
-	echo %red% 3. Run START.bat%reset%
+	echo %red%submacros\AutoHotkey32.exe 파일을 찾을 수 없습니다^^!%reset%
+	echo %red%대부분 백신 프로그램이 파일을 삭제해서 생기는 문제입니다:%reset%
+	echo %red% 1. 백신 프로그램을 끄세요 ^(또는 Natro Macro 폴더를 예외로 추가^)%reset%
+	echo %red% 2. 매크로 압축을 다시 풀고 'submacros' 폴더에 AutoHotkey32.exe가 있는지 확인하세요%reset%
+	echo %red% 3. START.bat을 실행하세요%reset%
 	echo:
-	echo %red%Note: Both Natro Macro and AutoHotkey are safe and work fine with Microsoft Defender^^!%reset%
-	echo %red%Join our Discord server for support: discord.gg/natromacro%reset%
+	echo %red%참고: Natro Macro와 AutoHotkey는 안전하며 Microsoft Defender와 함께 잘 작동합니다^^!%reset%
+	echo %red%도움이 필요하면 Natro 디스코드 서버에 들어오세요: discord.gg/natromacro%reset%
 	echo:
-	<nul set /p "=%red%Press any key to exit . . . %reset%"
+	<nul set /p "=%red%아무 키나 누르면 종료합니다 . . . %reset%"
 	pause >nul
 	exit
 )
@@ -49,40 +49,40 @@ if not [!grandparent!] == [] (
 		call set str=%%zip:*.zip=%%
 		call set zip=%%zip:!str!=%%
 		if not [!zip!] == [] (
-			echo %cyan%Looking for !zip!...%reset%
+			echo %cyan%!zip! 파일을 찾는 중...%reset%
 			cd %USERPROFILE%
 			for %%a in ("Downloads","Downloads\Natro Macro","Desktop","Documents","OneDrive\Downloads","OneDrive\Downloads\Natro Macro","OneDrive\Desktop","OneDrive\Documents") do (
 				if exist "%%~a\!zip!" (
-					echo %cyan%Found in %%~a^^!%reset%
+					echo %cyan%%%~a 폴더에서 찾았습니다^^!%reset%
 					echo:
 					
-					echo %purple%Extracting %USERPROFILE%\%%~a\!zip!...%reset%
+					echo %purple%%USERPROFILE%\%%~a\!zip! 압축 푸는 중...%reset%
 					for /f delims^=^ EOL^= %%g in ('cscript //nologo "%~f0?.wsf" "%USERPROFILE%\%%~a" "%USERPROFILE%\%%~a\!zip!"') do set "folder=%%g"
-					echo %purple%Extract complete^^!%reset%
+					echo %purple%압축 풀기 완료^^!%reset%
 					echo:
 					
-					echo %yellow%Deleting !zip!...%reset%
+					echo %yellow%!zip! 삭제 중...%reset%
 					del /f /q "%USERPROFILE%\%%~a\!zip!" >nul
-					echo %yellow%Deleted successfully^^!%reset%
+					echo %yellow%삭제 완료^^!%reset%
 					echo:
 					
-					echo %green%Unzip complete^^! Starting Natro Macro in 10 seconds.%reset%
-					<nul set /p =%green%Press any key to skip . . . %reset%
+					echo %green%압축 풀기 완료^^! 10초 후 Natro Macro를 시작합니다.%reset%
+					<nul set /p =%green%아무 키나 누르면 바로 시작합니다 . . . %reset%
 					timeout /t 10 >nul
 					start "" "%USERPROFILE%\%%~a\!folder!\submacros\AutoHotkey32.exe" "%USERPROFILE%\%%~a\!folder!\submacros\natro_macro.ahk"
 					exit
 				)
 			)
-		) else (echo %red%Error: No .zip detected, but essential files are missing^^!%reset%)
-	) else (echo %red%Error: Could not determine name of unextracted .zip^^!%reset%)
-) else (echo %red%Error: Could not find Temp folder of unextracted .zip^^! ^(.bat has no grandparent^)%reset%)
+		) else (echo %red%오류: .zip 파일은 없는데 필수 파일이 빠져 있습니다^^!%reset%)
+	) else (echo %red%오류: 압축을 풀지 않은 .zip 파일 이름을 알 수 없습니다^^!%reset%)
+) else (echo %red%오류: 압축을 풀지 않은 .zip의 임시 폴더를 찾을 수 없습니다^^! ^(.bat의 상위 폴더 없음^)%reset%)
 
-echo %red%Unable to automatically extract Natro Macro^^!%reset%
-echo %red% - If you have already extracted, you are missing important files, please re-extract.%reset%
-echo %red% - If you have not extracted, you may have to manually extract the zipped folder.%reset%
-echo %red%Join our Discord server for support: discord.gg/natromacro%reset%
+echo %red%Natro Macro 압축을 자동으로 풀 수 없습니다^^!%reset%
+echo %red% - 이미 압축을 풀었다면 중요한 파일이 빠진 것이니 다시 압축을 푸세요.%reset%
+echo %red% - 압축을 풀지 않았다면 압축 파일을 직접 풀어야 할 수 있습니다.%reset%
+echo %red%도움이 필요하면 Natro 디스코드 서버에 들어오세요: discord.gg/natromacro%reset%
 echo:
-<nul set /p "=%red%Press any key to exit . . . %reset%"
+<nul set /p "=%red%아무 키나 누르면 종료합니다 . . . %reset%"
 pause >nul
 exit
 
