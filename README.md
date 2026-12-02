@@ -43,7 +43,8 @@ Natro Macro 한국어판을 내려받아 주셔서 감사합니다!
 | `?` 도움말 창과 경고·확인 메시지 | 설정 파일(`settings/*.ini`)에 저장되는 값 |
 | 트레이 메뉴, 업데이트 창, 하위 설정 창 | 상태 표시줄과 상태 기록 (`Traveling: ...` 등), 디스코드로 보내는 메시지 |
 | 화분 타이머 창 (`PlanterTimers.ahk`) | 변수 이름, 함수 이름, 창 제목 등 코드 |
-| `START.bat` 안내 문구 | 통계 이미지(`StatMonitor.ahk`), 디스코드 봇(`Status.ahk`) 메시지 |
+| `START.bat` 안내 문구 | 통계 이미지(`StatMonitor.ahk`) |
+| 디스코드 봇 명령어 응답·도움말, 밤 감지 알림 (`Status.ahk`) | 디스코드 진행 상황 알림 (`Traveling: ...` 등, 매크로가 이 문장으로 알림 색과 멘션을 정함) |
 
 필드 이름처럼 화면에서 영어로 보이는 값은 [용어집](./i18n/glossary.csv) 에서 한국어 이름을 확인할 수 있습니다.
 예: `Pine Tree` = 소나무 숲, `Planter` = 화분, `Sprinkler` = 스프링클러

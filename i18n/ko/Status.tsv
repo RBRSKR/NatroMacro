@@ -437,3 +437,10 @@ Each digit represents its slot in the default priority list.\nFor example:
 ~~~ 3128
 timers`` to change the timers, and you can also use these commands to change certain Memory Match settings:
 timers``로 타이머를 바꿀 수 있고, 아래 명령으로 일부 메모리 매치 설정도 바꿀 수 있습니다:
+
+# ---- Codex 검토 반영 ----
+2046	의 
+3297	**디버그 로그**\n디버깅 도움이 필요하면 [Natro 디스코드](https:\/\/discord.gg\/invite\/xbkXjwWh8U)에 들어오세요
+~~~ 3142
+' Memory Match",
+' 메모리 매치",

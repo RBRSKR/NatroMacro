@@ -755,7 +755,7 @@ nm_status(status)
 			' (NightAnnouncementPingID ? ('"content": "<@' NightAnnouncementPingID '>",') : '') '
 			"embeds": [{
 				"author": {
-					"name": "밤 감지됨: ' (NightAnnouncementName ? (NightAnnouncementName "'s ") : "") '서버",
+					"name": "밤 감지됨: ' (NightAnnouncementName ? (NightAnnouncementName "의 ") : "") '서버",
 					"url": "' PrivServer '",
 					"icon_url": "attachment://moon.png"
 				},
@@ -2400,7 +2400,7 @@ nm_command(command)
 					(
 					'
 					,{
-						"title": "' game ' Memory Match",
+						"title": "' game ' 메모리 매치",
 						"color": "5066239",
 						"fields": [{
 							"name": "남은 시간",
@@ -2468,7 +2468,7 @@ nm_command(command)
 					str := StrReplace(StrReplace(StrReplace(str, '\', '\\'), '`n', '\n'), '`r', '')
 				}
 				A_Clipboard := str
-				discord.SendEmbed('**Debug Log**\nTo get help with debugging you can join [our discord](https:\/\/discord.gg\/invite\/xbkXjwWh8U)', , str, , , id)
+				discord.SendEmbed('**디버그 로그**\n디버깅 도움이 필요하면 [Natro 디스코드](https:\/\/discord.gg\/invite\/xbkXjwWh8U)에 들어오세요', , str, , , id)
 			}
 			DetectHiddenWindows 0
 

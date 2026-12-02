@@ -7,6 +7,7 @@
   - `submacros/natro_macro.ahk`: GUI 라벨, 버튼, 탭 이름, 트레이 메뉴, 도움말·경고 메시지
   - `submacros/PlanterTimers.ahk`: 타이머 창 문구
   - `START.bat`: 실행 안내 문구
+  - `submacros/Status.ahk`: 디스코드 봇 명령어 응답과 알림
   - `README.md`: 한국어 안내로 교체 (원본은 `README.en.md` 로 보존)
   - `i18n/`: 번역표, 용어집, 번역 적용 도구 추가
 - 프로그램 동작(로직, 변수명, 함수명, 설정 파일 형식)은 바꾸지 않았습니다.
