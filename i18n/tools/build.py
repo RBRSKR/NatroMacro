@@ -2,36 +2,62 @@
 
 python -I build.py <extract.json> <ko.tsv> <out.json>
 
-ko.tsv 한 줄 = id<TAB>번역문 (따옴표 제외, AHK 이스케이프 그대로: `n, `" 등)
-여러 줄 이어쓰기 문자열은 줄바꿈을 ⏎ 로 적습니다.
-'#' 로 시작하는 줄과 빈 줄은 무시합니다.
+ko.tsv 형식
+  한 줄 항목:  id<TAB>번역문            (따옴표 제외, AHK 이스케이프 그대로: `n, `" 등)
+  여러 줄 항목(이어쓰기 섹션):
+      <<< id
+      (따옴표 사이의 내용을 파일에 들어갈 모양 그대로, 들여쓰기 포함)
+      >>>
+'#' 로 시작하는 줄과 빈 줄은 무시합니다 (여러 줄 항목 안에서는 그대로 유지).
 """
 import json
 import sys
 
 
+def check_quotes(body, q, where):
+    i = 0
+    while i < len(body):
+        if body[i] == "`":
+            i += 2
+            continue
+        if body[i] == q:
+            raise SystemExit(f"{where}: 이스케이프 안 된 {q} 가 있음")
+        i += 1
+
+
 def main(extract, tsv, out):
     data = {str(x["id"]): x for x in json.load(open(extract, encoding="utf-8"))}
     table = {}
-    for n, line in enumerate(open(tsv, encoding="utf-8"), 1):
-        line = line.rstrip("\n")
+    lines = open(tsv, encoding="utf-8").read().split("\n")
+    n = 0
+    while n < len(lines):
+        line = lines[n]
+        n += 1
+        if line.startswith("<<< "):
+            k = line[4:].strip()
+            body = []
+            while lines[n] != ">>>":
+                body.append(lines[n])
+                n += 1
+            n += 1
+            src = data[k]["src"]
+            body = "\n".join(body)
+            if "\n" not in src:
+                raise SystemExit(f"{tsv}:{n} id {k}: 원문은 한 줄인데 여러 줄 번역")
+            table[k] = {"src": src, "ko": src[0] + body + src[-1]}
+            continue
         if not line.strip() or line.startswith("#"):
             continue
         k, ko = line.split("\t", 1)
+        if k not in data:
+            raise SystemExit(f"{tsv}:{n} 없는 id {k}")
         src = data[k]["src"]
-        q = src[0]
-        body = ko.replace("⏎", "\n")
-        # 이스케이프되지 않은 같은 종류의 따옴표 검사 (이어쓰기 섹션 안은 예외)
-        if "\n" not in src:
-            i = 0
-            while i < len(body):
-                if body[i] == "`":
-                    i += 2
-                    continue
-                if body[i] == q:
-                    raise SystemExit(f"{tsv}:{n} id {k}: 이스케이프 안 된 {q} 가 있음")
-                i += 1
-        table[k] = {"src": src, "ko": q + body + q}
+        if "\n" in src:
+            raise SystemExit(f"{tsv}:{n} id {k}: 여러 줄 원문은 <<< 블록으로 번역하세요")
+        check_quotes(ko, src[0], f"{tsv}:{n} id {k}")
+        if k in table:
+            raise SystemExit(f"{tsv}:{n} id {k} 중복")
+        table[k] = {"src": src, "ko": src[0] + ko + src[-1]}
     json.dump(table, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(len(table), "entries ->", out)
 

@@ -45,7 +45,7 @@ RunWith32() {
 		SplitPath A_AhkPath, , &ahkDirectory
 
 		if !FileExist(ahkPath := ahkDirectory "\AutoHotkey32.exe")
-			MsgBox "Couldn't find the 32-bit version of Autohotkey in:`n" ahkPath, "Error", 0x10
+			MsgBox "32비트 AutoHotkey를 찾을 수 없습니다:`n" ahkPath, "오류", 0x10
 		else
 			ReloadScript(ahkpath)
 
@@ -67,11 +67,11 @@ ElevateScript() {
 		if (!A_IsAdmin || !(DllCall("GetCommandLine","Str") ~= " /restart(?!\S)"))
 			Try RunWait '*RunAs "' A_AhkPath '" /script /restart "' A_ScriptFullPath '"'
 		if !A_IsAdmin {
-			MsgBox "You must run Natro Macro as administrator in this folder!`nIf you don't want to do this, move the macro to a different folder (e.g. Downloads, Desktop)", "Error", 0x40010
+			MsgBox "이 폴더에서는 Natro Macro를 관리자 권한으로 실행해야 합니다!`n관리자 권한을 원하지 않으면 매크로를 다른 폴더(예: 다운로드, 바탕화면)로 옮기세요", "오류", 0x40010
 			ExitApp
 		}
 		; elevated but still can't write, read-only directory?
-		MsgBox "You cannot run Natro Macro in this folder!`nTry moving the macro to a different folder (e.g. Downloads, Desktop)", "Error", 0x40010
+		MsgBox "이 폴더에서는 Natro Macro를 실행할 수 없습니다!`n매크로를 다른 폴더(예: 다운로드, 바탕화면)로 옮겨 보세요", "오류", 0x40010
 	}
 	else
 		file.Close()
@@ -118,11 +118,11 @@ VersionID := "1.1.2"
 if (A_ScreenDPI != 96)
 	MsgBox "
 	(
-	Your Display Scale seems to be a value other than 100%. This means the macro will NOT work correctly!
+	디스플레이 배율이 100%가 아닌 것 같습니다. 이 상태에서는 매크로가 제대로 작동하지 않습니다!
 
-	To fix this:
-	Right click on your Desktop -> Click 'Display Settings' -> Under 'Scale & Layout', set Scale to 100% -> Close and Restart Roblox before starting the macro.
-	)", "WARNING!!", 0x1030 " T60"
+	해결 방법:
+	바탕화면 우클릭 -> '디스플레이 설정' -> '배율 및 레이아웃'에서 배율을 100%로 설정 -> 로블록스를 껐다 켠 뒤 매크로를 시작하세요.
+	)", "경고!!", 0x1030 " T60"
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; CREATE SETTINGS FOLDERS
@@ -135,10 +135,10 @@ nm_CreateFolder(folder) {
 		catch
 			MsgBox
 			(
-			'Could not create the ' folder ' directory!
-			This means the macro will NOT work correctly!
-			Try moving the macro to a different folder (e.g. Downloads, Desktop)'
-			), "Error", 0x40010 " T60"
+			'' folder ' 폴더를 만들 수 없습니다!
+			이 상태에서는 매크로가 제대로 작동하지 않습니다!
+			매크로를 다른 폴더(예: 다운로드, 바탕화면)로 옮겨 보세요'
+			), "오류", 0x40010 " T60"
 	}
 }
 nm_CreateFolder("settings")
@@ -197,11 +197,11 @@ nm_importPatterns()
 		if RegexMatch(pattern, "im)patterns\[")
 			MsgBox
 			(
-			"Pattern '" A_LoopFileName "' seems to be deprecated!
-			This means the pattern will NOT work!
-			Check for an updated version of the pattern
-			or ask the creator to update it"
-			), "Error", 0x40010 " T60"
+			"패턴 '" A_LoopFileName "'은(는) 더 이상 지원되지 않는 형식인 것 같습니다!
+			이 패턴은 작동하지 않습니다!
+			패턴의 최신 버전을 확인하거나
+			제작자에게 업데이트를 요청하세요"
+			), "오류", 0x40010 " T60"
 		if !InStr(imported, imported_pattern := '("' (pattern_name := StrReplace(A_LoopFileName, "." A_LoopFileExt)) '")`r`n' pattern '`r`n`r`n') 
 		{
 			patternhash := HashFile(A_LoopFilePath, 6)
@@ -213,27 +213,27 @@ nm_importPatterns()
 			if !bypassWarning {
 				MsgBox(
 					(
-						'IMPORTANT!! READ THIS WHOLE MESSAGE
+						'중요!! 이 메시지를 끝까지 읽어 주세요
 
-						Pattern files can execute any AutoHotkey code, including potentially malicious code.
-						You should only run patterns from sources you trust.
+						패턴 파일은 악성 코드를 포함해 어떤 AutoHotkey 코드든 실행할 수 있습니다.
+						신뢰할 수 있는 출처의 패턴만 사용하세요.
 
-						We provide a few sources for trusted pattern downloads, including:
-						
-						- Our discord server, in the #patterns channel
-						- https://github.com/NatroTeam/Paths-Patterns, a collection of verified patterns
+						신뢰할 수 있는 패턴 다운로드 경로는 다음과 같습니다:
 
-						We review every pattern or path submitted to these sources, so you can be sure that they are 100% safe.
+						- Natro 디스코드 서버의 #patterns 채널
+						- https://github.com/NatroTeam/Paths-Patterns (검증된 패턴 모음)
 
-						HOWEVER, you should not download a pattern from a stranger telling you to test out their pattern.
-						If all else fails, just download it from the sources above.
+						위 경로에 올라오는 패턴과 경로는 모두 검토를 거치므로 100% 안전합니다.
+
+						하지만 모르는 사람이 자기 패턴을 테스트해 달라며 건네는 파일은 받지 마세요.
+						확실하지 않다면 위 경로에서 내려받으세요.
 
 
-						IMPORTANT!! READ THIS WHOLE MESSAGE
-						'
-					), "Pattern Import Warning", 0x40030
+						중요!! 이 메시지를 끝까지 읽어 주세요
+'
+					), "패턴 가져오기 경고", 0x40030
 				)
-				if (MsgBox("Do you FULLY trust the pattern " pattern_name " and want to import it?", "Pattern Import Confirmation", 0x40004 " T60") != "Yes")
+				if (MsgBox("패턴 '" pattern_name "'을(를) 완전히 신뢰하며 가져오시겠습니까?", "패턴 가져오기 확인", 0x40004 " T60") != "Yes")
 					continue
 			}
 			script :=
@@ -266,12 +266,12 @@ nm_importPatterns()
 			{
 				MsgBox
 				(
-				"Unable to import '" pattern_name "' pattern!
-				Click 'OK' to continue loading the macro without this pattern installed, otherwise fix the error and reload the macro.
+				"'" pattern_name "' 패턴을 가져올 수 없습니다!
+				'확인'을 누르면 이 패턴 없이 매크로를 계속 불러오고, 그렇지 않으면 오류를 고친 뒤 매크로를 다시 불러오세요.
 
-				The error found on loading is stated below:
-				" stdout
-				), "Unable to Import Pattern!", 0x40010 " T60"
+				불러오는 중 발견된 오류는 아래와 같습니다:
+" stdout
+				), "패턴을 가져올 수 없습니다!", 0x40010 " T60"
 				continue
 			}
 		}
@@ -333,19 +333,19 @@ nm_importPaths()
 				if regexMatch(paths[k][v], "im)paths\[")
 					MsgBox
 					(
-					"Path '" k '-' v "' seems to be deprecated!
-					This means the macro will NOT work correctly!
-					Check for an updated version of the path or
-					restore the default path"
-					), "Error", 0x40010 " T60"
+					"경로 '" k '-' v "'은(는) 더 이상 지원되지 않는 형식인 것 같습니다!
+					이 상태에서는 매크로가 제대로 작동하지 않습니다!
+					경로의 최신 버전을 확인하거나
+					기본 경로로 되돌리세요"
+					), "오류", 0x40010 " T60"
 			}
 			catch
 				MsgBox
 				(
-				"Could not find the '" k '-' v "' path!
-				This means the macro will NOT work correctly!
-				Make sure the path exists in the 'paths' folder and redownload if it doesn't!"
-				), "Error", 0x40010 " T60"
+				"'" k '-' v "' 경로를 찾을 수 없습니다!
+				이 상태에서는 매크로가 제대로 작동하지 않습니다!
+				'paths' 폴더에 경로 파일이 있는지 확인하고, 없으면 다시 내려받으세요!"
+				), "오류", 0x40010 " T60"
 		}
 	}
 }
@@ -2182,23 +2182,23 @@ hBitmapsSB["None"] := 0
 TraySetIcon "nm_image_assets\auryn.ico"
 A_TrayMenu.Delete()
 A_TrayMenu.Add()
-A_TrayMenu.Add("Open Logs", (*) => ListLines())
-A_TrayMenu.Add("Copy Logs", nm_copyDebugLog)
+A_TrayMenu.Add("로그 열기", (*) => ListLines())
+A_TrayMenu.Add("로그 복사", nm_copyDebugLog)
 A_TrayMenu.Add()
-A_TrayMenu.Add("Edit Roblox FPS", robloxFPSGui)
+A_TrayMenu.Add("로블록스 FPS 편집", robloxFPSGui)
 A_TrayMenu.Add()
-A_TrayMenu.Add("Edit This Script", (*) => Edit())
-A_TrayMenu.Add("Suspend Hotkeys", (*) => (A_TrayMenu.ToggleCheck("Suspend Hotkeys"), Suspend()))
+A_TrayMenu.Add("이 스크립트 편집", (*) => Edit())
+A_TrayMenu.Add("단축키 일시 중지", (*) => (A_TrayMenu.ToggleCheck("단축키 일시 중지"), Suspend()))
 A_TrayMenu.Add()
-A_TrayMenu.Add("Start Macro", start)
-A_TrayMenu.Add("Pause Macro", nm_pause)
-A_TrayMenu.Add("Stop Macro", stop)
+A_TrayMenu.Add("매크로 시작", start)
+A_TrayMenu.Add("매크로 일시정지", nm_pause)
+A_TrayMenu.Add("매크로 정지", stop)
 A_TrayMenu.Add()
-A_TrayMenu.Add("Show Timers", timers)
+A_TrayMenu.Add("타이머 보기", timers)
 A_TrayMenu.Add()
-A_TrayMenu.Add("Close", (*) => ExitApp())
+A_TrayMenu.Add("닫기", (*) => ExitApp())
 A_TrayMenu.Add()
-A_TrayMenu.Default := "Start Macro"
+A_TrayMenu.Default := "매크로 시작"
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; GUI SKINNING
@@ -2288,25 +2288,25 @@ nm_MsgBoxIncorrectRobloxSettings()
 	static RecommendedRobloxSettings := Map(
 		"Correct", Map(
 			"All", Map(
-				'"GraphicsQualityLevel">3', "Set Graphics Quality to LOWEST",
-				'"PreferredTextSize">1', 'Set Text Size to LOWEST'
+				'"GraphicsQualityLevel">3', "그래픽 품질을 최저로 설정하세요",
+				'"PreferredTextSize">1', '텍스트 크기를 최저로 설정하세요'
 			),
 			"UWP Version", Map(),
 			"Web Version", Map(
-				'"ControlMode">1', 'Turn ON Shift Lock'
+				'"ControlMode">1', '시프트 락을 켜세요'
 			)
 		),
 		"Incorrect", Map(
 			"All", Map(
-				'"CameraYInverted">true', 'Turn OFF Inverted Camera',
-				'"OnScreenProfilerEnabled">true', 'Turn OFF Microprofiler',
-				'"ComputerCameraMovementMode">2', 'Set Camera Mode to CLASSIC',
-				'"ComputerMovementMode">2', 'Set Movement Mode to KEYBOARD',
-				'"GraphicsQualityLevel">0', "Switch to MANUAL Graphics"
+				'"CameraYInverted">true', '카메라 반전을 끄세요',
+				'"OnScreenProfilerEnabled">true', '마이크로프로파일러를 끄세요',
+				'"ComputerCameraMovementMode">2', '카메라 모드를 클래식(CLASSIC)으로 설정하세요',
+				'"ComputerMovementMode">2', '이동 모드를 키보드(KEYBOARD)로 설정하세요',
+				'"GraphicsQualityLevel">0', "그래픽을 수동(MANUAL)으로 바꾸세요"
 			),
 			"UWP Version", Map(
-				'"Fullscreen">true', 'Turn OFF Fullscreen',
-				'"ControlMode">1', 'Turn OFF Shift Lock'
+				'"Fullscreen">true', '전체 화면을 끄세요',
+				'"ControlMode">1', '시프트 락을 끄세요'
 			),
 			"Web Version", Map()
 		)
@@ -2338,24 +2338,24 @@ nm_MsgBoxIncorrectRobloxSettings()
 	}
 	if recommendations.Length {
 		rectext := JoinArray(recommendations, "`n")
-		IncSettingsGui := Gui("+AlwaysOnTop +Owner" MainGui.Hwnd, "Incorrect Roblox Settings Detected")
+		IncSettingsGui := Gui("+AlwaysOnTop +Owner" MainGui.Hwnd, "잘못된 로블록스 설정 감지됨")
 		IncSettingsGui.SetFont("s9", "Tahoma")
 		IncSettingsGui.OnEvent("Close", (*) => GuiClose())
 		IncSettingsGui.SetFont("Bold s10 c" (robloxtype = RobloxTypes.NotFound || robloxtype = RobloxTypes.UWP ? "Red" : "0a7e00"), "Tahoma")
-		IncSettingsGui.Add("Text", "x10 y10 w400 +Center", "Default Roblox Installation: " robloxtype)
+		IncSettingsGui.Add("Text", "x10 y10 w400 +Center", "기본 로블록스 설치 유형: " robloxtype)
 		IncSettingsGui.SetFont("s9 cDefault", "Tahoma")
-		IncSettingsGui.Add("Text", "x10 y40 w400 +BackgroundTrans", "The detected Roblox installation might have incorrect settings, please do these:")
+		IncSettingsGui.Add("Text", "x10 y40 w400 +BackgroundTrans", "감지된 로블록스 설치에 잘못된 설정이 있을 수 있습니다. 아래 항목을 바꿔 주세요:")
 		IncSettingsGui.SetFont("s9 cRed", "Tahoma")
 		IncSettingsGui.Add("Text", "x10 y70 w400 r" recommendations.Length " +BackgroundTrans", rectext)
 		IncSettingsGui.SetFont("s8 cDefault", "Tahoma")
-		IncSettingsGui.Add("Text", "x10 y" (80 + 14 * recommendations.Length) " w400 +BackgroundTrans", "You can safely ignore this message if you have already changed them.")
+		IncSettingsGui.Add("Text", "x10 y" (80 + 14 * recommendations.Length) " w400 +BackgroundTrans", "이미 바꿨다면 이 메시지는 무시해도 됩니다.")
 		IncSettingsGui.SetFont("s9", "Tahoma")
-		IncSettingsGui.Add("CheckBox", "x10 y" (110 + 14 * recommendations.Length) " w200 vIncorrectSettingsCheckbox", "Do not show again")
+		IncSettingsGui.Add("CheckBox", "x10 y" (110 + 14 * recommendations.Length) " w200 vIncorrectSettingsCheckbox", "다시 표시하지 않기")
 		IncSettingsGui.SetFont("s9 cDefault Norm", "Tahoma")
-		IncSettingsGui.Add("Button", "x320 y" (110 + 14 * recommendations.Length) " w90 h28 Default", "OK").OnEvent("Click"
+		IncSettingsGui.Add("Button", "x320 y" (110 + 14 * recommendations.Length) " w90 h28 Default", "확인").OnEvent("Click"
 		, (*) => (
 			IncSettingsGui["IncorrectSettingsCheckbox"].Value
-				? (MsgBox("You ticked the 'Do not show again' checkbox, which means you won't get any warning messages about incorrect Roblox settings anymore. Are you sure that you want to do this?", "Are you sure?", 0x1034) = "Yes"
+				? (MsgBox("'다시 표시하지 않기'를 체크하면 앞으로 잘못된 로블록스 설정에 대한 경고를 더 이상 받지 않습니다. 정말 그렇게 하시겠습니까?", "확실합니까?", 0x1034) = "Yes"
 					? (IniWrite((IgnoreIncorrectRobloxSettings := 1), "settings\nm_config.ini", "Settings", "IgnoreIncorrectRobloxSettings"), IncSettingsGui.Destroy())
 					: "")
 				: (IncSettingsGui.Destroy(), IgnoreIncorrectRobloxSettings := 1) ; disable for this session
@@ -2421,39 +2421,39 @@ nm_AutoUpdateGUI(*)
 			UpdateGui.Destroy(), UpdateGui := ""
 	}
 	GuiClose()
-	UpdateGui := Gui("+AlwaysOnTop -MinimizeBox +Owner" MainGui.Hwnd, "Natro Macro Update")
+	UpdateGui := Gui("+AlwaysOnTop -MinimizeBox +Owner" MainGui.Hwnd, "Natro Macro 업데이트")
 	UpdateGui.OnEvent("Close", GuiClose), UpdateGui.OnEvent("Escape", GuiClose)
 	UpdateGui.SetFont("s9 cDefault Norm", "Tahoma")
-	UpdateText := UpdateGui.Add("Text", "x20 w260 +Center +BackgroundTrans", "A newer version of Natro Macro was found!`nDo you want to update now?")
+	UpdateText := UpdateGui.Add("Text", "x20 w260 +Center +BackgroundTrans", "새 버전의 Natro Macro가 있습니다!`n지금 업데이트하시겠습니까?")
 
 	posW := TextExtent("Natro Macro v" VersionID " ⮕ v" LatestVer, UpdateText)
 	UpdateGui.Add("Text", "x" 149-posW//2 " y40 +BackgroundTrans", "Natro Macro v" VersionID " ⮕ ")
 	UpdateGui.Add("Text", "x+0 yp +c379e37 +BackgroundTrans", "v" LatestVer)
 
-	posW := TextExtent((size := Round(latest_release["assets"][1]["size"]/1048576, 2)) " MB // Downloads: " (downloads := latest_release["assets"][1]["download_count"]), UpdateText)
-	UpdateGui.Add("Text", "x" 150-posW//2 " y54 +BackgroundTrans", size " MB // Downloads: " downloads)
+	posW := TextExtent((size := Round(latest_release["assets"][1]["size"]/1048576, 2)) " MB // 다운로드: " (downloads := latest_release["assets"][1]["download_count"]), UpdateText)
+	UpdateGui.Add("Text", "x" 150-posW//2 " y54 +BackgroundTrans", size " MB // 다운로드: " downloads)
 
 	hBM := Gdip_CreateHBITMAPFromBitmap(bitmaps["githubgui"]), UpdateGui.Add("Picture", "x76 y+1 w16 h16 +BackgroundTrans", "HBITMAP:*" hBM).OnEvent("Click", GitHubRepoLink), DllCall("DeleteObject", "ptr", hBM)
-	UpdateGui.Add("Text", "x+4 yp+1 c0046ee +BackgroundTrans", "Patch Notes && Updates").OnEvent("Click", GitHubReleaseLink)
+	UpdateGui.Add("Text", "x+4 yp+1 c0046ee +BackgroundTrans", "패치 노트 && 업데이트").OnEvent("Click", GitHubReleaseLink)
 
 	UpdateGui.SetFont("s8 w700")
 	local MajorUpdate := (StrSplit(VersionID, ".")[1] < StrSplit(LatestVer, ".")[1])
-	UpdateGui.Add("GroupBox", "x50 y+4 w200 h" (MajorUpdate ? 74 : 50), "Options")
+	UpdateGui.Add("GroupBox", "x50 y+4 w200 h" (MajorUpdate ? 74 : 50), "옵션")
 	UpdateGui.SetFont("Norm")
-	UpdateGui.Add("CheckBox", "xp+8 yp+16 Checked vCopySettings", "Copy Settings")
-	UpdateGui.Add("CheckBox", "xp+92 yp vCopyPatterns Checked" (!MajorUpdate) " Disabled" MajorUpdate, "Copy Patterns")
-	UpdateGui.Add("CheckBox", "xp-92 yp+16 vCopyPaths Checked" (!MajorUpdate) " Disabled" MajorUpdate, "Copy Paths")
-	UpdateGui.Add("CheckBox", "xp+92 yp vDeleteOld", "Delete v" VersionID)
+	UpdateGui.Add("CheckBox", "xp+8 yp+16 Checked vCopySettings", "설정 복사")
+	UpdateGui.Add("CheckBox", "xp+92 yp vCopyPatterns Checked" (!MajorUpdate) " Disabled" MajorUpdate, "패턴 복사")
+	UpdateGui.Add("CheckBox", "xp-92 yp+16 vCopyPaths Checked" (!MajorUpdate) " Disabled" MajorUpdate, "경로 복사")
+	UpdateGui.Add("CheckBox", "xp+92 yp vDeleteOld", "삭제: v" VersionID)
 	if MajorUpdate
-		UpdateGui.Add("Button", "x60 y+5 w180 h18", "Why are some options disabled?").OnEvent("Click", nm_MajorUpdateHelp)
+		UpdateGui.Add("Button", "x60 y+5 w180 h18", "일부 옵션이 비활성화된 이유는?").OnEvent("Click", nm_MajorUpdateHelp)
 
 	UpdateGui.SetFont("s9")
-	UpdateGui.Add("Button", "x8 y+12 w92 h26", "Never").OnEvent("Click", nm_NeverButton)
-	UpdateGui.Add("Button", "xp+96 yp wp hp vDismissButton", "Dismiss (120)").OnEvent("Click", nm_DismissButton)
+	UpdateGui.Add("Button", "x8 y+12 w92 h26", "다시 묻지 않기").OnEvent("Click", nm_NeverButton)
+	UpdateGui.Add("Button", "xp+96 yp wp hp vDismissButton", "닫기 (120)").OnEvent("Click", nm_DismissButton)
 	SetTimer nm_DismissLabel, -1000
 
 	UpdateGui.SetFont("Bold")
-	(GuiCtrl := UpdateGui.Add("Button", "xp+96 yp wp hp", "Update")).OnEvent("Click", nm_UpdateButton)
+	(GuiCtrl := UpdateGui.Add("Button", "xp+96 yp wp hp", "업데이트")).OnEvent("Click", nm_UpdateButton)
 	UpdateGui.Show("w290 h168")
 	GuiCtrl.Focus()
 	WinWaitClose "ahk_id " UpdateGui.Hwnd, , 125
@@ -2471,7 +2471,7 @@ nm_DismissLabel()
 			countdown := unset
 			UpdateGui.Destroy()
 		} else {
-			UpdateGui["DismissButton"].Text := "Dismiss (" countdown ")"
+			UpdateGui["DismissButton"].Text := "닫기 (" countdown ")"
 			SetTimer nm_DismissLabel, -1000
 		}
 	}
@@ -2488,9 +2488,9 @@ nm_NeverButton(*)
 	global UpdateGui
 	if (MsgBox(
 	(
-	"Are you sure you want to disable prompts for v" LatestVer "?
-	You can still update manually, or by clicking the red symbol in the bottom right corner of the GUI."
-	), "Disable Automatic Update", 0x1044 " Owner" UpdateGui.Hwnd) = "Yes")
+	"v" LatestVer " 버전의 업데이트 알림을 끄시겠습니까?
+	알림을 꺼도 직접 업데이트하거나 GUI 오른쪽 아래의 빨간 아이콘을 눌러 업데이트할 수 있습니다."
+	), "자동 업데이트 끄기", 0x1044 " Owner" UpdateGui.Hwnd) = "Yes")
 	{
 		IniWrite (IgnoreUpdateVersion := LatestVer), "settings\nm_config.ini", "Settings", "IgnoreUpdateVersion"
 		UpdateGui.Destroy(), UpdateGui := ""
@@ -2537,7 +2537,7 @@ nm_UpdateButton(*)
 		}
 		catch
 		{
-			MsgBox "Unable to fetch changed paths from GitHub!`nIf you still want to update, disable 'Copy Paths' (and copy them manually) or try again later.", "Error", 0x1010 " T30"
+			MsgBox "GitHub에서 변경된 경로 목록을 가져올 수 없습니다!`n그래도 업데이트하려면 '경로 복사'를 끄고(경로는 직접 복사) 진행하거나 나중에 다시 시도하세요.", "오류", 0x1010 " T30"
 			return
 		}
 	}
@@ -2547,10 +2547,10 @@ nm_UpdateButton(*)
 }
 nm_MajorUpdateHelp(*)
 {
-	MsgBox "v" VersionID " to v" LatestVer " is a major version update.`n`n"
-	. "This means that backward compatibility of Paths and Patterns cannot be guaranteed, so they cannot be automatically copied.`n"
-	. "However, in Natro Macro, your Settings are guaranteed to be transferable to any new version, so that option remains enabled.`n`n"
-	. "For more information, you can review the convention at https://semver.org/", "Major Update", 0x1040
+	MsgBox "v" VersionID " → v" LatestVer " 업데이트는 메이저 버전 업데이트입니다.`n`n"
+	. "따라서 경로(Paths)와 패턴(Patterns)의 하위 호환성을 보장할 수 없어 자동으로 복사할 수 없습니다.`n"
+	. "하지만 Natro Macro의 설정(Settings)은 어떤 새 버전으로도 옮길 수 있도록 보장되므로 해당 옵션은 계속 켜져 있습니다.`n`n"
+	. "자세한 내용은 https://semver.org/ 의 규칙을 참고하세요", "메이저 업데이트", 0x1040
 }
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -2564,8 +2564,8 @@ SetLoadingProgress(percent) => MainGui.Title := "Natro Macro (Loading " Round(pe
 MainGui.OnEvent("Close", (*) => ExitApp())
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
 MainGui.SetFont("w700")
-MainGui.Add("Text", "x5 y241 w80 -Wrap +BackgroundTrans", "Current Field:")
-MainGui.Add("Text", "x177 y241 w30 +BackgroundTrans", "Status:")
+MainGui.Add("Text", "x5 y241 w80 -Wrap +BackgroundTrans", "현재 필드:")
+MainGui.Add("Text", "x177 y241 w30 +BackgroundTrans", "상태:")
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
 MainGui.Add("Button", "x82 y240 w10 h15 vcurrentFieldUp Disabled", "<").OnEvent("Click", nm_currentFieldUp)
 MainGui.Add("Button", "x165 y240 w10 h15 vcurrentFieldDown Disabled", ">").OnEvent("Click", nm_currentFieldDown)
@@ -2586,15 +2586,15 @@ Gdip_DisposeImage(pBM), DllCall("DeleteObject", "Ptr", hBM)
 
 ; control buttons
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
-MainGui.Add("Button", "x5 y260 w65 h20 -Wrap Disabled vStartButton", " Start (" StartHotkey ")").OnEvent("Click", nm_StartButton)
-MainGui.Add("Button", "x75 y260 w65 h20 -Wrap Disabled vPauseButton", " Pause (" PauseHotkey ")").OnEvent("Click", nm_PauseButton)
-MainGui.Add("Button", "x145 y260 w65 h20 -Wrap Disabled vStopButton", " Stop (" StopHotkey ")").OnEvent("Click", nm_StopButton)
+MainGui.Add("Button", "x5 y260 w65 h20 -Wrap Disabled vStartButton", " 시작 (" StartHotkey ")").OnEvent("Click", nm_StartButton)
+MainGui.Add("Button", "x75 y260 w65 h20 -Wrap Disabled vPauseButton", " 일시정지 (" PauseHotkey ")").OnEvent("Click", nm_PauseButton)
+MainGui.Add("Button", "x145 y260 w65 h20 -Wrap Disabled vStopButton", " 정지 (" StopHotkey ")").OnEvent("Click", nm_StopButton)
 for k,v in ["PMondoGuid","PMondoGuidComplete","PFieldBoosted","PFieldGuidExtend","PFieldGuidExtendMins","PFieldBoostExtend","PPopStarExtend"]
 	%v%:=0
 #include "*i %A_ScriptDir%\..\settings\personal.ahk"
 
 ; add tabs
-TabArr := ["Gather","Collect/Kill","Boost","Quests","Planters","Status","Settings","Misc","Credits"], (BuffDetectReset = 1) && TabArr.Push("Advanced")
+TabArr := ["채집","수집/처치","부스트","퀘스트","화분","상태","설정","기타","제작진"], (BuffDetectReset = 1) && TabArr.Push("고급")
 (TabCtrl := MainGui.Add("Tab", "x0 y-1 w500 h240 -Wrap", TabArr)).OnEvent("Change", (*) => TabCtrl.Focus())
 SendMessage 0x1331, 0, 20, , TabCtrl ; set minimum tab width
 ; check for update
@@ -2606,23 +2606,23 @@ if (TimersOpen = 1)
 
 ; GATHER TAB
 ; ------------------------
-TabCtrl.UseTab("Gather") ; not needed since TabCtrl creation defaults to using first tab, but specified for readability
+TabCtrl.UseTab("채집") ; not needed since TabCtrl creation defaults to using first tab, but specified for readability
 MainGui.SetFont("w700 Underline")
-MainGui.Add("Text", "x0 y25 w126 +center +BackgroundTrans", "Gathering")
-MainGui.Add("Text", "x126 y25 w205 +center +BackgroundTrans", "Pattern")
-MainGui.Add("Text", "x331 y25 w83 +center +BackgroundTrans", "Until")
-MainGui.Add("Text", "x414 y25 w86 +center +BackgroundTrans", "Sprinkler")
+MainGui.Add("Text", "x0 y25 w126 +center +BackgroundTrans", "채집")
+MainGui.Add("Text", "x126 y25 w205 +center +BackgroundTrans", "패턴")
+MainGui.Add("Text", "x331 y25 w83 +center +BackgroundTrans", "종료 조건")
+MainGui.Add("Text", "x414 y25 w86 +center +BackgroundTrans", "스프링클러")
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
-MainGui.Add("Text", "x2 y39 w124 +center +BackgroundTrans", "Field Rotation")
+MainGui.Add("Text", "x2 y39 w124 +center +BackgroundTrans", "필드 순환")
 MainGui.Add("Text", "x126 y25 w1 h206 0x7") ; 0x7 = SS_BLACKFRAME - faster drawing of lines since no text rendered
-MainGui.Add("Text", "x130 y39 w112 +center +BackgroundTrans", "Pattern Shape")
-MainGui.Add("Text", "x253 y39 w100 +BackgroundTrans", "Length")
-MainGui.Add("Text", "x295 y39 w100 +BackgroundTrans", "Width")
+MainGui.Add("Text", "x130 y39 w112 +center +BackgroundTrans", "패턴 모양")
+MainGui.Add("Text", "x253 y39 w100 +BackgroundTrans", "길이")
+MainGui.Add("Text", "x295 y39 w100 +BackgroundTrans", "너비")
 MainGui.Add("Text", "x331 y25 w1 h206 0x7")
-MainGui.Add("Text", "x342 y39 w100 +BackgroundTrans", "Mins")
-MainGui.Add("Text", "x376 y39 w100 +BackgroundTrans", "Pack%")
+MainGui.Add("Text", "x342 y39 w100 +BackgroundTrans", "분")
+MainGui.Add("Text", "x376 y39 w100 +BackgroundTrans", "가방%")
 MainGui.Add("Text", "x412 y25 w1 h206 0x7")
-MainGui.Add("Text", "x423 y39 w100 +BackgroundTrans", "Start Location")
+MainGui.Add("Text", "x423 y39 w100 +BackgroundTrans", "시작 위치")
 MainGui.Add("Text", "x5 y53 w492 h2 0x7")
 MainGui.Add("Text", "xp y115 wp h1 0x7")
 MainGui.Add("Text", "xp yp+60 wp h1 0x7")
@@ -2646,20 +2646,20 @@ MainGui.Add("Picture", "xp yp+60 wp hp Disabled vSaveFieldDefault2", "HBITMAP:*"
 MainGui.Add("Picture", "xp yp+60 wp hp Disabled vSaveFieldDefault3", "HBITMAP:*" hBM).OnEvent("Click", nm_SaveFieldDefault)
 DllCall("DeleteObject", "ptr", hBM)
 
-(GuiCtrl := MainGui.Add("CheckBox", "x65 y83 w50 +Center Disabled vFieldDriftCheck1 Checked" FieldDriftCheck1, "Drift`nComp")).Section := "Gather", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+60 wp +Center Disabled vFieldDriftCheck2 Checked" FieldDriftCheck2, "Drift`nComp")).Section := "Gather", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+60 wp +Center Disabled vFieldDriftCheck3 Checked" FieldDriftCheck3, "Drift`nComp")).Section := "Gather", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "x65 y83 w50 +Center Disabled vFieldDriftCheck1 Checked" FieldDriftCheck1, "드리프트`n보정")).Section := "Gather", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+60 wp +Center Disabled vFieldDriftCheck2 Checked" FieldDriftCheck2, "드리프트`n보정")).Section := "Gather", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+60 wp +Center Disabled vFieldDriftCheck3 Checked" FieldDriftCheck3, "드리프트`n보정")).Section := "Gather", GuiCtrl.OnEvent("Click", nm_saveConfig)
 
 MainGui.Add("Button", "x115 y89 w9 h14 Disabled vFDCHelp1", "?").OnEvent("Click", nm_FDCHelp)
 MainGui.Add("Button", "xp yp+60 w9 h14 Disabled vFDCHelp2", "?").OnEvent("Click", nm_FDCHelp)
 MainGui.Add("Button", "xp yp+60 w9 h14 Disabled vFDCHelp3", "?").OnEvent("Click", nm_FDCHelp)
 
-MainGui.Add("Button", "x22 y82 h14 w40 Disabled vCopyGather1", "Copy").OnEvent("Click", nm_CopyGatherSettings)
-MainGui.Add("Button", "xp yp+15 hp wp Disabled vPasteGather1", "Paste").OnEvent("Click", nm_PasteGatherSettings)
-MainGui.Add("Button", "xp yp+45 hp wp Disabled vCopyGather2", "Copy").OnEvent("Click", nm_CopyGatherSettings)
-MainGui.Add("Button", "xp yp+15 hp wp Disabled vPasteGather2", "Paste").OnEvent("Click", nm_PasteGatherSettings)
-MainGui.Add("Button", "xp yp+45 hp wp Disabled vCopyGather3", "Copy").OnEvent("Click", nm_CopyGatherSettings)
-MainGui.Add("Button", "xp yp+15 hp wp Disabled vPasteGather3", "Paste").OnEvent("Click", nm_PasteGatherSettings)
+MainGui.Add("Button", "x22 y82 h14 w40 Disabled vCopyGather1", "복사").OnEvent("Click", nm_CopyGatherSettings)
+MainGui.Add("Button", "xp yp+15 hp wp Disabled vPasteGather1", "붙이기").OnEvent("Click", nm_PasteGatherSettings)
+MainGui.Add("Button", "xp yp+45 hp wp Disabled vCopyGather2", "복사").OnEvent("Click", nm_CopyGatherSettings)
+MainGui.Add("Button", "xp yp+15 hp wp Disabled vPasteGather2", "붙이기").OnEvent("Click", nm_PasteGatherSettings)
+MainGui.Add("Button", "xp yp+45 hp wp Disabled vCopyGather3", "복사").OnEvent("Click", nm_CopyGatherSettings)
+MainGui.Add("Button", "xp yp+15 hp wp Disabled vPasteGather3", "붙이기").OnEvent("Click", nm_PasteGatherSettings)
 
 (GuiCtrl := MainGui.Add("DropDownList", "x129 y57 w112 Disabled vFieldPattern1", patternlist)).Text := FieldPattern1
 GuiCtrl.Section := "Gather", GuiCtrl.OnEvent("Change", nm_saveConfig), SetLoadingProgress(12)
@@ -2683,13 +2683,13 @@ MainGui.Add("Text", "xp yp+60 wp h16 0x201 +Center")
 MainGui.Add("Text", "xp yp+60 wp h16 0x201 +Center")
 (GuiCtrl := MainGui.Add("UpDown", "Range1-9 Disabled vFieldPatternReps3", FieldPatternReps3)).Section := "Gather", GuiCtrl.OnEvent("Change", nm_saveConfig)
 
-(GuiCtrl := MainGui.Add("CheckBox", "x129 y82 Disabled vFieldPatternShift1 Checked" FieldPatternShift1, "Gather w/Shift-Lock")).Section := "Gather", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+60 Disabled vFieldPatternShift2 Checked" FieldPatternShift2, "Gather w/Shift-Lock")).Section := "Gather", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+60 Disabled vFieldPatternShift3 Checked" FieldPatternShift3, "Gather w/Shift-Lock")).Section := "Gather", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "x129 y82 Disabled vFieldPatternShift1 Checked" FieldPatternShift1, "시프트 락으로 채집")).Section := "Gather", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+60 Disabled vFieldPatternShift2 Checked" FieldPatternShift2, "시프트 락으로 채집")).Section := "Gather", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+60 Disabled vFieldPatternShift3 Checked" FieldPatternShift3, "시프트 락으로 채집")).Section := "Gather", GuiCtrl.OnEvent("Click", nm_saveConfig)
 
-MainGui.Add("Text", "x132 y97", "Invert:")
-MainGui.Add("Text", "xp yp+60", "Invert:")
-MainGui.Add("Text", "xp yp+60", "Invert:")
+MainGui.Add("Text", "x132 y97", "반전:")
+MainGui.Add("Text", "xp yp+60", "반전:")
+MainGui.Add("Text", "xp yp+60", "반전:")
 (GuiCtrl := MainGui.Add("CheckBox", "x171 y97 Disabled vFieldPatternInvertFB1 Checked" FieldPatternInvertFB1, "F/B")).Section := "Gather", GuiCtrl.OnEvent("Click", nm_saveConfig)
 (GuiCtrl := MainGui.Add("CheckBox", "xp yp+60 Disabled vFieldPatternInvertFB2 Checked" FieldPatternInvertFB2, "F/B")).Section := "Gather", GuiCtrl.OnEvent("Click", nm_saveConfig)
 (GuiCtrl := MainGui.Add("CheckBox", "xp yp+60 Disabled vFieldPatternInvertFB3 Checked" FieldPatternInvertFB3, "F/B")).Section := "Gather", GuiCtrl.OnEvent("Click", nm_saveConfig)
@@ -2698,9 +2698,9 @@ MainGui.Add("Text", "xp yp+60", "Invert:")
 (GuiCtrl := MainGui.Add("CheckBox", "xp yp+60 Disabled vFieldPatternInvertLR3 Checked" FieldPatternInvertLR3, "L/R")).Section := "Gather", GuiCtrl.OnEvent("Click", nm_saveConfig)
 SetLoadingProgress(22)
 
-MainGui.Add("Text", "x251 y79 +BackgroundTrans +Center", "Rotate Camera:")
-MainGui.Add("Text", "xp yp+60 +BackgroundTrans +Center", "Rotate Camera:")
-MainGui.Add("Text", "xp yp+60 +BackgroundTrans +Center", "Rotate Camera:")
+MainGui.Add("Text", "x251 y79 +BackgroundTrans +Center", "카메라 회전:")
+MainGui.Add("Text", "xp yp+60 +BackgroundTrans +Center", "카메라 회전:")
+MainGui.Add("Text", "xp yp+60 +BackgroundTrans +Center", "카메라 회전:")
 MainGui.Add("Text", "x258 y96 w31 +Center +BackgroundTrans vFieldRotateDirection1", FieldRotateDirection1)
 MainGui.Add("Button", "xp-12 yp-1 w12 h16 Disabled vFRD1Left", "<").OnEvent("Click", nm_FieldRotateDirection)
 MainGui.Add("Button", "xp+42 yp w12 h16 Disabled vFRD1Right", ">").OnEvent("Click", nm_FieldRotateDirection)
@@ -2730,9 +2730,9 @@ MainGui.Add("Text", "x375 yp+60 h16 w16 0x201 +Center +BackgroundTrans vFieldUnt
 MainGui.Add("UpDown", "xp+18 yp h16 -16 Range1-20 Disabled vFieldUntilPack3UpDown", FieldUntilPack3//5).OnEvent("Change", nm_FieldUntilPack)
 SetLoadingProgress(24)
 
-MainGui.Add("Text", "x327 y79 w93 +BackgroundTrans +Center", "To Hive By:")
-MainGui.Add("Text", "xp yp+60 wp +BackgroundTrans +Center", "To Hive By:")
-MainGui.Add("Text", "xp yp+60 wp +BackgroundTrans +Center", "To Hive By:")
+MainGui.Add("Text", "x327 y79 w93 +BackgroundTrans +Center", "벌집 복귀:")
+MainGui.Add("Text", "xp yp+60 wp +BackgroundTrans +Center", "벌집 복귀:")
+MainGui.Add("Text", "xp yp+60 wp +BackgroundTrans +Center", "벌집 복귀:")
 MainGui.Add("Text", "x356 y96 w33 +Center +BackgroundTrans vFieldReturnType1", FieldReturnType1)
 MainGui.Add("Button", "xp-16 yp-1 w12 h16 Disabled vFRT1Left", "<").OnEvent("Click", nm_FieldReturnType)
 MainGui.Add("Button", "xp+52 yp w12 h16 Disabled vFRT1Right", ">").OnEvent("Click", nm_FieldReturnType)
@@ -2753,9 +2753,9 @@ MainGui.Add("Text", "x427 yp+61 w60 +Center +BackgroundTrans vFieldSprinklerLoc3
 MainGui.Add("Button", "xp-12 yp-1 w12 h16 Disabled vFSL3Left", "<").OnEvent("Click", nm_FieldSprinklerLoc)
 MainGui.Add("Button", "xp+71 yp w12 h16 Disabled vFSL3Right", ">").OnEvent("Click", nm_FieldSprinklerLoc)
 
-MainGui.Add("Text", "x415 y79 w86 +BackgroundTrans +Center", "Distance:")
-MainGui.Add("Text", "xp yp+60 wp +BackgroundTrans +Center", "Distance:")
-MainGui.Add("Text", "xp yp+60 wp +BackgroundTrans +Center", "Distance:")
+MainGui.Add("Text", "x415 y79 w86 +BackgroundTrans +Center", "거리:")
+MainGui.Add("Text", "xp yp+60 wp +BackgroundTrans +Center", "거리:")
+MainGui.Add("Text", "xp yp+60 wp +BackgroundTrans +Center", "거리:")
 MainGui.Add("Text", "x440 y95 w32 h16 0x201 +Center")
 (GuiCtrl := MainGui.Add("UpDown", "Range1-10 Disabled vFieldSprinklerDist1", FieldSprinklerDist1)).Section := "Gather", GuiCtrl.OnEvent("Change", nm_saveConfig)
 MainGui.Add("Text", "xp yp+60 wp h16 0x201 +Center")
@@ -2766,17 +2766,17 @@ SetLoadingProgress(26)
 
 ; CREDITS TAB
 ; ------------------------
-TabCtrl.UseTab("Credits")
+TabCtrl.UseTab("제작진")
 MainGui.Add("Picture", "+BackgroundTrans vContributorsDevImage x5 y24 AltSubmit")
 MainGui.Add("Picture", "+BackgroundTrans vContributorsImage x253 y24 AltSubmit")
 
 MainGui.SetFont("w700")
-MainGui.Add("Text", "x15 y28 w225 +wrap +backgroundtrans cWhite", "Development")
-MainGui.Add("Text", "x261 y28 w225 +wrap +backgroundtrans cWhite", "Supporters")
+MainGui.Add("Text", "x15 y28 w225 +wrap +backgroundtrans cWhite", "개발")
+MainGui.Add("Text", "x261 y28 w225 +wrap +backgroundtrans cWhite", "후원자")
 
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
-MainGui.Add("Text", "x18 y43 w225 +wrap +backgroundtrans cWhite", "Special Thanks to the developers and testers!`nClick the names to view their Discord profiles!")
-MainGui.Add("Text", "x264 y43 w180 +wrap +backgroundtrans cWhite", "Thank you for your donations and contributions to this project!")
+MainGui.Add("Text", "x18 y43 w225 +wrap +backgroundtrans cWhite", "개발자와 테스터 여러분께 특별히 감사드립니다!`n이름을 누르면 디스코드 프로필을 볼 수 있습니다!")
+MainGui.Add("Text", "x264 y43 w180 +wrap +backgroundtrans cWhite", "이 프로젝트에 후원과 기여를 해 주셔서 감사합니다!")
 
 MainGui.Add("Button", "x440 y46 w18 h18 vContributorsLeft Disabled", "<").OnEvent("Click", nm_ContributorsPageButton)
 MainGui.Add("Button", "x464 y46 w18 h18 vContributorsRight Disabled", ">").OnEvent("Click", nm_ContributorsPageButton)
@@ -2787,129 +2787,129 @@ SetLoadingProgress(27)
 
 ; MISC TAB
 ; ------------------------
-TabCtrl.UseTab("Misc")
+TabCtrl.UseTab("기타")
 MainGui.SetFont("w700")
-MainGui.Add("GroupBox", "x5 y24 w160 h144", "Hive Tools")
-MainGui.Add("GroupBox", "x5 y168 w160 h62", "Other Tools")
-MainGui.Add("GroupBox", "x170 y24 w160 h62", "Calculators")
-MainGui.Add("GroupBox", "x170 y106 w160 h62", "Roblox FPS Editor")
-MainGui.Add("GroupBox", "x170 y168 w160 h62 vAutoClickerButton", "AutoClicker (" AutoClickerHotkey ")")
-MainGui.Add("GroupBox", "x335 y24 w160 h84", "Macro Tools")
-MainGui.Add("GroupBox", "x335 y108 w160 h60", "Discord Tools")
-MainGui.Add("GroupBox", "x335 y168 w160 h62", "Bugs and Suggestions")
+MainGui.Add("GroupBox", "x5 y24 w160 h144", "벌집 도구")
+MainGui.Add("GroupBox", "x5 y168 w160 h62", "기타 도구")
+MainGui.Add("GroupBox", "x170 y24 w160 h62", "계산기")
+MainGui.Add("GroupBox", "x170 y106 w160 h62", "로블록스 FPS 편집기")
+MainGui.Add("GroupBox", "x170 y168 w160 h62 vAutoClickerButton", "오토클리커 (" AutoClickerHotkey ")")
+MainGui.Add("GroupBox", "x335 y24 w160 h84", "매크로 도구")
+MainGui.Add("GroupBox", "x335 y108 w160 h60", "디스코드 도구")
+MainGui.Add("GroupBox", "x335 y168 w160 h62", "버그 및 제안")
 MainGui.SetFont("s9 cDefault Norm", "Tahoma")
 ;hive tools
-MainGui.Add("Button", "x10 y40 w150 h40 vBasicEggHatcherButton Disabled", "Gifted Basic Bee`nAuto-Hatcher").OnEvent("Click", nm_BasicEggHatcher)
-MainGui.Add("Button", "x10 y82 w150 h40 vBitterberryFeederButton Disabled", "Bitterberry`nAuto-Feeder").OnEvent("Click", nm_BitterberryFeeder)
-MainGui.Add("Button", "x10 y124 w150 h40 vAutoMutatorButton Disabled", "Auto-Jelly").OnEvent("Click", blc_mutations)
+MainGui.Add("Button", "x10 y40 w150 h40 vBasicEggHatcherButton Disabled", "기프티드 기본 벌`n자동 부화").OnEvent("Click", nm_BasicEggHatcher)
+MainGui.Add("Button", "x10 y82 w150 h40 vBitterberryFeederButton Disabled", "쓴베리`n자동 먹이기").OnEvent("Click", nm_BitterberryFeeder)
+MainGui.Add("Button", "x10 y124 w150 h40 vAutoMutatorButton Disabled", "자동 젤리").OnEvent("Click", blc_mutations)
 ;other tools
-MainGui.Add("Button", "x10 y184 w150 h42 vGenerateBeeListButton Disabled", "Export Hive Bee List`n(for Hive Builder)").OnEvent("Click", nm_GenerateBeeList)
+MainGui.Add("Button", "x10 y184 w150 h42 vGenerateBeeListButton Disabled", "벌집 벌 목록 내보내기`n(Hive Builder용)").OnEvent("Click", nm_GenerateBeeList)
 ;calculators
-MainGui.Add("Button", "x175 y40 w150 h40 vBSSCalculatorsButton Disabled", "BSS Calculators`n(Google Sheets)").OnEvent("Click", nm_BSSCalculators)
+MainGui.Add("Button", "x175 y40 w150 h40 vBSSCalculatorsButton Disabled", "BSS 계산기`n(구글 시트)").OnEvent("Click", nm_BSSCalculators)
 ;fps editor
-MainGui.Add("Button", "x175 y122 w150 h40 vRobloxFPSButton Disabled", "Edit FPS").OnEvent("Click", robloxFPSGui)
+MainGui.Add("Button", "x175 y122 w150 h40 vRobloxFPSButton Disabled", "FPS 편집").OnEvent("Click", robloxFPSGui)
 ;autoclicker
-MainGui.Add("Button", "x175 y184 w150 h42 vAutoClickerGUI Disabled", "AutoClicker`nSettings").OnEvent("Click", nm_AutoClickerButton)
+MainGui.Add("Button", "x175 y184 w150 h42 vAutoClickerGUI Disabled", "오토클리커`n설정").OnEvent("Click", nm_AutoClickerButton)
 ;macro tools
-MainGui.Add("Button", "x340 y40 w150 h20 vHotkeyGUI Disabled", "Change Hotkeys").OnEvent("Click", nm_HotkeyGUI)
-MainGui.Add("Button", "x340 y62 w150 h20 vDebugLogGUI Disabled", "Debug Options").OnEvent("Click", nm_DebugLogGUI)
-MainGui.Add("Button", "x340 y84 w150 h20 vAutoStartManagerGUI Disabled", "Auto-Start Manager").OnEvent("Click", nm_AutoStartManager)
+MainGui.Add("Button", "x340 y40 w150 h20 vHotkeyGUI Disabled", "단축키 변경").OnEvent("Click", nm_HotkeyGUI)
+MainGui.Add("Button", "x340 y62 w150 h20 vDebugLogGUI Disabled", "디버그 옵션").OnEvent("Click", nm_DebugLogGUI)
+MainGui.Add("Button", "x340 y84 w150 h20 vAutoStartManagerGUI Disabled", "자동 시작 관리자").OnEvent("Click", nm_AutoStartManager)
 ;discord tools
-MainGui.Add("Button", "x340 y124 w150 h40 vNightAnnouncementGUI Disabled", "Night Detection`nAnnouncement").OnEvent("Click", nm_NightAnnouncementGUI)
+MainGui.Add("Button", "x340 y124 w150 h40 vNightAnnouncementGUI Disabled", "밤 감지`n알림").OnEvent("Click", nm_NightAnnouncementGUI)
 ;reporting
-MainGui.Add("Button", "x340 y184 w150 h20 vReportBugButton Disabled", "Report Bugs").OnEvent("Click", nm_ReportBugButton)
-MainGui.Add("Button", "x340 y206 w150 h20 vMakeSuggestionButton Disabled", "Make Suggestions").OnEvent("Click", nm_MakeSuggestionButton)
+MainGui.Add("Button", "x340 y184 w150 h20 vReportBugButton Disabled", "버그 신고").OnEvent("Click", nm_ReportBugButton)
+MainGui.Add("Button", "x340 y206 w150 h20 vMakeSuggestionButton Disabled", "제안하기").OnEvent("Click", nm_MakeSuggestionButton)
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
 
 ; STATUS TAB
 ; ------------------------
-TabCtrl.UseTab("Status")
+TabCtrl.UseTab("상태")
 MainGui.SetFont("w700")
-MainGui.Add("GroupBox", "x5 y23 w240 h210", "Status Log")
-MainGui.Add("GroupBox", "x250 y23 w245 h160", "Stats")
-MainGui.Add("GroupBox", "x250 y185 w245 h48", "Discord Integration")
+MainGui.Add("GroupBox", "x5 y23 w240 h210", "상태 기록")
+MainGui.Add("GroupBox", "x250 y23 w245 h160", "통계")
+MainGui.Add("GroupBox", "x250 y185 w245 h48", "디스코드 연동")
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
 
-MainGui.Add("CheckBox", "x85 y23 Disabled vStatusLogReverse Checked" StatusLogReverse, "Reverse Order").OnEvent("Click", nm_StatusLogReverseCheck)
+MainGui.Add("CheckBox", "x85 y23 Disabled vStatusLogReverse Checked" StatusLogReverse, "역순 보기").OnEvent("Click", nm_StatusLogReverseCheck)
 MainGui.Add("Text", "x10 y37 w230 r15 +BackgroundTrans -Wrap vstatuslog")
 
 MainGui.SetFont("w700")
-MainGui.Add("Text", "x255 y40", "Total")
-MainGui.Add("Text", "x375 y40", "Session")
+MainGui.Add("Text", "x255 y40", "전체")
+MainGui.Add("Text", "x375 y40", "세션")
 
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
 MainGui.Add("Text", "x255 y55 w119 h120 -Wrap vTotalStats")
 MainGui.Add("Text", "x375 y55 w119 h120 -Wrap vSessionStats")
-MainGui.Add("Button", "x290 y39 w50 h15 vResetTotalStats Disabled", "Reset").OnEvent("Click", nm_ResetTotalStats)
-MainGui.Add("Button", "x265 y202 w215 h24 vWebhookGUI Disabled", "Change Discord Settings").OnEvent("Click", nm_WebhookGUI)
+MainGui.Add("Button", "x290 y39 w50 h15 vResetTotalStats Disabled", "초기화").OnEvent("Click", nm_ResetTotalStats)
+MainGui.Add("Button", "x265 y202 w215 h24 vWebhookGUI Disabled", "디스코드 설정 변경").OnEvent("Click", nm_WebhookGUI)
 nm_setStats()
 SetLoadingProgress(28)
 
 ; SETTINGS TAB
 ; ------------------------
-TabCtrl.UseTab("Settings")
+TabCtrl.UseTab("설정")
 MainGui.SetFont("w700")
-MainGui.Add("GroupBox", "x5 y25 w160 h65", "Gui")
-MainGui.Add("GroupBox", "x5 y95 w160 h65", "Hive")
-MainGui.Add("GroupBox", "x5 y165 w160 h70", "Reset")
-MainGui.Add("GroupBox", "x170 y25 w160 h35", "Input")
-MainGui.Add("GroupBox", "x170 y65 w160 h170", "Reconnect")
-MainGui.Add("GroupBox", "x335 y25 w160 h165", "Character")
-MainGui.Add("GroupBox", "x335 y190 w160 h45", "Updates")
+MainGui.Add("GroupBox", "x5 y25 w160 h65", "GUI")
+MainGui.Add("GroupBox", "x5 y95 w160 h65", "벌집")
+MainGui.Add("GroupBox", "x5 y165 w160 h70", "초기화")
+MainGui.Add("GroupBox", "x170 y25 w160 h35", "입력")
+MainGui.Add("GroupBox", "x170 y65 w160 h170", "재접속")
+MainGui.Add("GroupBox", "x335 y25 w160 h165", "캐릭터")
+MainGui.Add("GroupBox", "x335 y190 w160 h45", "업데이트")
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
 
 ;gui settings
-MainGui.Add("CheckBox", "x10 y73 Disabled vAlwaysOnTop Checked" AlwaysOnTop, "Always On Top").OnEvent("Click", nm_AlwaysOnTop)
-MainGui.Add("Text", "x10 y40 w70 +BackgroundTrans", "GUI Theme:")
+MainGui.Add("CheckBox", "x10 y73 Disabled vAlwaysOnTop Checked" AlwaysOnTop, "항상 위에 표시").OnEvent("Click", nm_AlwaysOnTop)
+MainGui.Add("Text", "x10 y40 w70 +BackgroundTrans", "GUI 테마:")
 StylesList := []
 Loop Files A_WorkingDir "\nm_image_assets\Styles\*.msstyles"
 	StylesList.Push(StrReplace(A_LoopFileName, ".msstyles"))
 (GuiCtrl := MainGui.Add("DropDownList", "x75 y34 w72 h100 vGuiTheme Disabled", StylesList)).Text := GuiTheme, GuiCtrl.OnEvent("Change", nm_guiThemeSelect)
-MainGui.Add("Text", "x10 y57 w100 +BackgroundTrans", "GUI Transparency:")
+MainGui.Add("Text", "x10 y57 w100 +BackgroundTrans", "GUI 투명도:")
 MainGui.Add("Text", "x104 y57 w20 +Center +BackgroundTrans vGuiTransparency", GuiTransparency)
 MainGui.Add("UpDown", "xp+22 yp-1 h16 -16 Range0-14 vGuiTransparencyUpDown Disabled", GuiTransparency//5).OnEvent("Change", nm_guiTransparencySet)
 SetLoadingProgress(29)
 
 ;hive settings
-MainGui.Add("Text", "x10 y110 w60 +BackgroundTrans", "Hive Slot:")
+MainGui.Add("Text", "x10 y110 w60 +BackgroundTrans", "벌집 칸:")
 MainGui.SetFont("s6")
 MainGui.Add("Text", "x61 y112 w60 +BackgroundTrans", "(6-5-4-3-2-1)")
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
 MainGui.Add("Text", "x110 y109 w34 h16 0x201 +Center")
 (GuiCtrl := MainGui.Add("UpDown", "Range1-6 vHiveSlot Disabled", HiveSlot)).Section := "Settings", GuiCtrl.OnEvent("Change", nm_saveConfig)
-MainGui.Add("Text", "x10 y125 w110 +BackgroundTrans", "My Hive Has:")
+MainGui.Add("Text", "x10 y125 w110 +BackgroundTrans", "보유 벌:")
 MainGui.Add("Edit", "x75 y124 w18 h16 Limit2 number vHiveBees Disabled", ValidateInt(&HiveBees, 50)).OnEvent("Change", nm_HiveBees)
-MainGui.Add("Text", "x98 y125 w110 +BackgroundTrans", "Bees")
+MainGui.Add("Text", "x98 y125 w110 +BackgroundTrans", "마리")
 MainGui.Add("Button", "x150 y124 w10 h15 vHiveBeesHelp Disabled", "?").OnEvent("Click", nm_HiveBeesHelp)
-MainGui.Add("Text", "x9 y142 w110 +BackgroundTrans", "Claim Method: ")
+MainGui.Add("Text", "x9 y142 w110 +BackgroundTrans", "벌집 선택:")
 MainGui.Add("Text", "x92 yp w48 vClaimMethod +Center +BackgroundTrans", ClaimMethod)
 MainGui.Add("Button", "x80 yp w12 h15 vCMLeft Disabled", "<").OnEvent("Click", nm_ClaimMethod)
 MainGui.Add("Button", "x139 yp w12 h15 vCMRight Disabled", ">").OnEvent("Click", nm_ClaimMethod)
 MainGui.Add("Button", "x150 yp w10 h15 vClaimMethodHelp Disabled", "?").OnEvent("Click", nm_ClaimMethodHelp)
 
 ;reset settings
-MainGui.Add("Button", "x20 y183 w130 h22 vResetFieldDefaultsButton Disabled", "Reset Field Defaults").OnEvent("Click", nm_ResetFieldDefaultGUI)
-MainGui.Add("Button", "x20 y207 w130 h22 vResetAllButton Disabled", "Reset All Settings").OnEvent("Click", nm_ResetConfig)
+MainGui.Add("Button", "x20 y183 w130 h22 vResetFieldDefaultsButton Disabled", "필드 기본값 초기화").OnEvent("Click", nm_ResetFieldDefaultGUI)
+MainGui.Add("Button", "x20 y207 w130 h22 vResetAllButton Disabled", "모든 설정 초기화").OnEvent("Click", nm_ResetConfig)
 
 ;input settings
-MainGui.Add("Text", "x178 y41 w100 +BackgroundTrans", "Add Key Delay (ms):")
+MainGui.Add("Text", "x178 y41 w100 +BackgroundTrans", "키 지연(ms):")
 MainGui.Add("Text", "x278 y39 w47 h18 0x201")
 MainGui.Add("UpDown", "Range0-9999 vKeyDelay Disabled", KeyDelay).OnEvent("Change", nm_saveKeyDelay)
 
 ;reconnect settings
-MainGui.Add("Button", "x248 y64 w40 h16 vTestReconnectButton Disabled", "Test").OnEvent("Click", nm_testReconnect)
-MainGui.Add("Text", "x178 y82 +BackgroundTrans", "Private Server Link:")
+MainGui.Add("Button", "x248 y64 w40 h16 vTestReconnectButton Disabled", "테스트").OnEvent("Click", nm_testReconnect)
+MainGui.Add("Text", "x178 y82 +BackgroundTrans", "비공개 서버 링크:")
 MainGui.Add("Edit", "x176 yp+13 w148 h16 vPrivServer Disabled", PrivServer).OnEvent("Change", nm_ServerLink)
-MainGui.Add("Text", "x178 yp+21 +BackgroundTrans", "Join Method:")
+MainGui.Add("Text", "x178 yp+21 +BackgroundTrans", "접속 방식:")
 MainGui.Add("Text", "x254 yp w48 vReconnectMethod +Center +BackgroundTrans", ReconnectMethod)
 MainGui.Add("Button", "xp-12 yp-1 w12 h15 vRMLeft Disabled", "<").OnEvent("Click", nm_ReconnectMethod)
 MainGui.Add("Button", "xp+59 yp w12 h15 vRMRight Disabled", ">").OnEvent("Click", nm_ReconnectMethod)
 MainGui.Add("Button", "x315 yp w10 h15 vReconnectMethodHelp Disabled", "?").OnEvent("Click", nm_ReconnectMethodHelp)
-MainGui.Add("Text", "x178 yp+18 +BackgroundTrans", "Daily Reconnect (optional):")
-MainGui.Add("Text", "x178 yp+17 +BackgroundTrans", "Reconnect every")
+MainGui.Add("Text", "x178 yp+18 +BackgroundTrans", "매일 재접속 (선택):")
+MainGui.Add("Text", "x178 yp+17 +BackgroundTrans", "재접속 간격")
 MainGui.Add("Edit", "x264 yp-2 w18 h15 Number Limit2 vReconnectInterval Disabled", ValidateInt(&ReconnectInterval, "")).OnEvent("Change", nm_setReconnectInterval)
-MainGui.Add("Text", "x287 yp+1 +BackgroundTrans", "hours")
-MainGui.Add("Text", "x196 yp+18 +BackgroundTrans", "starting at")
+MainGui.Add("Text", "x287 yp+1 +BackgroundTrans", "시간마다")
+MainGui.Add("Text", "x196 yp+18 +BackgroundTrans", "시작 시각")
 MainGui.Add("Edit", "x250 yp w18 h15 Number Limit2 vReconnectHour Disabled", IsInteger(ReconnectHour) ? SubStr("0" ReconnectHour, -2) : "").OnEvent("Change", nm_setReconnectHour)
 MainGui.Add("Edit", "x275 yp w18 h15 Number Limit2 vReconnectMin Disabled", IsInteger(ReconnectMin) ? SubStr("0" ReconnectMin, -2) : "").OnEvent("Change", nm_setReconnectMin)
 MainGui.SetFont("w1000 s11")
@@ -2918,41 +2918,41 @@ MainGui.SetFont("s6 w700")
 MainGui.Add("Text", "x295 yp+5 +BackgroundTrans", "UTC")
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
 MainGui.Add("Button", "x315 yp-2 w10 h15 vReconnectTimeHelp Disabled", "?").OnEvent("Click", nm_ReconnectTimeHelp)
-(GuiCtrl := MainGui.Add("CheckBox", "x176 yp+17 w132 h15 vPublicFallback Disabled Checked" PublicFallback, "Fallback to Public Server")).Section := "Settings", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "x176 yp+17 w132 h15 vPublicFallback Disabled Checked" PublicFallback, "실패 시 공개 서버 접속")).Section := "Settings", GuiCtrl.OnEvent("Click", nm_saveConfig)
 MainGui.Add("Button", "x315 yp w10 h15 vPublicFallbackHelp Disabled", "?").OnEvent("Click", nm_PublicFallbackHelp)
-MainGui.Add("Text", "x178 yp+16 w200 h15 +BackgroundTrans", "Detected Roblox:")
-MainGui.Add("Button", "x178 yp+15 w45 h15 vRefreshDetectedApplication Disabled", "Refresh").OnEvent("Click", nm_UpdateDetectedApplication)
+MainGui.Add("Text", "x178 yp+16 w200 h15 +BackgroundTrans", "감지된 로블록스:")
+MainGui.Add("Button", "x178 yp+15 w45 h15 vRefreshDetectedApplication Disabled", "갱신").OnEvent("Click", nm_UpdateDetectedApplication)
 MainGui.Add("Text", "x226 yp w85 h15 vDetectedApplicationText +BackgroundTrans", StrReplace(nm_DetectRobloxType(), " (Web)"))
 MainGui.Add("Button", "x315 yp w10 h15 vDetectedApplicationHelp Disabled", "?").OnEvent("Click", nm_DetectedApplicationHelp)
 nm_UpdateDetectedApplication()
 
 ;character settings
-MainGui.Add("Text", "x345 y40 w110 +BackgroundTrans", "Movement Speed:")
+MainGui.Add("Text", "x345 y40 w110 +BackgroundTrans", "이동 속도:")
 MainGui.SetFont("s6")
-MainGui.Add("Text", "x345 y55 w80 +right +BackgroundTrans", "(WITHOUT HASTE)")
+MainGui.Add("Text", "x345 y55 w80 +right +BackgroundTrans", "(가속 버프 제외)")
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
 MainGui.Add("Edit", "x438 y43 w43 r1 limit5 vMoveSpeedNum Disabled", MoveSpeedNum).OnEvent("Change", nm_moveSpeed)
-(GuiCtrl := MainGui.Add("CheckBox", "x345 y68 w125 h15 vNewWalk Disabled Checked" NewWalk, "MoveSpeed Correction")).Section := "Settings", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "x345 y68 w125 h15 vNewWalk Disabled Checked" NewWalk, "이동 속도 보정")).Section := "Settings", GuiCtrl.OnEvent("Click", nm_saveConfig)
 MainGui.Add("Button", "x475 y68 w10 h15 vNewWalkHelp Disabled", "?").OnEvent("Click", nm_NewWalkHelp)
-MainGui.Add("Text", "x338 y90 w85 +Center +BackgroundTrans", "Move Method:")
+MainGui.Add("Text", "x338 y90 w85 +Center +BackgroundTrans", "이동 방식:")
 MainGui.Add("Text", "x434 yp w48 vMoveMethod +Center +BackgroundTrans", MoveMethod)
 MainGui.Add("Button", "x422 y89 w12 h16 vMMLeft Disabled", "<").OnEvent("Click", nm_MoveMethod)
 MainGui.Add("Button", "x480 y89 w12 h16 vMMRight Disabled", ">").OnEvent("Click", nm_MoveMethod)
-MainGui.Add("Text", "x338 y111 w85 +Center +BackgroundTrans", "Sprinkler Type:")
+MainGui.Add("Text", "x338 y111 w85 +Center +BackgroundTrans", "스프링클러:")
 MainGui.Add("Text", "x434 yp w48 vSprinklerType +Center +BackgroundTrans", SprinklerType)
 MainGui.Add("Button", "x422 y110 w12 h16 vSTLeft Disabled", "<").OnEvent("Click", nm_SprinklerType)
 MainGui.Add("Button", "x480 y110 w12 h16 vSTRight Disabled", ">").OnEvent("Click", nm_SprinklerType)
-MainGui.Add("Text", "x338 y132 w85 +Center +BackgroundTrans", "Convert Balloon:")
+MainGui.Add("Text", "x338 y132 w85 +Center +BackgroundTrans", "풍선 변환:")
 MainGui.Add("Text", "x434 yp w48 vConvertBalloon +Center +BackgroundTrans", ConvertBalloon)
 MainGui.Add("Button", "x422 y131 w12 h16 vCBLeft Disabled", "<").OnEvent("Click", nm_ConvertBalloon)
 MainGui.Add("Button", "x480 y131 w12 h16 vCBRight Disabled", ">").OnEvent("Click", nm_ConvertBalloon)
 MainGui.Add("Text", "x370 y147 w110 +BackgroundTrans", "\____\___")
 (GuiCtrl := MainGui.Add("Edit", "x422 y150 w30 h18 number Limit3 vConvertMins Disabled", ValidateInt(&ConvertMins, 30))).Section := "Settings", GuiCtrl.OnEvent("Change", nm_saveConfig)
-MainGui.Add("Text", "x456 y152", "Mins")
-(GuiCtrl := MainGui.Add("CheckBox", "x345 y171 vDisableToolUse Disabled Checked" DisableToolUse, "Disable Tool Use")).Section := "Settings", GuiCtrl.OnEvent("Click", nm_saveConfig)
+MainGui.Add("Text", "x456 y152", "분")
+(GuiCtrl := MainGui.Add("CheckBox", "x345 y171 vDisableToolUse Disabled Checked" DisableToolUse, "도구 사용 끄기")).Section := "Settings", GuiCtrl.OnEvent("Click", nm_saveConfig)
 
 ;update settings
-MainGui.Add("Text", "x340 y210 w110 +BackgroundTrans", "Release Channel:")
+MainGui.Add("Text", "x340 y210 w110 +BackgroundTrans", "업데이트 채널:")
 MainGui.Add("Text", "x443 yp w35 vReleaseChannel +BackgroundTrans +Center" , ReleaseChannel)
 MainGui.Add("Button", "xp-16 yp w12 h16 vRCLeft Disabled", "<").OnEvent("Click", nm_ReleaseChannel)
 MainGui.Add("Button", "xp+52 yp wp hp vRCRight Disabled", ">").OnEvent("Click", nm_ReleaseChannel)
@@ -2960,7 +2960,7 @@ SetLoadingProgress(30)
 
 ;COLLECT/Kill TAB
 ;------------------------
-TabCtrl.UseTab("Collect/Kill")
+TabCtrl.UseTab("수집/처치")
 ;sub-tabs
 MainGui.Add("Button", "x4 y21 w246 h18 vCollectSubTab Disabled", "Collect").OnEvent("Click", nm_CollectKillButton)
 MainGui.Add("Button", "x250 y21 w246 h18 vKillSubTab", "Kill").OnEvent("Click", nm_CollectKillButton)
@@ -2968,68 +2968,68 @@ MainGui.Add("Button", "x250 y21 w246 h18 vKillSubTab", "Kill").OnEvent("Click", 
 MainGui.SetFont("w700")
 MainGui.Add("GroupBox", "x5 y42 w125 h124 vCollectGroupBox", "Collect")
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
-(GuiCtrl := MainGui.Add("CheckBox", "x10 y57 vClockCheck Disabled Checked" ClockCheck, "Clock (tickets)")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "x10 yp+18 w50 vMondoBuffCheck Disabled Checked" MondoBuffCheck, "Mondo")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "x10 y57 vClockCheck Disabled Checked" ClockCheck, "재물 시계 (티켓)")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "x10 yp+18 w50 vMondoBuffCheck Disabled Checked" MondoBuffCheck, "몬도")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
 MondoActionList := ["Buff", "Kill"], PMondoGuid && MondoActionList.Push("Tag", "Guid"), MondoActionList.Default := "", MondoActionList.Length := 4
 MainGui.Add("Text", "x75 yp w40 vMondoAction +Center +BackgroundTrans", MondoAction)
 MainGui.Add("Button", "xp-12 yp-1 w12 h16 vMALeft Disabled", "<").OnEvent("Click", nm_MondoAction)
 MainGui.Add("Button", "xp+51 yp w12 h16 vMARight Disabled", ">").OnEvent("Click", nm_MondoAction)
 MainGui.Add("Text", "x14 yp+15 w110 vMondoPointText +BackgroundTrans Section Hidden" (MondoAction != "Buff" && MondoAction != "Kill"), "\__")
 (GuiCtrl := MainGui.Add("Edit", "xs+20 ys+3 w30 h18 number Limit3 vMondoSecs Disabled Hidden" (MondoAction != "Buff"), ValidateInt(&MondoSecs, 120))).Section := "Collect", GuiCtrl.OnEvent("Change", nm_saveConfig)
-MainGui.Add("Text", "x+4 yp+2 vMondoSecsText Hidden" (MondoAction != "Buff"), "Secs")
-MainGui.Add("Text", "xs+18 ys+4 vMondoLootText Hidden" (MondoAction != "Kill"), "Loot:")
+MainGui.Add("Text", "x+4 yp+2 vMondoSecsText Hidden" (MondoAction != "Buff"), "초")
+MainGui.Add("Text", "xs+18 ys+4 vMondoLootText Hidden" (MondoAction != "Kill"), "줍기:")
 MainGui.Add("Text", "x+13 yp w45 vMondoLootDirection +Center +BackgroundTrans Hidden" (MondoAction != "Kill"), MondoLootDirection)
 MainGui.Add("Button", "xp-12 yp-1 w12 h16 vMLDLeft Disabled Hidden" (MondoAction != "Kill"), "<").OnEvent("Click", nm_MondoLootDirection)
 MainGui.Add("Button", "xp+56 yp w12 h16 vMLDRight Disabled Hidden" (MondoAction != "Kill"), ">").OnEvent("Click", nm_MondoLootDirection)
-(GuiCtrl := MainGui.Add("CheckBox", "x10 y112 w35 vAntPassCheck Disabled Checked" AntPassCheck, "Ant")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "x10 y112 w35 vAntPassCheck Disabled Checked" AntPassCheck, "개미")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
 MainGui.Add("Text", "x60 yp w55 vAntPassAction +Center +BackgroundTrans", AntPassAction)
 MainGui.Add("Button", "xp-12 yp-1 w12 h16 vAPALeft Disabled", "<").OnEvent("Click", nm_AntPassAction)
 MainGui.Add("Button", "xp+66 yp w12 h16 vAPARight Disabled", ">").OnEvent("Click", nm_AntPassAction)
 MainGui.Add("Text", "x14 yp+15 vAntPassPointText +BackgroundTrans", "\__")
-MainGui.Add("CheckBox", "x+4 yp+5 vAntPassBuyCheck Disabled Checked" AntPassBuyCheck, "Use Tickets").OnEvent("Click", nm_AntPassBuyCheck)
-(GuiCtrl := MainGui.Add("CheckBox", "x10 yp+17 vHoneystormCheck Disabled Checked" HoneystormCheck, "Honeystorm")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+MainGui.Add("CheckBox", "x+4 yp+5 vAntPassBuyCheck Disabled Checked" AntPassBuyCheck, "티켓 사용").OnEvent("Click", nm_AntPassBuyCheck)
+(GuiCtrl := MainGui.Add("CheckBox", "x10 yp+17 vHoneystormCheck Disabled Checked" HoneystormCheck, "꿀 폭풍")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
 ;memory match
 MainGui.SetFont("w700")
-MainGui.Add("GroupBox", "x5 y168 w125 h68 vMemoryMatchGroupBox", "Memory Match")
+MainGui.Add("GroupBox", "x5 y168 w125 h68 vMemoryMatchGroupBox", "메모리 매치")
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
-(GuiCtrl := MainGui.Add("CheckBox", "x10 yp+15 w58 vNormalMemoryMatchCheck Disabled Checked" NormalMemoryMatchCheck, "Normal")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-MainGui.Add("CheckBox", "xp yp+18 wp vNightMemoryMatchCheck Disabled Checked" NightMemoryMatchCheck, "Night").OnEvent("Click", nm_NightMemoryMatchCheck)
-(GuiCtrl := MainGui.Add("CheckBox", "xp+58 yp-18 wp vMegaMemoryMatchCheck Disabled Checked" MegaMemoryMatchCheck, "Mega")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 wp vExtremeMemoryMatchCheck Disabled Checked" ExtremeMemoryMatchCheck, "Extreme")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-MainGui.Add("Button", "x43 yp+16 w49 h16 vMemoryMatchOptions Disabled", "Options").OnEvent("Click", nm_MemoryMatchOptions)
+(GuiCtrl := MainGui.Add("CheckBox", "x10 yp+15 w58 vNormalMemoryMatchCheck Disabled Checked" NormalMemoryMatchCheck, "일반")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+MainGui.Add("CheckBox", "xp yp+18 wp vNightMemoryMatchCheck Disabled Checked" NightMemoryMatchCheck, "밤").OnEvent("Click", nm_NightMemoryMatchCheck)
+(GuiCtrl := MainGui.Add("CheckBox", "xp+58 yp-18 wp vMegaMemoryMatchCheck Disabled Checked" MegaMemoryMatchCheck, "메가")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 wp vExtremeMemoryMatchCheck Disabled Checked" ExtremeMemoryMatchCheck, "익스트림")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+MainGui.Add("Button", "x43 yp+16 w49 h16 vMemoryMatchOptions Disabled", "옵션").OnEvent("Click", nm_MemoryMatchOptions)
 ;dispensers
 MainGui.SetFont("w700")
-MainGui.Add("GroupBox", "x135 y42 w165 h105 vDispensersGroupBox", "Dispensers")
+MainGui.Add("GroupBox", "x135 y42 w165 h105 vDispensersGroupBox", "디스펜서")
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
-(GuiCtrl := MainGui.Add("CheckBox", "x140 y57 vHoneyDisCheck Disabled Checked" HoneyDisCheck, "Honey")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vTreatDisCheck Disabled Checked" TreatDisCheck, "Treat")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vBlueberryDisCheck Disabled Checked" BlueberryDisCheck, "Blueberry")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vStrawberryDisCheck Disabled Checked" StrawberryDisCheck, "Strawberry")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vCoconutDisCheck Disabled Checked" CoconutDisCheck, "Coconut")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp+85 y57 vRoyalJellyDisCheck Disabled Checked" RoyalJellyDisCheck, "Royal Jelly")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vGlueDisCheck Disabled Checked" GlueDisCheck, "Glue")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vRoboPassCheck Disabled Checked" RoboPassCheck, "Robo Pass")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "x140 y57 vHoneyDisCheck Disabled Checked" HoneyDisCheck, "꿀")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vTreatDisCheck Disabled Checked" TreatDisCheck, "간식")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vBlueberryDisCheck Disabled Checked" BlueberryDisCheck, "블루베리")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vStrawberryDisCheck Disabled Checked" StrawberryDisCheck, "딸기")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vCoconutDisCheck Disabled Checked" CoconutDisCheck, "코코넛")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp+85 y57 vRoyalJellyDisCheck Disabled Checked" RoyalJellyDisCheck, "로열 젤리")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vGlueDisCheck Disabled Checked" GlueDisCheck, "풀")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vRoboPassCheck Disabled Checked" RoboPassCheck, "로보 패스")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
 ;beesmas
 beesmasActive := 0
 MainGui.SetFont("w700")
-MainGui.Add("GroupBox", "x135 y149 w360 h87 vBeesmasGroupBox", "Beesmas (Inactive)")
+MainGui.Add("GroupBox", "x135 y149 w360 h87 vBeesmasGroupBox", "비즈마스 (비활성)")
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
 hBM := Gdip_CreateHBITMAPFromBitmap(bitmaps["warninggui"])
 MainGui.Add("Picture", "+BackgroundTrans x261 yp w14 h14 vBeesmasFailImage", "HBITMAP:*" hBM).OnEvent("Click", BeesmasActiveFail)
 DllCall("DeleteObject", "ptr", hBM)
 MainGui.Add("Picture", "+BackgroundTrans x247 yp-3 w20 h20 vBeesmasImage")
-(GuiCtrl := MainGui.Add("CheckBox", "x350 yp+4 vBeesmasGatherInterruptCheck Disabled", "Allow Gather Interrupt")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "x140 yp+14 Section vStockingsCheck Disabled", "Stockings")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vWreathCheck Disabled", "Honey Wreath")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vFeastCheck Disabled", "Feast")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vRBPDelevelCheck Disabled", "Robo Party De-level")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp+120 ys vGingerbreadCheck Disabled", "Gingerbread")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vSnowMachineCheck Disabled", "Snow Machine")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vCandlesCheck Disabled", "Candles")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vWinterMemoryMatchCheck Disabled", "Winter Memory Match")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp+130 ys+6 vSamovarCheck Disabled", "Samovar")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vLidArtCheck Disabled", "Lid Art")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vGummyBeaconCheck Disabled", "Gummy Beacon")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "x350 yp+4 vBeesmasGatherInterruptCheck Disabled", "채집 중단 허용")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "x140 yp+14 Section vStockingsCheck Disabled", "양말")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vWreathCheck Disabled", "꿀 화환")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vFeastCheck Disabled", "만찬")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vRBPDelevelCheck Disabled", "로보 파티 레벨 다운")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp+120 ys vGingerbreadCheck Disabled", "진저브레드")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vSnowMachineCheck Disabled", "눈 기계")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vCandlesCheck Disabled", "양초")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vWinterMemoryMatchCheck Disabled", "겨울 메모리 매치")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp+130 ys+6 vSamovarCheck Disabled", "사모바르")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vLidArtCheck Disabled", "뚜껑 아트")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vGummyBeaconCheck Disabled", "구미 비콘")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
 if (EnableBeesmasTime > nowUnix())
 	nm_EnableBeesmas(1)
 else
@@ -3041,7 +3041,7 @@ MainGui.Add("GroupBox", "x305 y42 w190 h105 vBlenderGroupBox", "Blender")
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
 loop 3 {
 	xCoords := 256 + (62 * A_index)
-	MainGui.Add("Button", "x" xCoords " y124 w40 h15 vBlenderAdd" A_index " Disabled", (BlenderItem%A_index% = "None") ? "Add" : "Clear").OnEvent("Click", nm_setBlenderData)
+	MainGui.Add("Button", "x" xCoords " y124 w40 h15 vBlenderAdd" A_index " Disabled", (BlenderItem%A_index% = "None") ? "추가" : "비우기").OnEvent("Click", nm_setBlenderData)
 	MainGui.Add("Picture", "x" xCoords " y78 h40 w40 vBlenderItem" A_index "Picture +BackgroundTrans +0xE"
 		, (BlenderItem%A_index% = "None") ? "" : hBitmapsSB[BlenderItem%A_index%] ? ("HBITMAP:*" hBitmapsSB[BlenderItem%A_index%]) : "")
 	MainGui.Add("Text", "x" (247 + (62 * A_index)) " y58 w60 +Center vBlenderData" A_index, "(" BlenderAmount%A_Index% ") [" ((BlenderIndex%A_index% = "Infinite") ? "∞" : BlenderIndex%A_index%) "]")
@@ -3050,10 +3050,10 @@ BlenderAdd := 0 ;setup BlenderAdd for later use in the GUI
 
 MainGui.Add("Text", "x431 y125 w41 h16 +Center +0x200 vBlenderAmountNum Hidden")
 MainGui.Add("UpDown", "vBlenderAmount Range1-999 Hidden", 1)
-MainGui.Add("Text", "x435 y106 vBlenderAmountText Hidden", "Amount")
-MainGui.Add("Text", "x435 y50 h13 vBlenderRepeatText Hidden", "Repeat")
+MainGui.Add("Text", "x435 y106 vBlenderAmountText Hidden", "수량")
+MainGui.Add("Text", "x435 y50 h13 vBlenderRepeatText Hidden", "반복")
 MainGui.SetFont("w700 underline")
-MainGui.Add("Text", "x332 y58 w80 vblendertitle1 Hidden", "Add Item")
+MainGui.Add("Text", "x332 y58 w80 vblendertitle1 Hidden", "아이템 추가")
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
 MainGui.Add("Text", "x307 y74 w103 h1 vblenderline1 Hidden 0x7")
 MainGui.Add("Text", "x409 y49 w1 h97 vblenderline2 Hidden 0x7")
@@ -3061,7 +3061,7 @@ MainGui.Add("Text", "x410 y64 w83 h1 vblenderline3 Hidden 0x7")
 MainGui.Add("Text", "x410 y121 w83 h1 vblenderline4 Hidden 0x7")
 MainGui.Add("Text", "x431 y86 w41 h16 +Center +0x200 vBlenderIndexNum Hidden")
 MainGui.Add("UpDown", "vBlenderIndex Range1-999 Hidden", 1)
-MainGui.Add("CheckBox", "x427 y69 w60 vBlenderIndexOption Hidden", "Infinite").OnEvent("Click", nm_BlenderIndexOption)
+MainGui.Add("CheckBox", "x427 y69 w60 vBlenderIndexOption Hidden", "무한").OnEvent("Click", nm_BlenderIndexOption)
 MainGui.Add("Picture", "x336 y80 w40 h40 vBlenderItem Hidden +0xE")
 MainGui.SetFont("s8 cDefault Bold", "Tahoma")
 MainGui.Add("Button", "x312 y95 w18 h18 vBlenderLeft Hidden", "<").OnEvent("Click", ba_AddBlenderItemButton)
@@ -3072,18 +3072,18 @@ MainGui.Add("Button", "x318 y125 w80 h16 +Center vBlenderAddSlot Hidden").OnEven
 ;KILL
 ;bugrun
 MainGui.SetFont("w700")
-MainGui.Add("GroupBox", "x10 y42 w134 h188 vBugRunGroupBox Hidden", "Bug Run")
+MainGui.Add("GroupBox", "x10 y42 w134 h188 vBugRunGroupBox Hidden", "몬스터 처치")
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
-MainGui.Add("CheckBox", "x76 y43 vBugRunCheck Disabled Hidden", "Select All").OnEvent("Click", nm_BugRunCheck)
+MainGui.Add("CheckBox", "x76 y43 vBugRunCheck Disabled Hidden", "전체 선택").OnEvent("Click", nm_BugRunCheck)
 MainGui.Add("Text", "x16 y62 +BackgroundTrans Hidden vTextMonsterRespawnPercent", "–       %")
-MainGui.Add("Text", "x52 y55 w80 +BackgroundTrans +Center vTextMonsterRespawn Hidden", "Monster Respawn Time")
+MainGui.Add("Text", "x52 y55 w80 +BackgroundTrans +Center vTextMonsterRespawn Hidden", "몬스터 리스폰 시간")
 MainGui.Add("Edit", "x24 y61 w18 h16 Limit2 number vMonsterRespawnTime Disabled Hidden", ValidateNumber(&MonsterRespawnTime)).OnEvent("Change", nm_MonsterRespawnTime)
 MainGui.Add("Button", "x128 y63 w12 h14 vMonsterRespawnTimeHelp Disabled Hidden", "?").OnEvent("Click", nm_MonsterRespawnTimeHelp)
-GuiCtrl := MainGui.Add("CheckBox", "x16 y82 w125 h15 vBugrunInterruptCheck Disabled Hidden Checked" BugrunInterruptCheck, "Allow Gather Interrupt")
+GuiCtrl := MainGui.Add("CheckBox", "x16 y82 w125 h15 vBugrunInterruptCheck Disabled Hidden Checked" BugrunInterruptCheck, "채집 중단 허용")
 GuiCtrl.Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
 
-MainGui.Add("Text", "x16 y100 +BackgroundTrans Hidden vTextLoot", "Loot")
-MainGui.Add("Text", "x49 y100 +BackgroundTrans Hidden vTextKill", "Kill")
+MainGui.Add("Text", "x16 y100 +BackgroundTrans Hidden vTextLoot", "줍기")
+MainGui.Add("Text", "x49 y100 +BackgroundTrans Hidden vTextKill", "처치")
 MainGui.Add("Text", "x15 y114 w114 h1 0x7 Hidden vTextLineBugRun1")
 MainGui.Add("Text", "x40 y100 w1 h124 0x7 Hidden vTextLineBugRun2")
 (GuiCtrl := MainGui.Add("CheckBox", "x20 y120 w13 h13 vBugrunLadybugsLoot Disabled Hidden Checked" BugrunLadybugsLoot)).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
@@ -3092,26 +3092,26 @@ MainGui.Add("Text", "x40 y100 w1 h124 0x7 Hidden vTextLineBugRun2")
 (GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 w13 h13 vBugrunMantisLoot Disabled Hidden Checked" BugrunMantisLoot)).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
 (GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 w13 h13 vBugrunScorpionsLoot Disabled Hidden Checked" BugrunScorpionsLoot)).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
 (GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 w13 h13 vBugrunWerewolfLoot Disabled Hidden Checked" BugrunWerewolfLoot)).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "x48 y120 vBugrunLadybugsCheck Disabled Hidden Checked" BugrunLadybugsCheck, "Ladybugs")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vBugrunRhinoBeetlesCheck Disabled Hidden Checked" BugrunRhinoBeetlesCheck, "Rhino Beetles")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vBugrunSpiderCheck Disabled Hidden Checked" BugrunSpiderCheck, "Spider")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vBugrunMantisCheck Disabled Hidden Checked" BugrunMantisCheck, "Mantis")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vBugrunScorpionsCheck Disabled Hidden Checked" BugrunScorpionsCheck, "Scorpions")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vBugrunWerewolfCheck Disabled Hidden Checked" BugrunWerewolfCheck, "Werewolf")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "x48 y120 vBugrunLadybugsCheck Disabled Hidden Checked" BugrunLadybugsCheck, "무당벌레")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vBugrunRhinoBeetlesCheck Disabled Hidden Checked" BugrunRhinoBeetlesCheck, "코뿔소 딱정벌레")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vBugrunSpiderCheck Disabled Hidden Checked" BugrunSpiderCheck, "거미")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vBugrunMantisCheck Disabled Hidden Checked" BugrunMantisCheck, "사마귀")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vBugrunScorpionsCheck Disabled Hidden Checked" BugrunScorpionsCheck, "전갈")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+18 vBugrunWerewolfCheck Disabled Hidden Checked" BugrunWerewolfCheck, "늑대인간")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
 
 ;stingers
 MainGui.SetFont("w700")
-MainGui.Add("GroupBox", "x149 y42 w341 h60 vStingersGroupBox Hidden", "Stingers")
+MainGui.Add("GroupBox", "x149 y42 w341 h60 vStingersGroupBox Hidden", "포악한 벌 (침)")
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
-MainGui.Add("CheckBox", "x217 y43 vStingerCheck Disabled Hidden Checked" StingerCheck, "Kill Vicious Bee").OnEvent("Click", nm_saveStingers)
-(GuiCtrl := MainGui.Add("CheckBox", "x315 y43 vStingerDailyBonusCheck Disabled Hidden Checked" StingerDailyBonusCheck, "Only Daily Bonus")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-MainGui.Add("Text", "x168 y69 +BackgroundTrans Hidden vTextFields", "Fields:")
-(GuiCtrl := MainGui.Add("CheckBox", "x220 y62 vStingerCloverCheck Disabled Hidden Checked" StingerCloverCheck, "Clover")).Section := "Collect", GuiCtrl.OnEvent("Click", (ctrl, info) => lowBees("Clover", ctrl, info))
-(GuiCtrl := MainGui.Add("CheckBox", "x220 y80 vStingerSpiderCheck Disabled Hidden Checked" StingerSpiderCheck, "Spider")).Section := "Collect", GuiCtrl.OnEvent("Click", (ctrl, info) => lowBees("Spider", ctrl, info))
-(GuiCtrl := MainGui.Add("CheckBox", "x305 y62 vStingerCactusCheck Disabled Hidden Checked" StingerCactusCheck, "Cactus")).Section := "Collect", GuiCtrl.OnEvent("Click", (ctrl, info) => lowBees("Cactus", ctrl, info))
-(GuiCtrl := MainGui.Add("CheckBox", "x305 y80 vStingerRoseCheck Disabled Hidden Checked" StingerRoseCheck, "Rose")).Section := "Collect", GuiCtrl.OnEvent("Click", (ctrl, info) => lowBees("Rose", ctrl, info))
-(GuiCtrl := MainGui.Add("CheckBox", "x390 y62 vStingerMountainTopCheck Disabled Hidden Checked" StingerMountainTopCheck, "Mountain Top")).Section := "Collect", GuiCtrl.OnEvent("Click", (ctrl, info) => lowBees("Mountain Top", ctrl, info))
-(GuiCtrl := MainGui.Add("CheckBox", "x390 y80 vStingerPepperCheck Disabled Hidden Checked" StingerPepperCheck, "Pepper")).Section := "Collect", GuiCtrl.OnEvent("Click", (ctrl, info) => lowBees("Pepper", ctrl, info))
+MainGui.Add("CheckBox", "x217 y43 vStingerCheck Disabled Hidden Checked" StingerCheck, "포악한 벌 처치").OnEvent("Click", nm_saveStingers)
+(GuiCtrl := MainGui.Add("CheckBox", "x315 y43 vStingerDailyBonusCheck Disabled Hidden Checked" StingerDailyBonusCheck, "일일 보너스만")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+MainGui.Add("Text", "x168 y69 +BackgroundTrans Hidden vTextFields", "필드:")
+(GuiCtrl := MainGui.Add("CheckBox", "x220 y62 vStingerCloverCheck Disabled Hidden Checked" StingerCloverCheck, "클로버")).Section := "Collect", GuiCtrl.OnEvent("Click", (ctrl, info) => lowBees("Clover", ctrl, info))
+(GuiCtrl := MainGui.Add("CheckBox", "x220 y80 vStingerSpiderCheck Disabled Hidden Checked" StingerSpiderCheck, "거미")).Section := "Collect", GuiCtrl.OnEvent("Click", (ctrl, info) => lowBees("Spider", ctrl, info))
+(GuiCtrl := MainGui.Add("CheckBox", "x305 y62 vStingerCactusCheck Disabled Hidden Checked" StingerCactusCheck, "선인장")).Section := "Collect", GuiCtrl.OnEvent("Click", (ctrl, info) => lowBees("Cactus", ctrl, info))
+(GuiCtrl := MainGui.Add("CheckBox", "x305 y80 vStingerRoseCheck Disabled Hidden Checked" StingerRoseCheck, "장미")).Section := "Collect", GuiCtrl.OnEvent("Click", (ctrl, info) => lowBees("Rose", ctrl, info))
+(GuiCtrl := MainGui.Add("CheckBox", "x390 y62 vStingerMountainTopCheck Disabled Hidden Checked" StingerMountainTopCheck, "산꼭대기")).Section := "Collect", GuiCtrl.OnEvent("Click", (ctrl, info) => lowBees("Mountain Top", ctrl, info))
+(GuiCtrl := MainGui.Add("CheckBox", "x390 y80 vStingerPepperCheck Disabled Hidden Checked" StingerPepperCheck, "고추")).Section := "Collect", GuiCtrl.OnEvent("Click", (ctrl, info) => lowBees("Pepper", ctrl, info))
 lowBees(fieldName, ctrl, info) {
 	static beeAmount := Map("Clover", 0, "Spider", 5, "Cactus", 15, "Rose", 15, "Mountain Top", 25, "Pepper", 35)
 	if (HiveBees >= beeAmount[fieldName] || !ctrl.Value) {
@@ -3119,7 +3119,7 @@ lowBees(fieldName, ctrl, info) {
 		return
 	}
 
-    result := MsgBox("Are you sure you want to enable " fieldName "?`nYou currently have " HiveBees " bees, but this field requires at least " beeAmount[fieldName] " bees.`n`nPress 'Yes' to enable anyway, or 'No' to keep it disabled.", "Low Bee Warning", 0x40044)
+    result := MsgBox("정말로 " fieldName " 필드를 켜시겠습니까?`n현재 벌이 " HiveBees "마리인데, 이 필드는 최소 " beeAmount[fieldName] "마리가 필요합니다.`n`n그래도 켜려면 '예', 끈 상태로 두려면 '아니요'를 누르세요.", "벌 부족 경고", 0x40044)
     if (result != "Yes") {
         ctrl.Value := 0  ; Revert change if user cancels
         return
@@ -3130,14 +3130,14 @@ lowBees(fieldName, ctrl, info) {
 
 ;bosses
 MainGui.SetFont("w700")
-MainGui.Add("GroupBox", "x149 y104 w341 h126 vBossesGroupBox Hidden", "Bosses")
+MainGui.Add("GroupBox", "x149 y104 w341 h126 vBossesGroupBox Hidden", "보스")
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
 MainGui.Add("Button", "x209 y104 w12 h14 vBossConfigHelp Disabled Hidden", "?").OnEvent("Click", nm_BossConfigHelp)
-(GuiCtrl := MainGui.Add("CheckBox", "x152 y123 vKingBeetleCheck Disabled Hidden Checked" KingBeetleCheck, "King Beetle")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+21 vTunnelBearCheck Disabled Hidden Checked" TunnelBearCheck, "Tunnel Bear")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-MainGui.Add("CheckBox", "xp yp+21 vCocoCrabCheck Disabled Hidden Checked" CocoCrabCheck, "Coco Crab").OnEvent("Click", nm_CocoCrabCheck)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+21 vStumpSnailCheck Disabled Hidden Checked" StumpSnailCheck, "Stump Snail")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+21 vCommandoCheck Disabled Hidden Checked" CommandoCheck, "Commando")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "x152 y123 vKingBeetleCheck Disabled Hidden Checked" KingBeetleCheck, "킹 딱정벌레")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+21 vTunnelBearCheck Disabled Hidden Checked" TunnelBearCheck, "터널 곰")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+MainGui.Add("CheckBox", "xp yp+21 vCocoCrabCheck Disabled Hidden Checked" CocoCrabCheck, "코코넛 게").OnEvent("Click", nm_CocoCrabCheck)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+21 vStumpSnailCheck Disabled Hidden Checked" StumpSnailCheck, "달팽이")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+21 vCommandoCheck Disabled Hidden Checked" CommandoCheck, "코만도")).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
 (GuiCtrl := MainGui.Add("CheckBox", "x270 y123 w13 h13 vKingBeetleBabyCheck Disabled Hidden Checked" KingBeetleBabyCheck)).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
 (GuiCtrl := MainGui.Add("CheckBox", "xp yp+21 w13 h13 vTunnelBearBabyCheck Disabled Hidden Checked" TunnelBearBabyCheck)).Section := "Collect", GuiCtrl.OnEvent("Click", nm_saveConfig)
 hBM := Gdip_CreateHBITMAPFromBitmap(bitmaps["babylovegui"])
@@ -3154,16 +3154,16 @@ Gdip_DisposeImage(bitmaps["kingbeetleamu"])
 MainGui.Add("Text", "x226 y180 w261 h1 0x7 Hidden vTextLineBosses1")
 MainGui.Add("Text", "x322 yp-10 w1 h57 0x7 Hidden vTextLineBosses2")
 MainGui.Add("Text", "x446 yp w1 h57 0x7 Hidden vTextLineBosses3")
-MainGui.Add("Text", "x255.5 yp-3 w37 h13 Hidden vTextBosses1", "Options")
-MainGui.Add("Text", "x369 yp w30 h13 Hidden vTextBosses2", "Health")
-MainGui.Add("Text", "x456 yp w22 h13 Hidden vTextBosses3", "Time")
+MainGui.Add("Text", "x255.5 yp-3 w37 h13 Hidden vTextBosses1", "옵션")
+MainGui.Add("Text", "x369 yp w30 h13 Hidden vTextBosses2", "체력")
+MainGui.Add("Text", "x456 yp w22 h13 Hidden vTextBosses3", "시간")
 hBM := Gdip_CreateHBITMAPFromBitmap(bitmaps["supremeshellamu"])
 MainGui.Add("Picture", "+BackgroundTrans vShellAmuPicture x245 y182 w20 h20 Hidden", "HBITMAP:*" hBM)
 DllCall("DeleteObject", "ptr", hBM)
 Gdip_DisposeImage(bitmaps["supremeshellamu"])
-MainGui.Add("Text", "x410 y123 w56 vKingBeetleAmuletModeText Hidden", (KingBeetleAmuletMode = 1) ? " Keep Old" : "Do Nothing")
-MainGui.Add("Text", "x269 y186 w53 vShellAmuletModeText Hidden", (ShellAmuletMode = 1) ? " Keep Old" : "Do Nothing")
-MainGui.Add("Text", "x242 y207 h16 vChickLevelTextLabel Hidden", "Level:")
+MainGui.Add("Text", "x410 y123 w56 vKingBeetleAmuletModeText Hidden", (KingBeetleAmuletMode = 1) ? " 기존 유지" : "무시")
+MainGui.Add("Text", "x269 y186 w53 vShellAmuletModeText Hidden", (ShellAmuletMode = 1) ? " 기존 유지" : "무시")
+MainGui.Add("Text", "x242 y207 h16 vChickLevelTextLabel Hidden", "레벨:")
 MainGui.Add("Text", "x272 yp-1 w34 h16 0x200 vChickLevelText +Center Hidden", "?")
 MainGui.Add("UpDown", "w10 h16 vChickLevel Range3-25 Disabled Hidden", ChickLevel).OnEvent("Change", nm_setChickHealth)
 MainGui.Add("Text", "x325 y186 vSnailHPText Hidden", "HP:")
@@ -3182,12 +3182,12 @@ SetLoadingProgress(31)
 
 ;BOOST TAB
 ;------------------------
-TabCtrl.UseTab("Boost")
+TabCtrl.UseTab("부스트")
 
 ;boosters
 MainGui.SetFont("w700")
-MainGui.Add("GroupBox", "x10 y25 w285 h72", "Field Boost")
-MainGui.Add("GroupBox", "x10 y97 w285 h138", "Hotbar Slots")
+MainGui.Add("GroupBox", "x10 y25 w285 h72", "필드 부스트")
+MainGui.Add("GroupBox", "x10 y97 w285 h138", "단축바 슬롯")
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
 
 ;field booster
@@ -3203,20 +3203,20 @@ MainGui.Add("Text", "xs ys+36 +BackgroundTrans", "3:")
 MainGui.Add("Text", "x+14 yp w50 vFieldBooster3 +Center +BackgroundTrans", FieldBooster3)
 MainGui.Add("Button", "xp-12 yp-1 w12 h16 vFB3Left Disabled", "<").OnEvent("Click", nm_FieldBooster)
 MainGui.Add("Button", "xp+61 yp w12 h16 vFB3Right Disabled", ">").OnEvent("Click", nm_FieldBooster)
-MainGui.Add("Text", "x120 y35 left +BackgroundTrans", "Separate By:")
+MainGui.Add("Text", "x120 y35 left +BackgroundTrans", "간격:")
 MainGui.Add("Text", "xp+3 y+1 w12 vFieldBoosterMins +Center", FieldBoosterMins)
 MainGui.Add("UpDown", "xp+14 yp-1 h16 -16 Range0-12 vFieldBoosterMinsUpDown Disabled", FieldBoosterMins//5).OnEvent("Change", nm_FieldBoosterMins)
-MainGui.Add("Text", "xp+20 yp+1 w100 left +BackgroundTrans", "Mins")
-MainGui.Add("CheckBox", "x109 y67 +center vBoostChaserCheck Disabled Checked" BoostChaserCheck, "Gather in`nBoosted Field").OnEvent("Click", nm_BoostChaserCheck)
-MainGui.Add("Button", "x200 y65 w90 h30 vBoostedFieldSelectButton Disabled", "Select Boosted Gather Fields").OnEvent("Click", nm_BoostedFieldSelectButton)
+MainGui.Add("Text", "xp+20 yp+1 w100 left +BackgroundTrans", "분")
+MainGui.Add("CheckBox", "x109 y67 +center vBoostChaserCheck Disabled Checked" BoostChaserCheck, "부스트된 필드`n에서 채집").OnEvent("Click", nm_BoostChaserCheck)
+MainGui.Add("Button", "x200 y65 w90 h30 vBoostedFieldSelectButton Disabled", "부스트 채집 필드 선택").OnEvent("Click", nm_BoostedFieldSelectButton)
 MainGui.SetFont("w700")
 
 ;shrine
-MainGui.Add("GroupBox", "x300 y25 w192 h105", "Wind Shrine")
+MainGui.Add("GroupBox", "x300 y25 w192 h105", "바람 신전")
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
 loop 2 {
 	xCoords := 246 + (86 * A_Index)
-	MainGui.Add("Button", "x" xCoords " y107 w40 h13 vShrineAdd" A_Index " Disabled", (ShrineItem%A_Index% = "None") ? "Add" : "Clear").OnEvent("Click", ba_setShrineData)
+	MainGui.Add("Button", "x" xCoords " y107 w40 h13 vShrineAdd" A_Index " Disabled", (ShrineItem%A_Index% = "None") ? "추가" : "비우기").OnEvent("Click", ba_setShrineData)
 	MainGui.Add("Picture", "x" xCoords " y61 h40 w40 vShrineItem" A_Index "Picture +BackgroundTrans +0xE"
 		, (ShrineItem%A_Index% = "None") ? "" : hBitmapsSB[ShrineItem%A_index%] ? ("HBITMAP:*" hBitmapsSB[ShrineItem%A_index%]) : "")
 	MainGui.Add("Text", "x" (237 + (86 * A_index)) " y41 w60 +Center vShrineData" A_index, "(" ShrineAmount%A_Index% ") [" ((ShrineIndex%A_index% = "Infinite") ? "∞" : ShrineIndex%A_index%) "]")
@@ -3224,10 +3224,10 @@ loop 2 {
 ShrineAdd := 0
 MainGui.Add("Text", "x426 y108 w41 h16 +Center +0x200 vShrineAmountNum Hidden")
 MainGui.Add("UpDown", "vShrineAmount Range1-999 Hidden", 1)
-MainGui.Add("Text", "x430 y89 vShrineAmountText Hidden", "Amount")
-MainGui.Add("Text", "x430 y33 vShrineRepeatText Hidden", "Repeat")
+MainGui.Add("Text", "x430 y89 vShrineAmountText Hidden", "수량")
+MainGui.Add("Text", "x430 y33 vShrineRepeatText Hidden", "반복")
 MainGui.SetFont("w700 underline")
-MainGui.Add("Text", "x327 y41 w80 vshrinetitle1 Hidden", "Add Item")
+MainGui.Add("Text", "x327 y41 w80 vshrinetitle1 Hidden", "아이템 추가")
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
 MainGui.Add("Text", "x302 y57 w103 h1 vShrineline1 Hidden 0x7")
 MainGui.Add("Text", "x404 y32 w1 h97 vShrineline2 Hidden 0x7")
@@ -3235,7 +3235,7 @@ MainGui.Add("Text", "x405 y47 w83 h1 vShrineline3 Hidden 0x7")
 MainGui.Add("Text", "x405 y104 w83 h1 vShrineline4 Hidden 0x7")
 MainGui.Add("Text", "x426 y69 w41 h16 +Center +0x200 vShrineIndexNum Hidden")
 MainGui.Add("UpDown", "vShrineIndex Range1-999 Hidden", 1)
-MainGui.Add("CheckBox", "x422 y52 w60 vShrineIndexOption Hidden", "Infinite").OnEvent("Click", nm_ShrineIndexOption)
+MainGui.Add("CheckBox", "x422 y52 w60 vShrineIndexOption Hidden", "무한").OnEvent("Click", nm_ShrineIndexOption)
 MainGui.Add("Picture", "x331 y63 w40 h40 vShrineItem Hidden +0xE")
 MainGui.Add("Button", "x307 y78 w18 h18 vShrineLeft Hidden", "<").OnEvent("Click", ba_AddShrineItemButton)
 MainGui.Add("Button", "x380 y78 w18 h18 vShrineRight Hidden", ">").OnEvent("Click", ba_AddShrineItemButton)
@@ -3247,7 +3247,7 @@ Loop 6
 	i := A_Index + 1
 	MainGui.Add("Text", "x15 y" (95 + 20 * A_Index) " w10 +BackgroundTrans", i ":")
 	(GuiCtrl := MainGui.Add("DropDownList", "x25 y" (92 + 20 * A_Index) " w80 vHotbarWhile" i " Disabled", hotbarwhilelist)).Text := HotbarWhile%i%, GuiCtrl.OnEvent("Change", nm_HotbarWhile)
-	MainGui.Add("Text", "x113 y" (95 + 20 * A_Index) " cRed vHBOffText" i, "<-- OFF")
+	MainGui.Add("Text", "x113 y" (95 + 20 * A_Index) " cRed vHBOffText" i, "<-- 꺼짐")
 	MainGui.Add("Text", "x106 y" (95 + 20 * A_Index) " w120 vHBText" i " Hidden")
 	MainGui.Add("Text", "x108 y" (95 + 20 * A_Index) " w62 vHBTimeText" i " +Center Hidden").OnEvent("Click", nm_HotbarEditTime)
 	MainGui.Add("UpDown", "x170 y" (94 + 20 * A_Index) " w10 h16 -16 Range1-99999 vHotbarTime" i " Hidden Disabled", HotbarTime%i%).OnEvent("Change", nm_HotbarTimeUpDown)
@@ -3256,84 +3256,84 @@ Loop 6
 	SetLoadingProgress(31+A_Index)
 }
 nm_HotbarWhile()
-MainGui.Add("Button", "x200 y34 w90 h30 vAutoFieldBoostButton Disabled", (AutoFieldBoostActive ? "Auto Field Boost`n[ON]" : "Auto Field Boost`n[OFF]")).OnEvent("Click", nm_autoFieldBoostGui)
+MainGui.Add("Button", "x200 y34 w90 h30 vAutoFieldBoostButton Disabled", (AutoFieldBoostActive ? "자동 필드 부스트`n[켜짐]" : "자동 필드 부스트`n[꺼짐]")).OnEvent("Click", nm_autoFieldBoostGui)
 MainGui.SetFont("w700")
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
 
 ;stickers
 MainGui.SetFont("w700")
-MainGui.Add("GroupBox", "x300 y130 w192 h105", "Stickers")
+MainGui.Add("GroupBox", "x300 y130 w192 h105", "스티커")
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
-MainGui.Add("CheckBox", "x305 yp+16 vStickerStackCheck Disabled Checked" StickerStackCheck, "Sticker Stack").OnEvent("Click", nm_StickerStackCheck)
+MainGui.Add("CheckBox", "x305 yp+16 vStickerStackCheck Disabled Checked" StickerStackCheck, "스티커 스택").OnEvent("Click", nm_StickerStackCheck)
 MainGui.Add("Text", "xp+6 yp+13 +BackgroundTrans", "\__")
-MainGui.Add("Text", "x+0 yp+4 w36 +Center +BackgroundTrans Section", "Timer:")
-MainGui.Add("Text", "x+12 yp w" ((StickerStackMode = 0) ? 85 : 68) " vStickerStackModeText +Center +BackgroundTrans", (StickerStackMode = 0) ? "Detect" : hmsFromSeconds(StickerStackTimer)).OnEvent("Click", nm_StickerStackModeText)
+MainGui.Add("Text", "x+0 yp+4 w36 +Center +BackgroundTrans Section", "주기:")
+MainGui.Add("Text", "x+12 yp w" ((StickerStackMode = 0) ? 85 : 68) " vStickerStackModeText +Center +BackgroundTrans", (StickerStackMode = 0) ? "자동 감지" : hmsFromSeconds(StickerStackTimer)).OnEvent("Click", nm_StickerStackModeText)
 MainGui.Add("Button", "xp-12 yp-1 w12 h16 vSSMLeft Disabled", "<").OnEvent("Click", nm_StickerStackMode)
 MainGui.Add("Button", "xp+96 yp w12 h16 vSSMRight Disabled", ">").OnEvent("Click", nm_StickerStackMode)
 MainGui.Add("UpDown", "xp-18 yp h16 -16 Range900-86400 vStickerStackTimer Disabled Hidden" (StickerStackMode = 0), StickerStackTimer).OnEvent("Change", nm_StickerStackTimer)
 MainGui.Add("Button", "xp+36 yp+1 w12 h14 vStickerStackModeHelp Disabled", "?").OnEvent("Click", nm_StickerStackModeHelp)
-MainGui.Add("Text", "xs yp+17 w36 +Center +BackgroundTrans", "Item:")
+MainGui.Add("Text", "xs yp+17 w36 +Center +BackgroundTrans", "항목:")
 MainGui.Add("Text", "x+12 yp w85 vStickerStackItem +Center +BackgroundTrans", StickerStackItem)
 MainGui.Add("Button", "xp-12 yp-1 w12 h16 vSSILeft Disabled", "<").OnEvent("Click", nm_StickerStackItem)
 MainGui.Add("Button", "xp+96 yp w12 h16 vSSIRight Disabled", ">").OnEvent("Click", nm_StickerStackItem)
 MainGui.Add("Button", "xp+18 yp+1 w12 h14 vStickerStackItemHelp Disabled", "?").OnEvent("Click", nm_StickerStackItemHelp)
-MainGui.Add("Text", "xs-27 yp+17 w36 +Center +BackgroundTrans", "Skins:")
-MainGui.Add("CheckBox", "x332 yp vStickerStackHive Disabled Checked" StickerStackHive, "Hive").OnEvent("Click", nm_StickerStackSkins)
+MainGui.Add("Text", "xs-27 yp+17 w36 +Center +BackgroundTrans", "스킨:")
+MainGui.Add("CheckBox", "x332 yp vStickerStackHive Disabled Checked" StickerStackHive, "벌집").OnEvent("Click", nm_StickerStackSkins)
 MainGui.Add("CheckBox", "x375 yp vStickerStackCub Disabled Checked" StickerStackCub, "Cub").OnEvent("Click", nm_StickerStackSkins)
-MainGui.Add("CheckBox", "x416 yp w36 vStickerStackVoucher Disabled Checked" StickerStackVoucher, "Voucher").OnEvent("Click", nm_StickerStackSkins)
+MainGui.Add("CheckBox", "x416 yp w36 vStickerStackVoucher Disabled Checked" StickerStackVoucher, "쿠폰").OnEvent("Click", nm_StickerStackSkins)
 MainGui.Add("Button", "xs+150 yp w12 h14 vStickerStackSkinsHelp Disabled", "?").OnEvent("Click", nm_StickerStackSkinsHelp)
-MainGui.Add("CheckBox", "x305 yp+19 w86 h13 vStickerPrinterCheck Disabled Checked" StickerPrinterCheck, "Sticker Printer").OnEvent("Click", nm_StickerPrinterCheck)
-MainGui.Add("Text", "x+0 yp w24 +Center +BackgroundTrans", "Egg:")
+MainGui.Add("CheckBox", "x305 yp+19 w86 h13 vStickerPrinterCheck Disabled Checked" StickerPrinterCheck, "스티커 프린터").OnEvent("Click", nm_StickerPrinterCheck)
+MainGui.Add("Text", "x+0 yp w24 +Center +BackgroundTrans", "알:")
 MainGui.Add("Text", "x+12 yp w48 vStickerPrinterEgg +Center +BackgroundTrans", StickerPrinterEgg)
 MainGui.Add("Button", "xp-12 yp-1 w12 h16 vSPELeft Disabled", "<").OnEvent("Click", nm_StickerPrinterEgg)
 MainGui.Add("Button", "xp+59 yp w12 h16 vSPERight Disabled", ">").OnEvent("Click", nm_StickerPrinterEgg)
 ;QUESTS TAB
 ;------------------------
-TabCtrl.UseTab("Quests")
+TabCtrl.UseTab("퀘스트")
 MainGui.SetFont("w700")
-MainGui.Add("GroupBox", "x5 y23 w150 h108", "Polar Bear")
-MainGui.Add("GroupBox", "x5 y131 w150 h38", "Honey Bee")
+MainGui.Add("GroupBox", "x5 y23 w150 h108", "북극곰")
+MainGui.Add("GroupBox", "x5 y131 w150 h38", "꿀벌")
 MainGui.Add("GroupBox", "x5 y170 w150 h68", "Settings")
-MainGui.Add("GroupBox", "x160 y23 w165 h108", "Black Bear")
-MainGui.Add("GroupBox", "x160 y131 w165 h108", "Brown Bear")
-MainGui.Add("GroupBox", "x330 y23 w165 h108", "Bucko Bee")
-MainGui.Add("GroupBox", "x330 y131 w165 h108", "Riley Bee")
+MainGui.Add("GroupBox", "x160 y23 w165 h108", "검은 곰")
+MainGui.Add("GroupBox", "x160 y131 w165 h108", "갈색 곰")
+MainGui.Add("GroupBox", "x330 y23 w165 h108", "버코 벌")
+MainGui.Add("GroupBox", "x330 y131 w165 h108", "라일리 벌")
 
 petalQuestDisclaimer := Msgbox.Bind(
-	"As of version 1.1.0, petal quests have been added to detection, but the macro will simply gather in the corresponding field, or the field with the highest concenctration of a specific petal color."
-	. "`n`nIT IS EXPECTED THAT PETAL QUESTS TAKE A LONG TIME, especially high-tier quests like Riley/Bucko at 250+ quests completed"
-	, "Petal Quest Warning", "Owner" MainGui.Hwnd)
+	"버전 1.1.0부터 꽃잎 퀘스트도 감지하지만, 매크로는 해당 필드나 특정 꽃잎 색이 가장 많은 필드에서 채집만 합니다."
+	. "`n`n꽃잎 퀘스트는 오래 걸리는 것이 정상입니다. 특히 완료 퀘스트가 250개 이상인 라일리/버코 같은 고단계 퀘스트는 더 오래 걸립니다"
+	, "꽃잎 퀘스트 경고", "Owner" MainGui.Hwnd)
 
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
-(GuiCtrl := MainGui.Add("CheckBox", "x80 y23 vPolarQuestCheck Disabled Checked" PolarQuestCheck, "Enable")).Section := "Quests", GuiCtrl.OnEvent("Click", nm_PolarQuestCheck)
-(GuiCtrl := MainGui.Add("CheckBox", "x15 y37 vPolarQuestGatherInterruptCheck Disabled Checked" PolarQuestGatherInterruptCheck, "Allow Gather Interrupt")).Section := "Quests", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "x80 y23 vPolarQuestCheck Disabled Checked" PolarQuestCheck, "사용")).Section := "Quests", GuiCtrl.OnEvent("Click", nm_PolarQuestCheck)
+(GuiCtrl := MainGui.Add("CheckBox", "x15 y37 vPolarQuestGatherInterruptCheck Disabled Checked" PolarQuestGatherInterruptCheck, "채집 중단 허용")).Section := "Quests", GuiCtrl.OnEvent("Click", nm_saveConfig)
 MainGui.Add("Text", "x8 y51 w145 h78 vPolarQuestProgress", StrReplace(PolarQuestProgress, "|", "`n"))
 
-(GuiCtrl := MainGui.Add("CheckBox", "x80 y131 vHoneyQuestCheck Disabled Checked" HoneyQuestCheck, "Enable")).Section := "Quests", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "x80 y131 vHoneyQuestCheck Disabled Checked" HoneyQuestCheck, "사용")).Section := "Quests", GuiCtrl.OnEvent("Click", nm_saveConfig)
 MainGui.Add("Text", "x8 y145 w143 h20 vHoneyQuestProgress", StrReplace(HoneyQuestProgress, "|", "`n"))
 
-MainGui.Add("Text", "x8 y184 +BackgroundTrans", "Gather Limit:")
+MainGui.Add("Text", "x8 y184 +BackgroundTrans", "채집 제한:")
 MainGui.Add("Text", "x+4 y183 w36 h16 0x201 +Center")
 (GuiCtrl := MainGui.Add("UpDown", "Range1-999 vQuestGatherMins Disabled", QuestGatherMins)).Section := "Quests", GuiCtrl.OnEvent("Change", nm_saveConfig)
-MainGui.Add("Text", "x+4 y184 +BackgroundTrans", "Mins")
-MainGui.Add("Text", "x8 y201 +BackgroundTrans", "To Hive By:")
+MainGui.Add("Text", "x+4 y184 +BackgroundTrans", "분")
+MainGui.Add("Text", "x8 y201 +BackgroundTrans", "벌집 복귀:")
 MainGui.Add("Text", "x+18 yp w34 vQuestGatherReturnBy +Center +BackgroundTrans", QuestGatherReturnBy)
 MainGui.Add("Button", "xp-12 yp-1 w12 h16 vQGRBLeft Disabled", "<").OnEvent("Click", nm_QuestGatherReturnBy)
 MainGui.Add("Button", "xp+45 yp w12 h16 vQGRBRight Disabled", ">").OnEvent("Click", nm_QuestGatherReturnBy)
-(GuiCtrl := MainGui.Add("CheckBox", "x8 yp+18 vQuestBoostCheck Disabled Checked" QuestBoostCheck, "Use Boost Tab for Quests")).Section := "Quests", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "x8 yp+18 vQuestBoostCheck Disabled Checked" QuestBoostCheck, "퀘스트에 부스트 탭 사용")).Section := "Quests", GuiCtrl.OnEvent("Click", nm_saveConfig)
 
-MainGui.Add("CheckBox", "x240 y23 vBlackQuestCheck Disabled Checked" BlackQuestCheck, "Enable").OnEvent("Click", nm_BlackQuestCheck)
+MainGui.Add("CheckBox", "x240 y23 vBlackQuestCheck Disabled Checked" BlackQuestCheck, "사용").OnEvent("Click", nm_BlackQuestCheck)
 MainGui.Add("Text", "x163 y38 w158 h92 vBlackQuestProgress", StrReplace(BlackQuestProgress, "|", "`n"))
 
-(GuiCtrl := MainGui.Add("CheckBox", "x240 y131 vBrownQuestCheck Disabled Checked" BrownQuestCheck, "Enable")).Section := "Quests", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "x240 y131 vBrownQuestCheck Disabled Checked" BrownQuestCheck, "사용")).Section := "Quests", GuiCtrl.OnEvent("Click", nm_saveConfig)
 MainGui.Add("Text", "x163 y146 w158 h92 vBrownQuestProgress", StrReplace(BrownQuestProgress, "|", "`n"))
 
-MainGui.Add("CheckBox", "x410 y23 vBuckoQuestCheck Disabled Checked" BuckoQuestCheck, "Enable").OnEvent("Click", nm_BuckoQuestCheck)
-MainGui.Add("CheckBox", "x340 y37 vBuckoQuestGatherInterruptCheck Disabled Checked" BuckoQuestGatherInterruptCheck, "Allow Gather Interrupt").OnEvent("Click", nm_BuckoQuestCheck)
+MainGui.Add("CheckBox", "x410 y23 vBuckoQuestCheck Disabled Checked" BuckoQuestCheck, "사용").OnEvent("Click", nm_BuckoQuestCheck)
+MainGui.Add("CheckBox", "x340 y37 vBuckoQuestGatherInterruptCheck Disabled Checked" BuckoQuestGatherInterruptCheck, "채집 중단 허용").OnEvent("Click", nm_BuckoQuestCheck)
 MainGui.Add("Text", "x333 y51 w158 h78 vBuckoQuestProgress", StrReplace(BuckoQuestProgress, "|", "`n"))
 
-MainGui.Add("CheckBox", "x410 y131 vRileyQuestCheck Disabled Checked" RileyQuestCheck, "Enable").OnEvent("Click", nm_RileyQuestCheck)
-MainGui.Add("CheckBox", "x340 y145 vRileyQuestGatherInterruptCheck Disabled Checked" RileyQuestGatherInterruptCheck, "Allow Gather Interrupt").OnEvent("Click", nm_RileyQuestCheck)
+MainGui.Add("CheckBox", "x410 y131 vRileyQuestCheck Disabled Checked" RileyQuestCheck, "사용").OnEvent("Click", nm_RileyQuestCheck)
+MainGui.Add("CheckBox", "x340 y145 vRileyQuestGatherInterruptCheck Disabled Checked" RileyQuestGatherInterruptCheck, "채집 중단 허용").OnEvent("Click", nm_RileyQuestCheck)
 MainGui.Add("Text", "x333 y159 w158 h78 vRileyQuestProgress", StrReplace(RileyQuestProgress, "|", "`n"))
 
 MainGui.SetFont("w700")
@@ -3341,22 +3341,22 @@ MainGui.SetFont("s8 cDefault Norm", "Tahoma")
 
 ;PLANTERS TAB
 ;------------------------
-TabCtrl.UseTab("Planters")
+TabCtrl.UseTab("화분")
 MainGui.Add("Slider", "x364 y24 w130 h19 vPlanterMode Range0-2 AltSubmit Thick16 TickInterval1 Page1 Disabled", PlanterMode).OnEvent("Change", ba_PlanterSwitch)
-MainGui.Add("Text", "x366 y43 h20 cRed +Center +BackgroundTrans", "OFF")
-MainGui.Add("Text", "x410 y43 h20 c0xFF9200 +Center +BackgroundTrans", "MANUAL")
+MainGui.Add("Text", "x366 y43 h20 cRed +Center +BackgroundTrans", "꺼짐")
+MainGui.Add("Text", "x410 y43 h20 c0xFF9200 +Center +BackgroundTrans", "수동")
 MainGui.Add("Text", "x478 y43 h20 cGreen +Center +BackgroundTrans", "+")
 
 ;Planters+
 hidden := ((PlanterMode = 2) ? "" : " Hidden")
 
-MainGui.Add("Text", "x23 y27 w40 h20 +BackgroundTrans vTextPresets" hidden, "Presets:")
+MainGui.Add("Text", "x23 y27 w40 h20 +BackgroundTrans vTextPresets" hidden, "프리셋")
 MainGui.Add("Text", "x+14 yp w40 vNPreset +Center +BackgroundTrans" hidden, NPreset)
 MainGui.Add("Button", "xp-12 yp-1 w12 h16 vNPLeft Disabled" hidden, "<").OnEvent("Click", nm_NectarPreset)
 MainGui.Add("Button", "xp+51 yp w12 h16 vNPRight Disabled" hidden, ">").OnEvent("Click", nm_NectarPreset)
 
-MainGui.Add("Text", "x18 y47 w80 h20 +center +BackgroundTrans vTextNP" hidden, "Nectar Priority")
-MainGui.Add("Text", "x104 y47 w47 h30 +center +BackgroundTrans vTextMin" hidden, "Min %")
+MainGui.Add("Text", "x18 y47 w80 h20 +center +BackgroundTrans vTextNP" hidden, "넥타 우선순위")
+MainGui.Add("Text", "x104 y47 w47 h30 +center +BackgroundTrans vTextMin" hidden, "최소 %")
 MainGui.Add("Text", "x10 y62 w137 h1 0x7 vTextLine1" hidden)
 MainGui.Add("Text", "x10 y70 +BackgroundTrans vText1" hidden, 1)
 MainGui.Add("Text", "x10 yp+20 +BackgroundTrans vText2" hidden, 2)
@@ -3392,72 +3392,72 @@ MainGui.Add("Text", "xs ys+80 w12 vN5minPercent +Center" hidden, N5minPercent)
 MainGui.Add("UpDown", "xp+14 yp-1 h16 -16 Range1-9 vN5minPercentUpDown Disabled" hidden, N5minPercent//10).OnEvent("Change", nm_NectarMinPercent)
 
 MainGui.Add("Text", "x10 y171 w137 h1 0x7 vTextLine2" hidden)
-MainGui.Add("Text", "x5 y178 w70 h20 +right +BackgroundTrans vTextHarvest" hidden, "Harvest Every")
-MainGui.Add("CheckBox", "x103 y194 w40 vAutomaticHarvestInterval Disabled Checked" AutomaticHarvestInterval hidden, "Auto").OnEvent("Click", ba_AutoHarvestSwitch_)
-MainGui.Add("CheckBox", "x28 y194 vHarvestFullGrown Disabled Checked" HarvestFullGrown hidden, "Full Grown").OnEvent("Click", ba_HarvestFullGrownSwitch_)
-MainGui.Add("CheckBox", "x2 y211 w150 h13 vgotoPlanterField Disabled Checked" gotoPlanterField hidden, "Only Gather in Planter Field").OnEvent("Click", ba_gotoPlanterFieldSwitch_)
-MainGui.Add("CheckBox", "x2 y224 w150 h13 vgatherFieldSipping Disabled Checked" gatherFieldSipping hidden, "Gather Field Nectar Sipping").OnEvent("Click", ba_gatherFieldSippingSwitch_)
-MainGui.Add("Text", "x80 y178 w32 h20 cRed vAutoText +BackgroundTrans" (((PlanterMode = 2) && AutomaticHarvestInterval) ? "" : " Hidden"), "[Auto]")
-MainGui.Add("Text", "x80 y178 w32 h20 cRed vFullText +BackgroundTrans" (((PlanterMode = 2) && HarvestFullGrown) ? "" : " Hidden"), "[Full]")
+MainGui.Add("Text", "x5 y178 w70 h20 +right +BackgroundTrans vTextHarvest" hidden, "수확 주기")
+MainGui.Add("CheckBox", "x103 y194 w40 vAutomaticHarvestInterval Disabled Checked" AutomaticHarvestInterval hidden, "자동").OnEvent("Click", ba_AutoHarvestSwitch_)
+MainGui.Add("CheckBox", "x28 y194 vHarvestFullGrown Disabled Checked" HarvestFullGrown hidden, "다 자라면").OnEvent("Click", ba_HarvestFullGrownSwitch_)
+MainGui.Add("CheckBox", "x2 y211 w150 h13 vgotoPlanterField Disabled Checked" gotoPlanterField hidden, "화분 필드에서만 채집").OnEvent("Click", ba_gotoPlanterFieldSwitch_)
+MainGui.Add("CheckBox", "x2 y224 w150 h13 vgatherFieldSipping Disabled Checked" gatherFieldSipping hidden, "채집 필드에서 넥타 흡수").OnEvent("Click", ba_gatherFieldSippingSwitch_)
+MainGui.Add("Text", "x80 y178 w32 h20 cRed vAutoText +BackgroundTrans" (((PlanterMode = 2) && AutomaticHarvestInterval) ? "" : " Hidden"), "[자동]")
+MainGui.Add("Text", "x80 y178 w32 h20 cRed vFullText +BackgroundTrans" (((PlanterMode = 2) && HarvestFullGrown) ? "" : " Hidden"), "[성장]")
 GuiCtrl := MainGui.Add("Edit", "x80 y174 w32 h20 limit2 Number vHarvestInterval Disabled" (((PlanterMode = 2) && !HarvestFullGrown && !AutomaticHarvestInterval) ? "" : " Hidden"), ValidateNumber(&HarvestInterval, 2))
 GuiCtrl.OnEvent("Change", ba_harvestInterval)
-MainGui.Add("Text", "x115 y178 w70 h20 +BackgroundTrans vTextHours" hidden, "Hours")
+MainGui.Add("Text", "x115 y178 w70 h20 +BackgroundTrans vTextHours" hidden, "시간")
 MainGui.Add("Text", "x10 y209 w137 h1 0x7 vTextLine3" hidden)
-MainGui.Add("Button", "x261 y24 w96 h18 -Wrap vTimersButton Disabled" hidden, " Show Timers (" TimersHotkey ")").OnEvent("Click", ba_showPlanterTimers)
+MainGui.Add("Button", "x261 y24 w96 h18 -Wrap vTimersButton Disabled" hidden, " 타이머 보기 (" TimersHotkey ")").OnEvent("Click", ba_showPlanterTimers)
 MainGui.Add("Text", "x147 y28 w1 h182 0x7 vTextLine4" hidden)
-MainGui.Add("Text", "x147 y27 w108 h20 +Center +BackgroundTrans vTextAllowedPlanters" hidden, "Allowed Planters")
-MainGui.Add("Text", "x255 y43 w100 h20 +Center +BackgroundTrans vTextAllowedFields" hidden, "Allowed Fields")
+MainGui.Add("Text", "x147 y27 w108 h20 +Center +BackgroundTrans vTextAllowedPlanters" hidden, "사용할 화분")
+MainGui.Add("Text", "x255 y43 w100 h20 +Center +BackgroundTrans vTextAllowedFields" hidden, "사용할 필드")
 MainGui.Add("Text", "x147 y42 w108 h1 0x7 vTextLine5" hidden)
 
-(GuiCtrl := MainGui.Add("CheckBox", "x152 y45 vPlasticPlanterCheck Disabled Checked" PlasticPlanterCheck hidden, "Plastic")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+14 vCandyPlanterCheck Disabled Checked" CandyPlanterCheck hidden, "Candy")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+14 vBlueClayPlanterCheck Disabled Checked" BlueClayPlanterCheck hidden, "Blue Clay")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+14 vRedClayPlanterCheck Disabled Checked" RedClayPlanterCheck hidden, "Red Clay")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+14 vTackyPlanterCheck Disabled Checked" TackyPlanterCheck hidden, "Tacky")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+14 vPesticidePlanterCheck Disabled Checked" PesticidePlanterCheck hidden, "Pesticide")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+14 vHeatTreatedPlanterCheck Disabled Checked" HeatTreatedPlanterCheck hidden, "Heat-Treated")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+14 vHydroponicPlanterCheck Disabled Checked" HydroponicPlanterCheck hidden, "Hydroponic")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+14 vPetalPlanterCheck Disabled Checked" PetalPlanterCheck hidden, "Petal")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+14 w100 h13 vPlanterOfPlentyCheck Disabled Checked" PlanterOfPlentyCheck hidden, "Planter of Plenty")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+14 vPaperPlanterCheck Disabled Checked" PaperPlanterCheck hidden, "Paper")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp yp+14 vTicketPlanterCheck Disabled Checked" TicketPlanterCheck hidden, "Ticket")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "x152 y45 vPlasticPlanterCheck Disabled Checked" PlasticPlanterCheck hidden, "플라스틱")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+14 vCandyPlanterCheck Disabled Checked" CandyPlanterCheck hidden, "사탕")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+14 vBlueClayPlanterCheck Disabled Checked" BlueClayPlanterCheck hidden, "파란 점토")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+14 vRedClayPlanterCheck Disabled Checked" RedClayPlanterCheck hidden, "빨간 점토")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+14 vTackyPlanterCheck Disabled Checked" TackyPlanterCheck hidden, "끈적이")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+14 vPesticidePlanterCheck Disabled Checked" PesticidePlanterCheck hidden, "살충제")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+14 vHeatTreatedPlanterCheck Disabled Checked" HeatTreatedPlanterCheck hidden, "열처리")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+14 vHydroponicPlanterCheck Disabled Checked" HydroponicPlanterCheck hidden, "수경재배")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+14 vPetalPlanterCheck Disabled Checked" PetalPlanterCheck hidden, "꽃잎")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+14 w100 h13 vPlanterOfPlentyCheck Disabled Checked" PlanterOfPlentyCheck hidden, "풍요의 화분")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+14 vPaperPlanterCheck Disabled Checked" PaperPlanterCheck hidden, "종이")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp yp+14 vTicketPlanterCheck Disabled Checked" TicketPlanterCheck hidden, "티켓")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
 
-MainGui.Add("Text", "x155 y217 w80 h20 +BackgroundTrans vTextMax" hidden, "Max Planters")
+MainGui.Add("Text", "x155 y217 w80 h20 +BackgroundTrans vTextMax" hidden, "최대 화분 수")
 MainGui.Add("Text", "x222 y217 w24 vMaxAllowedPlantersText" hidden)
 MainGui.Add("UpDown", "vMaxAllowedPlanters Range0-3 Disabled" hidden, MaxAllowedPlanters).OnEvent("Change", ba_maxAllowedPlantersSwitch)
 MainGui.Add("Text", "x255 y28 w1 h204 0x7 vTextLine6" hidden)
 MainGui.Add("Text", "x255 y58 w240 h1 0x7 vTextLine7" hidden)
 
 MainGui.SetFont("s7")
-MainGui.Add("Text", "x250 y61 w100 h20 +Center +BackgroundTrans vTextZone1" hidden, "-- starting zone --")
-MainGui.Add("Text", "x250 y142 w100 h20 +Center +BackgroundTrans vTextZone2" hidden, "-- 5 bee zone --")
-MainGui.Add("Text", "x250 y195 w100 h20 +Center +BackgroundTrans vTextZone3" hidden, "-- 10 bee zone --")
-MainGui.Add("Text", "x375 y61 w100 h20 +Center +BackgroundTrans vTextZone4" hidden, "-- 15 bee zone --")
-MainGui.Add("Text", "x375 y128 w100 h20 +Center +BackgroundTrans vTextZone5" hidden, "-- 25 bee zone --")
-MainGui.Add("Text", "x375 y153 w100 h20 +Center +BackgroundTrans vTextZone6" hidden, "-- 35 bee zone --")
+MainGui.Add("Text", "x250 y61 w100 h20 +Center +BackgroundTrans vTextZone1" hidden, "-- 시작 구역 --")
+MainGui.Add("Text", "x250 y142 w100 h20 +Center +BackgroundTrans vTextZone2" hidden, "-- 5마리 구역 --")
+MainGui.Add("Text", "x250 y195 w100 h20 +Center +BackgroundTrans vTextZone3" hidden, "-- 10마리 구역 --")
+MainGui.Add("Text", "x375 y61 w100 h20 +Center +BackgroundTrans vTextZone4" hidden, "-- 15마리 구역 --")
+MainGui.Add("Text", "x375 y128 w100 h20 +Center +BackgroundTrans vTextZone5" hidden, "-- 25마리 구역 --")
+MainGui.Add("Text", "x375 y153 w100 h20 +Center +BackgroundTrans vTextZone6" hidden, "-- 35마리 구역 --")
 
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
-(GuiCtrl := MainGui.Add("CheckBox", "x258 y72 vDandelionFieldCheck Disabled Checked" DandelionFieldCheck hidden, "Dandelion (COM)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp y86 vSunflowerFieldCheck Disabled Checked" SunflowerFieldCheck hidden, "Sunflower (SAT)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp y100 vMushroomFieldCheck Disabled Checked" MushroomFieldCheck hidden, "Mushroom (MOT)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp y114 vBlueFlowerFieldCheck Disabled Checked" BlueFlowerFieldCheck hidden, "Blue Flower (REF)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp y128 vCloverFieldCheck Disabled Checked" CloverFieldCheck hidden, "Clover (INV)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp y153 vSpiderFieldCheck Disabled Checked" SpiderFieldCheck hidden, "Spider (MOT)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp y167 vStrawberryFieldCheck Disabled Checked" StrawberryFieldCheck hidden, "Strawberry (REF)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp y181 vBambooFieldCheck Disabled Checked" BambooFieldCheck hidden, "Bamboo (COM)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp y206 w93 h13 vPineappleFieldCheck Disabled Checked" PineappleFieldCheck hidden, "Pineapple (SAT)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp y220 vStumpFieldCheck Disabled Checked" StumpFieldCheck hidden, "Stump (MOT)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp+122 y72 vCactusFieldCheck Disabled Checked" CactusFieldCheck hidden, "Cactus (INV)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp y86 vPumpkinFieldCheck Disabled Checked" PumpkinFieldCheck hidden, "Pumpkin (SAT)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp y100 vPineTreeFieldCheck Disabled Checked" PineTreeFieldCheck hidden, "Pine Tree (COM)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp y114 vRoseFieldCheck Disabled Checked" RoseFieldCheck hidden, "Rose (MOT)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp y139 vMountainTopFieldCheck Disabled Checked" MountainTopFieldCheck hidden, "Mountain Top (INV)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp y164 vCoconutFieldCheck Disabled Checked" CoconutFieldCheck hidden, "Coconut (REF)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "xp y178 vPepperFieldCheck Disabled Checked" PepperFieldCheck hidden, "Pepper (INV)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "x258 y72 vDandelionFieldCheck Disabled Checked" DandelionFieldCheck hidden, "민들레 (COM)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp y86 vSunflowerFieldCheck Disabled Checked" SunflowerFieldCheck hidden, "해바라기 (SAT)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp y100 vMushroomFieldCheck Disabled Checked" MushroomFieldCheck hidden, "버섯 (MOT)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp y114 vBlueFlowerFieldCheck Disabled Checked" BlueFlowerFieldCheck hidden, "파란 꽃 (REF)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp y128 vCloverFieldCheck Disabled Checked" CloverFieldCheck hidden, "클로버 (INV)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp y153 vSpiderFieldCheck Disabled Checked" SpiderFieldCheck hidden, "거미 (MOT)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp y167 vStrawberryFieldCheck Disabled Checked" StrawberryFieldCheck hidden, "딸기 (REF)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp y181 vBambooFieldCheck Disabled Checked" BambooFieldCheck hidden, "대나무 (COM)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp y206 w93 h13 vPineappleFieldCheck Disabled Checked" PineappleFieldCheck hidden, "파인애플 (SAT)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp y220 vStumpFieldCheck Disabled Checked" StumpFieldCheck hidden, "그루터기 (MOT)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp+122 y72 vCactusFieldCheck Disabled Checked" CactusFieldCheck hidden, "선인장 (INV)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp y86 vPumpkinFieldCheck Disabled Checked" PumpkinFieldCheck hidden, "호박 (SAT)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp y100 vPineTreeFieldCheck Disabled Checked" PineTreeFieldCheck hidden, "소나무 숲 (COM)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp y114 vRoseFieldCheck Disabled Checked" RoseFieldCheck hidden, "장미 (MOT)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp y139 vMountainTopFieldCheck Disabled Checked" MountainTopFieldCheck hidden, "산꼭대기 (INV)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp y164 vCoconutFieldCheck Disabled Checked" CoconutFieldCheck hidden, "코코넛 (REF)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "xp y178 vPepperFieldCheck Disabled Checked" PepperFieldCheck hidden, "고추 (INV)")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
 
 MainGui.Add("Text", "x354 y196 w144 h36 0x7 vTextBox1" hidden)
-(GuiCtrl := MainGui.Add("CheckBox", "x358 y200 w138 h13 vConvertFullBagHarvest Disabled Checked" ConvertFullBagHarvest hidden, "Convert Full Bag Harvest")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
-(GuiCtrl := MainGui.Add("CheckBox", "x358 y216 w138 h13 vGatherPlanterLoot Disabled Checked" GatherPlanterLoot hidden, "Gather Planter Loot")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "x358 y200 w138 h13 vConvertFullBagHarvest Disabled Checked" ConvertFullBagHarvest hidden, "가방 가득 차면 변환")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
+(GuiCtrl := MainGui.Add("CheckBox", "x358 y216 w138 h13 vGatherPlanterLoot Disabled Checked" GatherPlanterLoot hidden, "화분 전리품 줍기")).Section := "Planters", GuiCtrl.OnEvent("Click", nm_saveConfig)
 SetLoadingProgress(38)
 
 ;Manual Planters
@@ -3466,13 +3466,13 @@ MPlanterList := ["", "Plastic", "Candy", "Blue Clay", "Red Clay", "Tacky", "Pest
 hidden := ((PlanterMode = 1) ? "" : " Hidden")
 
 ; Headers
-MainGui.Add("Text", "x67 y23 w92 +BackgroundTrans +Center vMHeader1Text" hidden, "Cycle #1")
-MainGui.Add("Text", "xp+96 yp wp +BackgroundTrans +Center vMHeader2Text" hidden, "Cycle #2")
-MainGui.Add("Text", "xp+96 yp wp +BackgroundTrans +Center vMHeader3Text" hidden, "Cycle #3")
+MainGui.Add("Text", "x67 y23 w92 +BackgroundTrans +Center vMHeader1Text" hidden, "사이클 #1")
+MainGui.Add("Text", "xp+96 yp wp +BackgroundTrans +Center vMHeader2Text" hidden, "사이클 #2")
+MainGui.Add("Text", "xp+96 yp wp +BackgroundTrans +Center vMHeader3Text" hidden, "사이클 #3")
 
 Loop 3 {
 	i := A_Index
-	MainGui.Add("Text", ((i = 1) ? "x5 y40" : "xs ys+29") " +Center Section vMSlot" i "PlanterText" hidden, "S" i " Planters:")
+	MainGui.Add("Text", ((i = 1) ? "x5 y40" : "xs ys+29") " +Center Section vMSlot" i "PlanterText" hidden, "S" i " 화분:")
 	Loop 9 {
 		hiddenPlanter := (((PlanterMode == 1) && (A_Index < 4)) ? "" : " Hidden")
 		(GuiCtrl := MainGui.Add("DropDownList", "x" (x := (Mod(A_Index, 3) = 1) ? "s+62" : "p+50") " ys-3 w92 vMSlot" i "Cycle" A_Index "Planter Disabled" hiddenPlanter, MPlanterList)).OnEvent("Change", mp_SaveConfig)
@@ -3482,28 +3482,28 @@ Loop 3 {
 		(GuiCtrl := MainGui.Add("DropDownList", "x" x " ys+17 w92 vMSlot" i "Cycle" A_Index "Field Disabled" hiddenPlanter, MFieldList)).OnEvent("Change", mp_SaveConfig)
 		if MSlot%i%Cycle%A_Index%Field
 			GuiCtrl.Text := MSlot%i%Cycle%A_Index%Field
-		MainGui.Add("CheckBox", "x" x " ys+41 w46 vMSlot" i "Cycle" A_Index "Glitter Disabled" hiddenPlanter " Checked" MSlot%i%Cycle%A_Index%Glitter, "Glitter").OnEvent("Click", mp_SaveConfig)
+		MainGui.Add("CheckBox", "x" x " ys+41 w46 vMSlot" i "Cycle" A_Index "Glitter Disabled" hiddenPlanter " Checked" MSlot%i%Cycle%A_Index%Glitter, "반짝이").OnEvent("Click", mp_SaveConfig)
 		x := (Mod(A_Index, 3) = 1) ? "s+108" : "p+46"
 		(GuiCtrl := MainGui.Add("DropDownList", "x" x " ys+38 w46 vMSlot" i "Cycle" A_Index "AutoFull Disabled" hiddenPlanter, ["Full", "Timed"])).OnEvent("Change", mp_SaveConfig)
 		GuiCtrl.Text := MSlot%i%Cycle%A_Index%AutoFull
 		SetLoadingProgress(17.25+i*20.25+A_Index*2.25)
 	}
-	MainGui.Add("Text", "xs ys+20 +Center Section vMSlot" i "FieldText" hidden, "S" i " Fields:")
-	MainGui.Add("Text", "xs ys+20 +Center Section vMSlot" i "SettingsText" hidden, "S" i " Settings:")
+	MainGui.Add("Text", "xs ys+20 +Center Section vMSlot" i "FieldText" hidden, "S" i " 필드:")
+	MainGui.Add("Text", "xs ys+20 +Center Section vMSlot" i "SettingsText" hidden, "S" i " 설정:")
 	if (i < 3)
 		MainGui.Add("Text", "xs ys+22 w350 h1 0x7 vMSlot" i "SeparatorLine" hidden)
 }
 
 ; page movement
-MainGui.Add("Text", "x360 y63 vMPageNumberText" hidden, "Page " (MPageIndex := 1))
+MainGui.Add("Text", "x360 y63 vMPageNumberText" hidden, "페이지 " (MPageIndex := 1))
 MainGui.Add("Button", "xp+36 y63 w11 h14 vMPageLeft Disabled" hidden, "<").OnEvent("Click", mp_UpdatePage)
 MainGui.Add("Button", "xp+13 y63 w11 h14 vMPageRight Disabled" hidden, ">").OnEvent("Click", mp_UpdatePage)
 MainGui.Add("Text", "x360 y80 h1 w60 0x7 vMPagesSeparatorLine" hidden)
 
 
-MainGui.Add("Text", "x371 y82 +BackgroundTrans Section +center vMCurrentCycle" hidden, "Current`nCycle:")
+MainGui.Add("Text", "x371 y82 +BackgroundTrans Section +center vMCurrentCycle" hidden, "현재`n사이클:")
 Loop 3 {
-	MainGui.Add("Text", ((A_Index = 1) ? "x428 y63" : "x428 ys+16") " w200 +BackgroundTrans Section vMSlot" A_Index "CycleText" hidden, "Slot " A_Index ": ")
+	MainGui.Add("Text", ((A_Index = 1) ? "x428 y63" : "x428 ys+16") " w200 +BackgroundTrans Section vMSlot" A_Index "CycleText" hidden, "슬롯 " A_Index ": ")
 	MainGui.Add("Text", ((A_Index = 1) ? "x476 y63" : "x476 ys") " w200 +BackgroundTrans Section vMSlot" A_Index "CycleNo" hidden, PlanterManualCycle%A_Index%)
 	MainGui.Add("Button", "x462 ys w11 h14 +Center vMSlot" A_Index "Left Disabled" hidden, "<").OnEvent("Click", mp_Slot%A_Index%ChangeLeft)
 	MainGui.Add("Button", "x484 ys w11 h14 +Center vMSlot" A_Index "Right Disabled" hidden, ">").OnEvent("Click", mp_Slot%A_Index%ChangeRight)
@@ -3514,8 +3514,8 @@ MainGui.Add("Text", "x355 y58 h1 w150 0x7 vMSliderSeparatorLine" hidden)
 
 ; disable automatic harvest
 MainGui.Add("Text", "x355 y112 h1 w150 0x7 Section vMPuffModeSeparatorLine" hidden)
-MainGui.Add("CheckBox", "xs+5 ys+4 w150 h16 vMPuffModeA Section Disabled Checked" MPuffModeA hidden, "Disable Auto-Harvest").OnEvent("Click", mp_MPuffMode)
-MainGui.Add("Text", "xs+16 ys+16 vMPuffModeText " hidden, "Slots:")
+MainGui.Add("CheckBox", "xs+5 ys+4 w150 h16 vMPuffModeA Section Disabled Checked" MPuffModeA hidden, "자동 수확 끄기").OnEvent("Click", mp_MPuffMode)
+MainGui.Add("Text", "xs+16 ys+16 vMPuffModeText " hidden, "슬롯:")
 MainGui.Add("CheckBox", "xs+46 yp-1 w24 h16 vMPuffMode1 Disabled Checked" MPuffMode1 hidden, 1).OnEvent("Click", mp_SaveConfig)
 MainGui.Add("CheckBox", "xs+70 yp w24 h16 vMPuffMode2 Disabled Checked" MPuffMode2 hidden, 2).OnEvent("Click", mp_SaveConfig)
 MainGui.Add("CheckBox", "xs+95 yp w24 h16 vMPuffMode3 Disabled Checked" MPuffMode3 hidden, 3).OnEvent("Click", mp_SaveConfig)
@@ -3523,8 +3523,8 @@ MainGui.Add("Button", "x484 yp+1 w11 h14 vMPuffModeHelp Disabled" hidden, "?").O
 
 ; gather in planter field and slots
 MainGui.Add("Text", "x355 y149 h1 w156 0x7 Section vMGatherSeparatorLine" hidden)
-MainGui.Add("CheckBox", "xs+5 ys+4 w150 h16 vMPlanterGatherA Section Disabled Checked" MPlanterGatherA hidden, "Gather in Planter Fields").OnEvent("Click", mp_MPlanterGatherSwitch_)
-MainGui.Add("Text", "xs+16 ys+16 vMPlanterGatherText " hidden, "Slots:")
+MainGui.Add("CheckBox", "xs+5 ys+4 w150 h16 vMPlanterGatherA Section Disabled Checked" MPlanterGatherA hidden, "화분 필드에서 채집").OnEvent("Click", mp_MPlanterGatherSwitch_)
+MainGui.Add("Text", "xs+16 ys+16 vMPlanterGatherText " hidden, "슬롯:")
 MainGui.Add("CheckBox", "xs+46 yp-1 w24 h16 vMPlanterGather1 Disabled Checked" MPlanterGather1 hidden, 1).OnEvent("Click", mp_SaveConfig)
 MainGui.Add("CheckBox", "xs+70 yp w24 h16 vMPlanterGather2 Disabled Checked" MPlanterGather2 hidden, 2).OnEvent("Click", mp_SaveConfig)
 MainGui.Add("CheckBox", "xs+95 yp w24 h16 vMPlanterGather3 Disabled Checked" MPlanterGather3 hidden, 3).OnEvent("Click", mp_SaveConfig)
@@ -3532,9 +3532,9 @@ MainGui.Add("Button", "x484 yp+1 w11 h14 vMPlanterGatherHelp Disabled" hidden, "
 
 ; harvest every interval
 MainGui.Add("Text", "x355 y186 h1 w150 0x7 Section vMHarvestSeparatorLine" hidden)
-MainGui.Add("CheckBox", "x360 ys+4 w138 h13 vMConvertFullBagHarvest Disabled Checked" MConvertFullBagHarvest hidden, "Convert Full Bag Harvest").OnEvent("Click", mp_SaveConfig)
-MainGui.Add("CheckBox", "x373 ys+19 w138 h13 vMGatherPlanterLoot Disabled Checked" MGatherPlanterLoot hidden, "Gather Planter Loot").OnEvent("Click", mp_SaveConfig)
-MainGui.Add("Text", "xs+6 ys+34 vMHarvestText Section" hidden, "Harvest every")
+MainGui.Add("CheckBox", "x360 ys+4 w138 h13 vMConvertFullBagHarvest Disabled Checked" MConvertFullBagHarvest hidden, "가방 가득 차면 변환").OnEvent("Click", mp_SaveConfig)
+MainGui.Add("CheckBox", "x373 ys+19 w138 h13 vMGatherPlanterLoot Disabled Checked" MGatherPlanterLoot hidden, "화분 전리품 줍기").OnEvent("Click", mp_SaveConfig)
+MainGui.Add("Text", "xs+6 ys+34 vMHarvestText Section" hidden, "수확 주기")
 MainGui.Add("Text", "xs+65 ys w48 vMHarvestInterval +Center +BackgroundTrans " hidden, MHarvestInterval)
 MainGui.Add("Button", "x471 ys w11 h14 vMHILeft Disabled" hidden, "<").OnEvent("Click", nm_MHarvestInterval)
 MainGui.Add("Button", "x484 ys w11 h14 vMHIRight Disabled" hidden, ">").OnEvent("Click", nm_MHarvestInterval)
@@ -5156,7 +5156,7 @@ nm_setBlenderData(GuiCtrl, *){
 		IniWrite 1, "settings\nm_config.ini", "Blender", "BlenderIndex" i
 		IniWrite 0, "settings\nm_config.ini", "Blender", "BlenderTime" i
 
-		MainGui["BlenderAdd" i].Text := ((BlenderItem%i% = "None" || BlenderItem%i% = "") ? "Add" : "Clear")
+		MainGui["BlenderAdd" i].Text := ((BlenderItem%i% = "None" || BlenderItem%i% = "") ? "추가" : "비우기")
 		MainGui["BlenderData" i].Text := "(" BlenderAmount%i% ") [" ((BlenderIndex%i% = "Infinite") ? "∞" : BlenderIndex%i%) "]"
 
 		MainGui["BlenderItem" i "Picture"].Value := ""
@@ -5191,7 +5191,7 @@ ba_AddBlenderItem(*){
 
 	MainGui["BlenderItem" BlenderaddIndex "Picture"].Value := hBitmapsSB[BlenderItem%BlenderaddIndex%] ? ("HBITMAP:*" hBitmapsSB[BlenderItem%BlenderaddIndex%]) : ""
 	MainGui["BlenderData" BlenderaddIndex].Text := "(" BlenderAmount%BlenderaddIndex% ") [" ((BlenderIndex%BlenderaddIndex% = "Infinite") ? "∞" : BlenderIndex%BlenderaddIndex%) "]"
-	MainGui["BlenderAdd" BlenderaddIndex].Text := ((AddBlenderItem = "None" || AddBlenderItem = "") ? "Add" : "Clear")
+	MainGui["BlenderAdd" BlenderaddIndex].Text := ((AddBlenderItem = "None" || AddBlenderItem = "") ? "추가" : "비우기")
 
 	For ui in uiList
 		MainGui[ui].Visible := 0
@@ -5241,7 +5241,7 @@ nm_EnableBeesmas(toggle){
 	if toggle {
 		beesmasActive := 1
 
-		MainGui["BeesmasGroupBox"].Text := "Beesmas (Active)"
+		MainGui["BeesmasGroupBox"].Text := "비즈마스 (진행 중)"
 
 		hBM := Gdip_CreateHBITMAPFromBitmap(bitmaps["beesmas"])
 		MainGui["BeesmasImage"].Value := "HBITMAP:*" hBM
@@ -5410,7 +5410,7 @@ nm_BossConfigHelp(*){ ; monster respawn time information
 }
 nm_saveAmulet(GuiCtrl, *){
 	global
-	MainGui[GuiCtrl.Name "Text"].Text := ((%GuiCtrl.Name% := GuiCtrl.Value) = 1) ? " Keep Old" : "Do Nothing"
+	MainGui[GuiCtrl.Name "Text"].Text := ((%GuiCtrl.Name% := GuiCtrl.Value) = 1) ? " 기존 유지" : "무시"
 	IniWrite GuiCtrl.Value, "settings\nm_config.ini", "Collect", GuiCtrl.Name
 }
 nm_CocoCrabCheck(*){
@@ -5718,7 +5718,7 @@ ba_setShrineData(GuiCtrl, *){
 		IniWrite 0, "settings\nm_config.ini", "Shrine", "ShrineAmount" i
 		IniWrite 1, "settings\nm_config.ini", "Shrine", "ShrineIndex" i
 
-		MainGui["ShrineAdd" i].Text := ((ShrineItem%i% = "None" || ShrineItem%i% = "") ? "Add" : "Clear")
+		MainGui["ShrineAdd" i].Text := ((ShrineItem%i% = "None" || ShrineItem%i% = "") ? "추가" : "비우기")
 		MainGui["ShrineData" i].Text := "(" ShrineAmount%i% ") [" ((ShrineIndex%i% = "Infinite") ? "∞" : ShrineIndex%i%) "]"
 
 		MainGui["ShrineItem" i "Picture"].Value := ""
@@ -5754,7 +5754,7 @@ ba_AddShrineItem(*){
 
 	MainGui["ShrineItem" ShrineaddIndex "Picture"].Value := hBitmapsSB[ShrineItem%ShrineaddIndex%] ? ("HBITMAP:*" hBitmapsSB[ShrineItem%ShrineaddIndex%]) : ""
 	MainGui["ShrineData" ShrineaddIndex].Text := "(" ShrineAmount%ShrineaddIndex% ") [" ((ShrineIndex%ShrineaddIndex% = "Infinite") ? "∞" : ShrineIndex%ShrineaddIndex%) "]"
-	MainGui["ShrineAdd" ShrineaddIndex].Text := ((AddShrineItem = "None" || AddShrineItem = "") ? "Add" : "Clear")
+	MainGui["ShrineAdd" ShrineaddIndex].Text := ((AddShrineItem = "None" || AddShrineItem = "") ? "추가" : "비우기")
 
 	For ui in uiList
 		MainGui[ui].Visible := 0
@@ -5810,7 +5810,7 @@ nm_StickerStackMode(GuiCtrl?, *){
 		StickerStackMode := (StickerStackMode != 1)
 
 	if (StickerStackMode = 0) {
-		MainGui["StickerStackModeText"].Move(, , 85), MainGui["StickerStackModeText"].Redraw(), MainGui["StickerStackModeText"].Text := "Detect"
+		MainGui["StickerStackModeText"].Move(, , 85), MainGui["StickerStackModeText"].Redraw(), MainGui["StickerStackModeText"].Text := "자동 감지"
 		MainGui["StickerStackTimer"].Visible := 0
 	} else {
 		MainGui["StickerStackModeText"].Move(, , 68), MainGui["StickerStackModeText"].Redraw(), MainGui["StickerStackModeText"].Text := hmsFromSeconds(StickerStackTimer)
@@ -5923,7 +5923,7 @@ nm_BoostChaserCheck(*){
 	if (BoostChaserCheck = 1) {
 		(IsSet(AFBGui) && IsObject(AFBGui)) && (AFBGui["AutoFieldBoostActive"].Value := AutoFieldBoostActive := 0)
 		IniWrite 0, "settings\nm_config.ini", "Boost", "AutoFieldBoostActive"
-		MainGui["AutoFieldBoostButton"].Text := "Auto Field Boost`n[OFF]"
+		MainGui["AutoFieldBoostButton"].Text := "자동 필드 부스트`n[꺼짐]"
 	}
 }
 nm_BoostedFieldSelectButton(*){
@@ -6179,11 +6179,11 @@ nm_autoFieldBoostCheck(*){
 			IniWrite 0, "settings\nm_config.ini", "Boost", "BoostChaserCheck"
 		} else {
 			AFBGui["AutoFieldBoostActive"].Value := AutoFieldBoostActive := 0
-			MainGui["AutoFieldBoostButton"].Text := "Auto Field Boost`n[OFF]"
+			MainGui["AutoFieldBoostButton"].Text := "자동 필드 부스트`n[꺼짐]"
 		}
 	}
 	IniWrite AutoFieldBoostActive, "settings\nm_config.ini", "Boost", "AutoFieldBoostActive"
-	MainGui["AutoFieldBoostButton"].Text := AutoFieldBoostActive ? "Auto Field Boost`n[ON]" : "Auto Field Boost`n[OFF]"
+	MainGui["AutoFieldBoostButton"].Text := AutoFieldBoostActive ? "자동 필드 부스트`n[켜짐]" : "자동 필드 부스트`n[꺼짐]"
 }
 nm_AFBDiceEnableCheck(*){
 	global
@@ -9964,7 +9964,7 @@ nm_showAdvancedSettings(*){
 	{
 		if (++i >= 7)
 		{
-			TabCtrl.Add(["Advanced"])
+			TabCtrl.Add(["고급"])
 			nm_AdvancedGUI(1), i := 0
 		}
 	}
@@ -9974,7 +9974,7 @@ nm_showAdvancedSettings(*){
 nm_AdvancedGUI(init:=0){
 	global
 	local hBM, GuiCtrl
-	TabCtrl.UseTab("Advanced")
+	TabCtrl.UseTab("고급")
 	MainGui.SetFont("s8 cDefault Norm", "Tahoma")
 	MainGui.SetFont("w700")
 	MainGui.Add("GroupBox", "x5 y24 w240 h90", "Fallback Private Servers")
@@ -10015,7 +10015,7 @@ nm_AdvancedGUI(init:=0){
 	MainGui.Add("Button", "x15 y164 w220 h22 vMainLoopPriorityButton", "Main Loop Priority List").OnEvent("Click", nm_priorityListGui)
 	if (init = 1)
 	{
-		TabCtrl.Choose("Advanced")
+		TabCtrl.Choose("고급")
 		IniWrite (BuffDetectReset := 1), "settings\nm_config.ini", "Settings", "BuffDetectReset"
 		MsgBox "
 		(
@@ -11827,7 +11827,7 @@ nm_Blender(){
 							IniWrite 1, "settings\nm_config.ini", "Blender", "BlenderIndex" BlenderRot
 							IniWrite 0, "settings\nm_config.ini", "Blender", "BlenderTime" BlenderRot
 
-							MainGui["BlenderAdd" BlenderRot].Text := ((BlenderItem%BlenderRot% = "None" || BlenderItem%BlenderRot% = "") ? "Add" : "Clear")
+							MainGui["BlenderAdd" BlenderRot].Text := ((BlenderItem%BlenderRot% = "None" || BlenderItem%BlenderRot% = "") ? "추가" : "비우기")
 							MainGui["BlenderData" BlenderRot].Text := "(" BlenderAmount%BlenderRot% ") [" ((BlenderIndex%BlenderRot% = "Infinite") ? "∞" : BlenderIndex%BlenderRot%) "]"
 
 							MainGui["BlenderItem" BlenderRot "Picture"].Value := ""
@@ -13659,7 +13659,7 @@ nm_AutoFieldBoost(fieldName){
 	if(not AutoFieldBoostActive)
 		return
 	if(AFBHoursLimitEnable && (nowUnix()-serverStart)>(AFBHoursLimit*60*60)){
-		MainGui["AutoFieldBoostButton"].Text := "Auto Field Boost`n[OFF]"
+		MainGui["AutoFieldBoostButton"].Text := "자동 필드 부스트`n[꺼짐]"
 		try AFBGui["AutoFieldBoostActive"].Value := 0
 		IniWrite AutoFieldBoostActive := 0, "settings\nm_config.ini", "Boost", "AutoFieldBoostActive"
 		return
@@ -13788,7 +13788,7 @@ nm_fieldBoostDice(){
 		}
 		if(not AFBGlitterEnable and not AFBDiceEnable){
 			try AFBGui["AutoFieldBoostActive"].Value := 0
-			MainGui["AutoFieldBoostButton"].Text := "Auto Field Boost`n[OFF]"
+			MainGui["AutoFieldBoostButton"].Text := "자동 필드 부스트`n[꺼짐]"
 			IniWrite AutoFieldBoostActive := 0, "settings\nm_config.ini", "Boost", "AutoFieldBoostActive"
 		}
 	} else {
@@ -13851,7 +13851,7 @@ nm_fieldBoostGlitter(){
 		}
 		if(not AFBGlitterEnable and not AFBDiceEnable){
 			try AFBGui["AutoFieldBoostActive"].Value := 0
-			MainGui["AutoFieldBoostButton"].Text := "Auto Field Boost`n[OFF]"
+			MainGui["AutoFieldBoostButton"].Text := "자동 필드 부스트`n[꺼짐]"
 			IniWrite AutoFieldBoostActive := 0, "settings\nm_config.ini", "Boost", "AutoFieldBoostActive"
 		}
 		AFBuseGlitter:=0
@@ -22982,7 +22982,7 @@ nm_UpdateGUIVar(var)
 			case "BlenderItem1", "BlenderItem2", "BlenderItem3":
 			MainGui[k "Picture"].Value := hBitmapsSB[%k%] ? ("HBITMAP:*" hBitmapsSB[%k%]) : ""
 			z := SubStr(k, -1)
-			MainGui["BlenderAdd" z].Text := (BlenderItem%z% = "None") ? "Add" : "Clear"
+			MainGui["BlenderAdd" z].Text := (BlenderItem%z% = "None") ? "추가" : "비우기"
 
 			case "BlenderIndex1", "BlenderIndex2", "BlenderIndex3":
 			Num := SubStr(k, -1)
@@ -22999,7 +22999,7 @@ nm_UpdateGUIVar(var)
 			case "ShrineItem1", "ShrineItem2":
 			MainGui[k "Picture"].Value := hBitmapsSB[%k%] ? ("HBITMAP:*" hBitmapsSB[%k%]) : ""
 			z := SubStr(k, -1)
-			MainGui["ShrineAdd" z].Text := (ShrineItem%z% = "None") ? "Add" : "Clear"
+			MainGui["ShrineAdd" z].Text := (ShrineItem%z% = "None") ? "추가" : "비우기"
 
 			case "ShrineIndex1", "ShrineIndex2":
 			Num := SubStr(k, -1)
