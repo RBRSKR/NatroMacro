@@ -51,12 +51,15 @@ def main(extract, tsv, out):
             #   ~~~ id
             #   원문 조각 (한 줄)
             #   번역 조각 (한 줄)
+            #   ("~~~ id *" 이면 같은 조각이 여러 번 나와도 모두 바꾼다)
             k = line[4:].strip()
+            every = k.endswith("*")
+            k = k.rstrip("* ").strip()
             old, new = lines[n], lines[n + 1]
             n += 2
             src = data[k]["src"]
             cur = table.get(k, {"src": src, "ko": src})["ko"]
-            if cur.count(old) != 1:
+            if (cur.count(old) < 1) if every else (cur.count(old) != 1):
                 raise SystemExit(f"{tsv}:{n} id {k}: 원문 조각이 정확히 한 번 나와야 함 ({cur.count(old)}번): {old[:60]!r}")
             if src[0] in new and src[0] not in old:
                 raise SystemExit(f"{tsv}:{n} id {k}: 번역 조각에 바깥 따옴표 {src[0]} 가 새로 들어감")

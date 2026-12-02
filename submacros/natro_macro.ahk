@@ -7797,7 +7797,7 @@ nm_ResetFieldDefault(GuiCtrl, *){
 				FieldDefault[k]["drift"]:=v["drift"]
 				for i,j in FieldDefault[k]
 					IniWrite j, "settings\field_config.ini", k, i
-				MsgBox "Changed " k " field defaults back to their standard settings!", "필드 기본값 초기화", 0x40040 " Owner" MainGui.Hwnd
+				MsgBox "" k " 필드 기본값을 표준 설정으로 되돌렸습니다!", "필드 기본값 초기화", 0x40040 " Owner" MainGui.Hwnd
 			}
 
 			break
@@ -9375,7 +9375,7 @@ blc_mutations(*) {
 				blc_start()
 			case "help":
 				ReplaceSystemCursors()	
-				Msgbox("This feature allows you to roll royal jellies until you obtain your specified bees and/or mutations!``n``nTo use:``n- Select the bees and mutations you want``n- Make sure your in-game Auto-Jelly settings are right``n- Put a neonberry on the bee you want to change (if trying ``n  to obtain a mutated bee) ``n- Use one royal jelly on the bee and click Yes``n- Click on Roll.``n``nTo stop: ``n- Press the escape key``n``nAdditional options:``n- Stop on Gifteds stops on any gifted bee, ``n  ignoring the mutation and your bee selection``n- Stop on Mythics stops on any mythic bee, ``n  ignoring the mutation and your bee selection", "Auto-Jelly Help", "0x40040")
+				Msgbox("원하는 벌이나 돌연변이가 나올 때까지 로열 젤리를 굴리는 기능입니다!``n``n사용 방법:``n- 원하는 벌과 돌연변이를 고르세요``n- 게임 안의 Auto-Jelly 설정이 맞는지 확인하세요``n- (돌연변이 벌을 노린다면) 바꿀 벌에 네온베리를 먹이세요``n- 그 벌에 로열 젤리를 하나 쓰고 Yes를 누르세요``n- Roll을 누르세요.``n``n멈추려면:``n- Esc 키를 누르세요``n``n추가 옵션:``n- Stop on Gifteds: 돌연변이와 벌 선택을 무시하고``n  기프티드 벌이 나오면 멈춥니다``n- Stop on Mythics: 돌연변이와 벌 선택을 무시하고``n  신화 벌이 나오면 멈춥니다", "자동 젤리 도움말", "0x40040")
 			case "selectAll":
 				IniWrite(%mgui[ctrl].name% ^= 1, ".\settings\mutations.ini", "bees", mgui[ctrl].name)
 			case "Bomber", "Brave", "Bumble", "Cool", "Hasty", "Looker", "Rad", "Rascal", "Stubborn", "Bubble", "Bucko", "Commander", "Demo", "Exhausted", "Fire", "Frosty", "Honey", "Rage", "Riley":
@@ -9470,7 +9470,7 @@ blc_mutations(*) {
 			}
 		}
 		if !(ocr_enabled) && mutations
-			msgbox "OCR is disabled. This means that the macro will not be able to detect mutations.",, 0x40010
+			msgbox "OCR이 꺼져 있습니다. 매크로가 돌연변이를 감지할 수 없습니다.",, 0x40010
 		list := ocr("ShowAvailableLanguages")
 		lang:="en-"
 		Loop Parse list, "``n", "``r" {
@@ -9481,14 +9481,14 @@ blc_mutations(*) {
 		}
 		if (ocr_language = "" && ocr_enabled)
 			if ((ocr_language := SubStr(list, 1, InStr(list, "``n")-1)) = "")
-				return msgbox("No OCR supporting languages are installed on your system! Please follow the Knowledge Base guide to install a supported language as a secondary language on Windows.", "WARNING!!", 0x1030)
+				return msgbox("OCR을 지원하는 언어가 설치되어 있지 않습니다! 지식 베이스 안내에 따라 윈도우에 지원 언어(예: 영어)를 보조 언어로 설치하세요.", "경고!!", 0x1030)
 		if !(hwndRoblox:=GetRobloxHWND()) || !(GetRobloxClientPos(), windowWidth)
-			return msgbox("You must have Bee Swarm Simulator open to use this!", "Auto-Jelly", 0x40030)
+			return msgbox("이 기능을 쓰려면 벌때 시뮬레이터가 켜져 있어야 합니다!", "자동 젤리", 0x40030)
 		if !selectedBees.length
-			return msgbox("You must select at least one bee to run this macro!", "Auto-Jelly", 0x40030)
+			return msgbox("벌을 하나 이상 선택해야 실행할 수 있습니다!", "자동 젤리", 0x40030)
 		yOffset := GetYOffset(hwndRoblox, &fail)
 		if fail	
-			MsgBox("Unable to detect in-game GUI offset!``nThis means the macro will NOT work correctly!``n``nThere are a few reasons why this can happen:``n- Incorrect graphics settings (check Troubleshooting Guide!)``n- Your Experience Language is not set to English``n- Something is covering the top of your Roblox window``n``nJoin our Discord server for support!", "WARNING!!", 0x1030 " T60")
+			MsgBox("게임 내 GUI 위치를 감지할 수 없습니다!``n이 상태에서는 매크로가 제대로 작동하지 않습니다!``n``n이 문제가 생기는 이유는 다음과 같습니다:``n- 잘못된 그래픽 설정 (문제 해결 가이드를 확인하세요!)``n- 로블록스 경험 언어가 영어(English)로 설정되어 있지 않음``n- 로블록스 창 위쪽을 무언가가 가리고 있음``n``n도움이 필요하면 디스코드 서버에 들어오세요!", "경고!!", 0x1030 " T60")
 		if mgui is Gui
 			mgui.hide()
 		While !stopping {
@@ -9500,14 +9500,14 @@ blc_mutations(*) {
 				for i, j in ["Buoyant", "Fuzzy", "Precise", "Spicy", "Tadpole", "Vector"]
 					if Gdip_ImageSearch(pBitmap, bitmaps["-" j]) || Gdip_ImageSearch(pBitmap, bitmaps["+" j]) {
 						Gdip_DisposeImage(pBitmap)
-						msgbox "Found a mythic bee!", "Auto-Jelly", 0x40040
+						msgbox "신화 벌이 나왔습니다!", "자동 젤리", 0x40040
 						break 2
 					}
 			if giftedStop
 				for i, j in beeArr {
 					if Gdip_ImageSearch(pBitmap, bitmaps["+" j]) {
 						Gdip_DisposeImage(pBitmap)
-						msgbox "Found a gifted bee!", "Auto-Jelly", 0x40040
+						msgbox "기프티드 벌이 나왔습니다!", "자동 젤리", 0x40040
 						break 2	
 					}	
 				}
@@ -9516,7 +9516,7 @@ blc_mutations(*) {
 				if Gdip_ImageSearch(pBitmap, bitmaps["-" j]) || Gdip_ImageSearch(pBitmap, bitmaps["+" j]) {
 					if (!mutations || !ocr_enabled || !selectedMutations.length) {
 						Gdip_DisposeImage(pBitmap)
-						if msgbox("Found a match!``nDo you want to keep this?","Auto-Jelly!", 0x40044) = "Yes"
+						if msgbox("원하는 벌이 나왔습니다!``n이 벌을 유지할까요?","자동 젤리!", 0x40044) = "Yes"
 							break 2
 						else
 							continue 2
@@ -9544,7 +9544,7 @@ blc_mutations(*) {
 					}
 			if !found
 				continue
-			if msgbox("Found a match!``nDo you want to keep this?","Auto-Jelly!", 0x40044) = "Yes"
+			if msgbox("원하는 벌이 나왔습니다!``n이 벌을 유지할까요?","자동 젤리!", 0x40044) = "Yes"
 				break
 		}
 		hotkey "~*esc", stopToggle, "Off"
@@ -10100,12 +10100,12 @@ nm_testButton(*){
 		ActivateRoblox()
 		GetRobloxClientPos()
 		SendEvent "{Click " windowX+350 " " windowY+offsetY+100 " 0}"
-		' ((TestMsgBox = 1) ? 'if (MsgBox("Start Cycle: " A_Index "``r``nContinue?", "Test Paths/Patterns", 0x40044) != "Yes")`r`nExitApp' : 'tooltip "Testing``nCycle: " A_Index') '
+		' ((TestMsgBox = 1) ? 'if (MsgBox("사이클 시작: " A_Index "``r``n계속할까요?", "경로/패턴 테스트", 0x40044) != "Yes")`r`nExitApp' : 'tooltip "테스트 중``n사이클: " A_Index') '
 		' ((TestReset = 1) ? "nm_reset()" : "") '
 		' Test1 '
 		' Test2 '
 	}
-	MsgBox "Test Complete!", "Test Paths/Patterns", 0x40040
+	MsgBox "테스트 완료!", "경로/패턴 테스트", 0x40040
 	ExitApp
 	'
 	)
@@ -10184,7 +10184,7 @@ nm_priorityListGui(*) {
 	]
 
 	nm_priorityGui()
-	Msgbox("Warning:``n``nThis option will change the ORDER in which the macro attempts each task, but not necessarily the AMOUNT OF TIME spent on each task.``n``nIf you have enabled any Gather Interrupts, or options requiring interrupts, those will also override the order you specify here. For example:``n- if you enable Vicious Bee or Night Memory Match, it will interrupt gather to attempt these every night time even if you place these lower on the priority list.``n- if you enable Gather Interrupt for Quests or Bug Kills, it will interrupt gather to do these tasks every time they come off cool-down, even if you place them lower on the priority list.``n``nGenerally, the DEFAULT ORDER is recommended in most cases.","Priority list",0x40040)
+	Msgbox("경고:``n``n이 옵션은 매크로가 각 작업을 시도하는 순서를 바꾸지만, 각 작업에 쓰는 시간까지 바꾸지는 않습니다.``n``n채집 중단이나 중단이 필요한 옵션을 켰다면, 그 옵션이 여기서 정한 순서보다 우선합니다. 예를 들어:``n- 포악한 벌이나 밤 메모리 매치를 켜면, 우선순위를 낮게 두어도 밤마다 채집을 멈추고 시도합니다.``n- 퀘스트나 몬스터 처치에 채집 중단을 켜면, 우선순위를 낮게 두어도 재사용 대기가 끝날 때마다 채집을 멈추고 처리합니다.``n``n대부분의 경우 기본 순서를 권장합니다.","우선순위 목록",0x40040)
 
 	priorityGui["moveRegion"].move(0, 0, w-42, 30)
 	priorityGui["close"].move(w-42, 4, 28, 28)
@@ -10270,7 +10270,7 @@ nm_priorityListGui(*) {
 				updateInt("priorityListNumeric", 12345678)
 				nm_priorityGui()
 			case "ToolTip":
-				Msgbox("Priority List``r``n``r``nDrag and drop to reorder the priority list.``r``nPress Reset to reset the priority list back to default.``n``nNote:``n - The priority list will not override interrupts, e.g., for bug kills or vicious bee.``n - In one loop each task will be completed.``n - The DEFAULT priority is usually optimal for most players.","Priority List",0x40040)
+				Msgbox("우선순위 목록``r``n``r``n끌어서 놓으면 순서를 바꿀 수 있습니다.``r``nReset을 누르면 기본 순서로 되돌립니다.``n``n참고:``n - 우선순위 목록은 몬스터 처치나 포악한 벌 같은 중단 동작보다 우선하지 않습니다.``n - 한 번의 루프에서 모든 작업을 한 번씩 수행합니다.``n - 대부분의 플레이어에게는 기본 우선순위가 가장 좋습니다.","우선순위 목록",0x40040)
 			default:
 				MouseGetPos(,&y)
 				priorityGui.GetPos(,&wy)
@@ -10549,13 +10549,13 @@ robloxFPSGui(*) {
 			}
 			catch {
 				MsgBox(
-					"Failed to write FPS settings to " robloxtype " Roblox settings file.`nSupposed path: "
+					"FPS 설정을 다음 로블록스 설정 파일에 쓰지 못했습니다: " robloxtype " 버전.`n예상 경로: "
 					StrReplace(xmlpath, EnvGet("USERPROFILE"), "%USERPROFILE%")
 					, , 0x40030
 				)
 				continue
 			}
-			MsgBox(robloxtype " Roblox FPS limit has been set to " ((newfps = "-1") ? "60" : newfps) "", , 0x40040)
+			MsgBox(robloxtype " 버전 로블록스 FPS 제한을 다음 값으로 설정했습니다: " ((newfps = "-1") ? "60" : newfps) "", , 0x40040)
 			%prefix%fps = newfps
 		}
 	}

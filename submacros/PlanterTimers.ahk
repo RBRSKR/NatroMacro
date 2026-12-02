@@ -29,7 +29,7 @@ if (A_PtrSize != 4)
 	SplitPath(A_AhkPath, , &ahkDirectory)
 
 	if (!FileExist(ahkPath := ahkDirectory "\AutoHotkey32.exe"))
-		MsgBox "Couldn't find the 32-bit version of Autohotkey in:`n" ahkPath, "Error", 0x10
+		MsgBox "32비트 AutoHotkey를 찾을 수 없습니다:`n" ahkPath, "오류", 0x10
 	else
 		ReloadScript(ahkpath)
 
