@@ -46,6 +46,22 @@ def main(extract, tsv, out):
                 raise SystemExit(f"{tsv}:{n} id {k}: 원문은 한 줄인데 여러 줄 번역")
             table[k] = {"src": src, "ko": src[0] + body + src[-1]}
             continue
+        if line.startswith("~~~ "):
+            # 부분 교체: 큰 리터럴(생성 스크립트 코드 등) 안의 한 조각만 바꾼다
+            #   ~~~ id
+            #   원문 조각 (한 줄)
+            #   번역 조각 (한 줄)
+            k = line[4:].strip()
+            old, new = lines[n], lines[n + 1]
+            n += 2
+            src = data[k]["src"]
+            cur = table.get(k, {"src": src, "ko": src})["ko"]
+            if cur.count(old) != 1:
+                raise SystemExit(f"{tsv}:{n} id {k}: 원문 조각이 정확히 한 번 나와야 함 ({cur.count(old)}번): {old[:60]!r}")
+            if src[0] in new and src[0] not in old:
+                raise SystemExit(f"{tsv}:{n} id {k}: 번역 조각에 바깥 따옴표 {src[0]} 가 새로 들어감")
+            table[k] = {"src": src, "ko": cur.replace(old, new)}
+            continue
         if not line.strip() or line.startswith("#"):
             continue
         k, ko = line.split("\t", 1)

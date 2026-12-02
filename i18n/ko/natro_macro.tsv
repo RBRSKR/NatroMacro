@@ -1581,3 +1581,54 @@
 10268	웹 로블록스 FPS
 10272	UWP 로블록스 FPS
 10276	적용
+
+# ---- 쓴베리 자동 먹이기 / 기본 벌 교체: 실행 시 생성되는 스크립트 안의 메시지 (부분 교체) ----
+# MsgBox 반환값 비교 ("Cancel", "Yes", "No") 와 내부 이스케이프(``n, `') 는 그대로 둔다
+~~~ 9134
+MsgBox("BITTERBERRY AUTO FEEDER v0.2 by anniespony#8135``nMake sure BEE SLOT TO MUTATE is always visible``nDO NOT MOVE THE SCREEN OR RESIZE WINDOW FROM NOW ON.``nMAKE SURE BEE IS RADIOACTIVE AT ALL TIMES!", "Bitterberry Auto-Feeder v0.2"
+MsgBox("쓴베리 자동 먹이기 v0.2 (제작: anniespony#8135)``n돌연변이시킬 벌 슬롯이 항상 화면에 보이게 하세요``n지금부터 화면을 움직이거나 창 크기를 바꾸지 마세요.``n벌이 항상 방사능(Radioactive) 상태인지 확인하세요!", "쓴베리 자동 먹이기 v0.2"
+~~~ 9134
+InputBox("Enter the amount of bitterberry used each time", "How many bitterberry?"
+InputBox("한 번에 사용할 쓴베리 개수를 입력하세요", "쓴베리 몇 개?"
+~~~ 9134
+MsgBox("You have entered " bitterberrynos " which is more than 30.``nAre you sure?", "Bitterberry Auto-Feeder v0.2"
+MsgBox("입력한 값 " bitterberrynos "은(는) 30보다 큽니다.``n정말 이대로 할까요?", "쓴베리 자동 먹이기 v0.2"
+~~~ 9134
+MsgBox "You must enter a number for Bitterberries!!``nStopping Feeder!", "Bitterberry Auto-Feeder v0.2"
+MsgBox "쓴베리 개수는 숫자로 입력해야 합니다!!``n먹이기를 멈춥니다!", "쓴베리 자동 먹이기 v0.2"
+~~~ 9134
+MsgBox("After dismissing this message,``nleft click ONLY once on BEE SLOT", "Bitterberry Auto-Feeder v0.2"
+MsgBox("이 메시지를 닫은 뒤,``n벌 슬롯을 왼쪽 클릭으로 딱 한 번만 누르세요", "쓴베리 자동 먹이기 v0.2"
+~~~ 9134
+MsgBox "Unable to detect in-game GUI offset!``nStopping Feeder!``n``nThere are a few reasons why this can happen, including:``n - Incorrect graphics settings``n - Your `'Experience Language`' is not set to English``n - Something is covering the top of your Roblox window``n``nJoin our Discord server for support and our Knowledge Base post on this topic (Unable to detect in-game GUI offset)!", "WARNING!!"
+MsgBox "게임 내 GUI 위치를 감지할 수 없습니다!``n먹이기를 멈춥니다!``n``n이 문제가 생기는 이유는 다음과 같습니다:``n - 잘못된 그래픽 설정``n - 로블록스 `'경험 언어`'가 영어(English)로 설정되어 있지 않음``n - 로블록스 창 위쪽을 무언가가 가리고 있음``n``n도움이 필요하면 디스코드 서버와 지식 베이스의 관련 글(Unable to detect in-game GUI offset)을 참고하세요!", "경고!!"
+~~~ 9134
+MsgBox "You ran out of Bitterberries!", "Bitterberry Auto-Feeder v0.2"
+MsgBox "쓴베리가 다 떨어졌습니다!", "쓴베리 자동 먹이기 v0.2"
+~~~ 9134
+MsgBox("SUCCESS!!!!``nKeep this?", "Bitterberry Auto-Feeder v0.2"
+MsgBox("성공!!!!``n이 벌을 유지할까요?", "쓴베리 자동 먹이기 v0.2"
+~~~ 9141
+MsgBox("WELCOME TO THE BASIC BEE REPLACEMENT PROGRAM!!!!!``nMade by anniespony#8135``n``nMake sure BEE SLOT TO CHANGE is always visible``nDO NOT MOVE THE SCREEN OR RESIZE WINDOW FROM NOW ON.``nMAKE SURE AUTO-JELLY IS DISABLED!!", "Basic Bee Replacement Program"
+MsgBox("기본 벌 교체 프로그램에 오신 것을 환영합니다!!!!!``n제작: anniespony#8135``n``n바꿀 벌 슬롯이 항상 화면에 보이게 하세요``n지금부터 화면을 움직이거나 창 크기를 바꾸지 마세요.``n자동 젤리는 반드시 꺼 두세요!!", "기본 벌 교체 프로그램"
+~~~ 9141
+MsgBox("After dismissing this message,``nleft click ONLY once on BEE SLOT", "Basic Bee Replacement Program"
+MsgBox("이 메시지를 닫은 뒤,``n벌 슬롯을 왼쪽 클릭으로 딱 한 번만 누르세요", "기본 벌 교체 프로그램"
+~~~ 9141
+MsgBox "Unable to detect in-game GUI offset!``nStopping Hatcher!``n``nThere are a few reasons why this can happen, including:``n - Incorrect graphics settings``n - Your `'Experience Language`' is not set to English``n - Something is covering the top of your Roblox window``n``nJoin our Discord server for support and our Knowledge Base post on this topic (Unable to detect in-game GUI offset)!", "WARNING!!"
+MsgBox "게임 내 GUI 위치를 감지할 수 없습니다!``n부화를 멈춥니다!``n``n이 문제가 생기는 이유는 다음과 같습니다:``n - 잘못된 그래픽 설정``n - 로블록스 `'경험 언어`'가 영어(English)로 설정되어 있지 않음``n - 로블록스 창 위쪽을 무언가가 가리고 있음``n``n도움이 필요하면 디스코드 서버와 지식 베이스의 관련 글(Unable to detect in-game GUI offset)을 참고하세요!", "경고!!"
+~~~ 9141
+MsgBox "You ran out of " ((rj = 1) ? "Royal Jellies!" : "Basic Eggs!"), "Basic Bee Replacement Program"
+MsgBox "다 떨어졌습니다: " ((rj = 1) ? "로열 젤리!" : "기본 알!"), "기본 벌 교체 프로그램"
+~~~ 9141
+MsgBox("MYTHIC!!!!``nKeep this?", "Basic Bee Replacement Program"
+MsgBox("신화 벌!!!!``n이 벌을 유지할까요?", "기본 벌 교체 프로그램"
+
+# ---- 경로 테스트 오류 (10089줄) ----
+10130	이(가) 켜져 있지만 올바르지 않습니다!
+~~~ 9141
+MsgBox "SUCCESS!!!!", "Basic Bee Replacement Program"
+MsgBox "성공!!!!", "기본 벌 교체 프로그램"
+~~~ 9141
+MsgBox("GIFTED!!!!``nKeep this?", "Basic Bee Replacement Program"
+MsgBox("기프티드!!!!``n이 벌을 유지할까요?", "기본 벌 교체 프로그램"

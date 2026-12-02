@@ -8234,20 +8234,20 @@ nm_BitterberryFeeder(*)
 	bitmaps["greensuccess"] := Gdip_BitmapFromBase64("iVBORw0KGgoAAAANSUhEUgAAAA4AAAALCAYAAABPhbxiAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAhdEVYdENyZWF0aW9uIFRpbWUAMjAyMzowMzowOCAxNToyMzo1N/c+ABwAAAAdSURBVChTY3T+H/6fgQzABKVJBqMa8YDhr5GBAQBwxAKu5PiUjAAAAA5lWElmTU0AKgAAAAgAAAAAAAAA0lOTAAAAAElFTkSuQmCC")
 	#Include "%A_ScriptDir%\nm_image_assets\offset\bitmaps.ahk"
 
-	if (MsgBox("BITTERBERRY AUTO FEEDER v0.2 by anniespony#8135``nMake sure BEE SLOT TO MUTATE is always visible``nDO NOT MOVE THE SCREEN OR RESIZE WINDOW FROM NOW ON.``nMAKE SURE BEE IS RADIOACTIVE AT ALL TIMES!", "Bitterberry Auto-Feeder v0.2", 0x40001) = "Cancel")
+	if (MsgBox("쓴베리 자동 먹이기 v0.2 (제작: anniespony#8135)``n돌연변이시킬 벌 슬롯이 항상 화면에 보이게 하세요``n지금부터 화면을 움직이거나 창 크기를 바꾸지 마세요.``n벌이 항상 방사능(Radioactive) 상태인지 확인하세요!", "쓴베리 자동 먹이기 v0.2", 0x40001) = "Cancel")
 		ExitApp
 
-	bitterberrynos := InputBox("Enter the amount of bitterberry used each time", "How many bitterberry?", "w320 h180 T60").Value
+	bitterberrynos := InputBox("한 번에 사용할 쓴베리 개수를 입력하세요", "쓴베리 몇 개?", "w320 h180 T60").Value
 	if IsInteger(bitterberrynos) {
 		if (bitterberrynos > 30)
-			if (MsgBox("You have entered " bitterberrynos " which is more than 30.``nAre you sure?", "Bitterberry Auto-Feeder v0.2", 0x40034) = "No")
+			if (MsgBox("입력한 값 " bitterberrynos "은(는) 30보다 큽니다.``n정말 이대로 할까요?", "쓴베리 자동 먹이기 v0.2", 0x40034) = "No")
 				ExitApp
 	} else {
-		MsgBox "You must enter a number for Bitterberries!!``nStopping Feeder!", "Bitterberry Auto-Feeder v0.2", 0x40010
+		MsgBox "쓴베리 개수는 숫자로 입력해야 합니다!!``n먹이기를 멈춥니다!", "쓴베리 자동 먹이기 v0.2", 0x40010
 		ExitApp
 	}
 
-	if (MsgBox("After dismissing this message,``nleft click ONLY once on BEE SLOT", "Bitterberry Auto-Feeder v0.2", 0x40001) = "Cancel")
+	if (MsgBox("이 메시지를 닫은 뒤,``n벌 슬롯을 왼쪽 클릭으로 딱 한 번만 누르세요", "쓴베리 자동 먹이기 v0.2", 0x40001) = "Cancel")
 		ExitApp
 
 	hwnd := GetRobloxHWND()
@@ -8255,7 +8255,7 @@ nm_BitterberryFeeder(*)
 	GetRobloxClientPos(hwnd)
 	offsetY := GetYOffset(hwnd, &offsetfail)
 	if (offsetfail = 1) {
-		MsgBox "Unable to detect in-game GUI offset!``nStopping Feeder!``n``nThere are a few reasons why this can happen, including:``n - Incorrect graphics settings``n - Your `'Experience Language`' is not set to English``n - Something is covering the top of your Roblox window``n``nJoin our Discord server for support and our Knowledge Base post on this topic (Unable to detect in-game GUI offset)!", "WARNING!!", "0x40030"
+		MsgBox "게임 내 GUI 위치를 감지할 수 없습니다!``n먹이기를 멈춥니다!``n``n이 문제가 생기는 이유는 다음과 같습니다:``n - 잘못된 그래픽 설정``n - 로블록스 `'경험 언어`'가 영어(English)로 설정되어 있지 않음``n - 로블록스 창 위쪽을 무언가가 가리고 있음``n``n도움이 필요하면 디스코드 서버와 지식 베이스의 관련 글(Unable to detect in-game GUI offset)을 참고하세요!", "경고!!", "0x40030"
 		ExitApp
 	}
 
@@ -8284,7 +8284,7 @@ nm_BitterberryFeeder(*)
 	{
 		if ((pos := nm_InventorySearch("bitterberry", "down", , , , (A_Index = 1) ? 40 : 4)) = 0)
 		{
-			MsgBox "You ran out of Bitterberries!", "Bitterberry Auto-Feeder v0.2", 0x40010
+			MsgBox "쓴베리가 다 떨어졌습니다!", "쓴베리 자동 먹이기 v0.2", 0x40010
 			break
 		}
 		GetRobloxClientPos(hwnd)
@@ -8320,7 +8320,7 @@ nm_BitterberryFeeder(*)
 
 		pBMScreen := Gdip_BitmapFromScreen(windowX+windowWidth//2-295 "|" windowY+offsetY+((4*windowHeight)//10 - 15) "|150|50")
 		if (Gdip_ImageSearch(pBMScreen, bitmaps["greensuccess"], , , , , , 20) = 1) {
-			if (MsgBox("SUCCESS!!!!``nKeep this?", "Bitterberry Auto-Feeder v0.2", 0x40024) = "Yes")
+			if (MsgBox("성공!!!!``n이 벌을 유지할까요?", "쓴베리 자동 먹이기 v0.2", 0x40024) = "Yes")
 			{
 				Gdip_DisposeImage(pBMScreen)
 				break
@@ -8385,17 +8385,17 @@ nm_BasicEggHatcher(*)
 	#Include "%A_ScriptDir%\nm_image_assets\offset\bitmaps.ahk"
 	common := Gdip_CreateBitmap(1,4), G := Gdip_GraphicsFromImage(common), Gdip_GraphicsClear(G,0xffae792f), Gdip_DeleteGraphics(G)
 	mythic := Gdip_CreateBitmap(2,2), G := Gdip_GraphicsFromImage(mythic), Gdip_GraphicsClear(G,0xffbda4ff), Gdip_DeleteGraphics(G)
-	if (MsgBox("WELCOME TO THE BASIC BEE REPLACEMENT PROGRAM!!!!!``nMade by anniespony#8135``n``nMake sure BEE SLOT TO CHANGE is always visible``nDO NOT MOVE THE SCREEN OR RESIZE WINDOW FROM NOW ON.``nMAKE SURE AUTO-JELLY IS DISABLED!!", "Basic Bee Replacement Program", 0x40001) = "Cancel")
+	if (MsgBox("기본 벌 교체 프로그램에 오신 것을 환영합니다!!!!!``n제작: anniespony#8135``n``n바꿀 벌 슬롯이 항상 화면에 보이게 하세요``n지금부터 화면을 움직이거나 창 크기를 바꾸지 마세요.``n자동 젤리는 반드시 꺼 두세요!!", "기본 벌 교체 프로그램", 0x40001) = "Cancel")
 		ExitApp
 
-	if (MsgBox("After dismissing this message,``nleft click ONLY once on BEE SLOT", "Basic Bee Replacement Program", 0x40001) = "Cancel")
+	if (MsgBox("이 메시지를 닫은 뒤,``n벌 슬롯을 왼쪽 클릭으로 딱 한 번만 누르세요", "기본 벌 교체 프로그램", 0x40001) = "Cancel")
 		ExitApp
 	hwnd := GetRobloxHWND()
 	ActivateRoblox()
 	GetRobloxClientPos(hwnd)
 	offsetY := GetYOffset(hwnd, &offsetfail)
 	if (offsetfail = 1) {
-		MsgBox "Unable to detect in-game GUI offset!``nStopping Hatcher!``n``nThere are a few reasons why this can happen, including:``n - Incorrect graphics settings``n - Your `'Experience Language`' is not set to English``n - Something is covering the top of your Roblox window``n``nJoin our Discord server for support and our Knowledge Base post on this topic (Unable to detect in-game GUI offset)!", "WARNING!!", 0x40030
+		MsgBox "게임 내 GUI 위치를 감지할 수 없습니다!``n부화를 멈춥니다!``n``n이 문제가 생기는 이유는 다음과 같습니다:``n - 잘못된 그래픽 설정``n - 로블록스 `'경험 언어`'가 영어(English)로 설정되어 있지 않음``n - 로블록스 창 위쪽을 무언가가 가리고 있음``n``n도움이 필요하면 디스코드 서버와 지식 베이스의 관련 글(Unable to detect in-game GUI offset)을 참고하세요!", "경고!!", 0x40030
 		ExitApp
 	}
 	StatusBar := Gui("-Caption +E0x80000 +AlwaysOnTop +ToolWindow -DPIScale")
@@ -8425,7 +8425,7 @@ nm_BasicEggHatcher(*)
 		}
 		if ((pos := (A_Index = 1) ? nm_InventorySearch("basicegg", "up", , , , 70) : (rj = 1) ? nm_InventorySearch("royaljelly", "down", , , 0, 7) : nm_InventorySearch("basicegg", "up", , , 0, 7)) = 0)
 		{
-			MsgBox "You ran out of " ((rj = 1) ? "Royal Jellies!" : "Basic Eggs!"), "Basic Bee Replacement Program", 0x40010
+			MsgBox "다 떨어졌습니다: " ((rj = 1) ? "로열 젤리!" : "기본 알!"), "기본 벌 교체 프로그램", 0x40010
 			break
 		}
 		GetRobloxClientPos(hwnd)
@@ -8455,7 +8455,7 @@ nm_BasicEggHatcher(*)
 		rj := 0
 		pBMScreen := Gdip_BitmapFromScreen(windowX+(windowWidth//2)-155 "|" windowY+(((4*windowHeight)//10) - 135) "|310|205")
 		if (Gdip_ImageSearch(pBMScreen, mythic, , , , , , 2) = 1) { ; Mythic Hatched
-			if (MsgBox("MYTHIC!!!!``nKeep this?", "Basic Bee Replacement Program", 0x40024) = "Yes")
+			if (MsgBox("신화 벌!!!!``n이 벌을 유지할까요?", "기본 벌 교체 프로그램", 0x40024) = "Yes")
 			{
 				Gdip_DisposeImage(pBMScreen)
 				return 1
@@ -8464,13 +8464,13 @@ nm_BasicEggHatcher(*)
 		else if (Gdip_ImageSearch(pBMScreen, common, , , , , , 2) = 1) { ; check if common
 			rj := 1
 			if (Gdip_ImageSearch(pBMScreen, bitmaps["giftedstar"], , , , , , 5) = 1) { ; If gifted is hatched, stop
-				MsgBox "SUCCESS!!!!", "Basic Bee Replacement Program", 0x40020
+				MsgBox "성공!!!!", "기본 벌 교체 프로그램", 0x40020
 				Gdip_DisposeImage(pBMScreen)
 				return 1
 			}
 		}
 		else if (Gdip_ImageSearch(pBMScreen, bitmaps["giftedstar"], , , , , , 5) = 1) { ; Non-Basic Gifted Hatched
-			if (MsgBox("GIFTED!!!!``nKeep this?", "Basic Bee Replacement Program", 0x40024) = "Yes")
+			if (MsgBox("기프티드!!!!``n이 벌을 유지할까요?", "기본 벌 교체 프로그램", 0x40024) = "Yes")
 			{
 				Gdip_DisposeImage(pBMScreen)
 				return 1
@@ -10086,7 +10086,7 @@ nm_testButton(*){
 				file := FileOpen(Test%A_Index%Path, "r"), Test%A_Index% := file.Read(), file.Close()
 			else
 			{
-				MsgBox "경로 테스트 " A_Index " is enabled but not valid!", "경로/패턴 테스트", 0x40030 " T20 Owner" MainGui.Hwnd
+				MsgBox "경로 테스트 " A_Index "이(가) 켜져 있지만 올바르지 않습니다!", "경로/패턴 테스트", 0x40030 " T20 Owner" MainGui.Hwnd
 				return 0
 			}
 		}

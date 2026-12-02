@@ -221,14 +221,14 @@ Loop {
 			}
 		}
 
-		if (TimersGui["비우기" i].Text != (text := ((PlanterName%i% = "None") ? "추가" : "비우기")))
+		if (TimersGui["Clear" i].Text != (text := ((PlanterName%i% = "None") ? "추가" : "비우기")))
 			TimersGui["Clear" i].Text := text
 
 		MPlanterHold%i% := IniRead("settings/nm_config.ini", "Planters", "MPlanterHold" i)
 		MPlanterSmoking%i% := IniRead("settings/nm_config.ini", "Planters", "MPlanterSmoking" i)
 		PlanterMode := IniRead("settings/nm_config.ini", "Planters", "PlanterMode")
 
-		TimersGui["p" i "timer"].Text := DurationFromSeconds(p%i%timer := PlanterHarvestTime%i% -nowUnix(), (p%i%timer > 360000) ? "'화분 없음'" : (p%i%timer > 0) ? (((p%i%timer >= 3600) ? "h'h' m" : "") . ((p%i%timer >= 60) ? "m'm' s" : "") . "s's'") : ((MPlanterSmoking%i%) && (PlanterMode = 1)) ? "'훈연 중'" : ((MPlanterHold%i%) && (PlanterMode = 1)) ? "'보류 중'" : "'준비됨'")
+		TimersGui["p" i "timer"].Text := DurationFromSeconds(p%i%timer := PlanterHarvestTime%i% -nowUnix(), (p%i%timer > 360000) ? "'화분 없음'" : (p%i%timer > 0) ? (((p%i%timer >= 3600) ? "h'h' m" : "") . ((p%i%timer >= 60) ? "m'm' s" : "") . "s's'") : ((MPlanterSmoking%i%) && (PlanterMode = 1)) ? "'연기 나는 중'" : ((MPlanterHold%i%) && (PlanterMode = 1)) ? "'보류 중'" : "'준비됨'")
 	}
 	Loop 3 {
 		i := A_Index
